@@ -35,7 +35,7 @@ Orchestrate multi-agent execution (with clean sequential fallback in single-agen
    - `--mode eval`: alternate generator (`AGENTS/ks-autonomous-worker.md`) and independent adversarial evaluator (`AGENTS/ks-adversarial-evaluator.md`) until `PASS` (cap 3 rounds; 2-strike rule applies).
    - **Single-agent fallback:** If the harness cannot spawn subagents, execute disjoint slices or generator-vs-cold-evaluator passes sequentially with fresh `git diff` reads.
 2. **Integrate & mechanically verify:**
-   - Run `ks-run lint --git-diff`, full test suite (`> 0` tests), and `ks-run gate --double-confirm` (`KS-GATE-PASS`).
+   - Run full test suite (`> 0` tests) and `ks-run gate --double-confirm` (`KS-GATE-PASS`, includes diff-filtered lint).
 
 ## Output
 - Selected mode, worker/candidate verdicts, final merged diff paths, green test output (`> 0` tests), and `KS-GATE-PASS` stamp.

@@ -56,6 +56,22 @@
         "ks-reviewer-web-js"
       ]
     },
+    "static-web": {
+      "files": [],
+      "extensions": [
+        ".html",
+        ".htm",
+        ".css",
+        ".scss"
+      ],
+      "rules": [
+        "rule-web"
+      ],
+      "packs": [],
+      "agents": [
+        "ks-reviewer-web-js"
+      ]
+    },
     "python": {
       "files": [
         "pyproject.toml",

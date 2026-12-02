@@ -55,34 +55,15 @@ def resolve_display_path(rel_path: str, mode: str) -> str:
     return rel_path
 
 
-def cmd_list(kind: str | None, path_mode: str, as_json: bool) -> int:
-    reg = load_json(REGISTRY_PATH)
-    entries = [e for e in reg.get("entries", []) if not kind or e["kind"] == kind]
-    if kind and not entries:
-        valid = sorted({e["kind"] for e in reg.get("entries", [])})
-        print(f"ERROR: Unknown kind '{kind}'. Valid: {', '.join(valid)}", file=sys.stderr)
-        return 2
-    if as_json:
-        out = [{**e, "resolved_path": resolve_display_path(e["path"], path_mode)} for e in entries]
-        print(json.dumps({"root": ROOT.as_posix(), "entries": out}, indent=2))
-        return 0
-    for e in entries:
-        p = resolve_display_path(e["path"], path_mode)
-        print(f"[{e['kind']:7}] {e['id']:28} {p}  ({e['tokens_est']} tok)")
-    return 0
-
-
-def cmd_detect_stack(repo_dir: Path, path_mode: str, as_json: bool) -> int:
-    if not repo_dir.is_dir():
-        print(f"ERROR: Not a directory: {repo_dir}", file=sys.stderr)
-        return 2
+def _detect_stack_data(repo_dir: Path, path_mode: str) -> tuple[list[str], list[dict[str, object]]]:
     reg = load_json(REGISTRY_PATH)
     by_id = {e["id"]: e for e in reg.get("entries", [])}
     smap = load_json(STACK_MAP_PATH)
 
     marker_files: set[str] = set()
     exts: set[str] = set()
-    for p in walk_repo(repo_dir):
+    # Cap walk depth to 3 for instant turn-1 stack detection
+    for p in walk_repo(repo_dir, max_files=5000, max_depth=3):
         rel = p.relative_to(repo_dir)
         if len(rel.parts) <= 2:
             marker_files.add(p.name)
@@ -106,18 +87,10 @@ def cmd_detect_stack(repo_dir: Path, path_mode: str, as_json: bool) -> int:
         e = by_id.get(ref)
         if e:
             resolved_items.append({**e, "resolved_path": resolve_display_path(e["path"], path_mode)})
-
-    if as_json:
-        print(json.dumps({"root": ROOT.as_posix(), "repo": repo_dir.as_posix(), "stacks": matched, "recommended": resolved_items}, indent=2))
-        return 0
-
-    print(f"Detected stacks in {repo_dir}: {', '.join(matched) if matched else 'none'}")
-    for e in resolved_items:
-        print(f"  [{e['kind']:7}] {e['id']:28} -> {e['resolved_path']} ({e['tokens_est']} tok)")
-    return 0
+    return matched, resolved_items
 
 
-def cmd_query(query: str, top_k: int, path_mode: str, as_json: bool) -> int:
+def _query_results(query: str, top_k: int, path_mode: str) -> list[dict[str, object]]:
     reg = load_json(REGISTRY_PATH)
     triggers = load_json(TRIGGERS_PATH)
     by_id = {e["id"]: e for e in reg.get("entries", [])}
@@ -158,7 +131,43 @@ def cmd_query(query: str, top_k: int, path_mode: str, as_json: bool) -> int:
         e = by_id.get(item_id)
         if e:
             results.append({**e, "score": round(score, 2), "resolved_path": resolve_display_path(e["path"], path_mode)})
+    return results
 
+
+def cmd_list(kind: str | None, path_mode: str, as_json: bool) -> int:
+    reg = load_json(REGISTRY_PATH)
+    entries = [e for e in reg.get("entries", []) if not kind or e["kind"] == kind]
+    if kind and not entries:
+        valid = sorted({e["kind"] for e in reg.get("entries", [])})
+        print(f"ERROR: Unknown kind '{kind}'. Valid: {', '.join(valid)}", file=sys.stderr)
+        return 2
+    if as_json:
+        out = [{**e, "resolved_path": resolve_display_path(e["path"], path_mode)} for e in entries]
+        print(json.dumps({"root": ROOT.as_posix(), "entries": out}, indent=2))
+        return 0
+    for e in entries:
+        p = resolve_display_path(e["path"], path_mode)
+        print(f"[{e['kind']:7}] {e['id']:28} {p}  ({e['tokens_est']} tok)")
+    return 0
+
+
+def cmd_detect_stack(repo_dir: Path, path_mode: str, as_json: bool) -> int:
+    if not repo_dir.is_dir():
+        print(f"ERROR: Not a directory: {repo_dir}", file=sys.stderr)
+        return 2
+    matched, resolved_items = _detect_stack_data(repo_dir, path_mode)
+    if as_json:
+        print(json.dumps({"root": ROOT.as_posix(), "repo": repo_dir.as_posix(), "stacks": matched, "recommended": resolved_items}, indent=2))
+        return 0
+
+    print(f"Detected stacks in {repo_dir}: {', '.join(matched) if matched else 'none'}")
+    for e in resolved_items:
+        print(f"  [{e['kind']:7}] {e['id']:28} -> {e['resolved_path']} ({e['tokens_est']} tok)")
+    return 0
+
+
+def cmd_query(query: str, top_k: int, path_mode: str, as_json: bool) -> int:
+    results = _query_results(query, top_k, path_mode)
     if as_json:
         print(json.dumps({"root": ROOT.as_posix(), "query": query, "results": results}, indent=2))
         return 0
@@ -187,29 +196,32 @@ def main() -> int:
     if args.list is not None:
         return cmd_list(None if args.list == "ALL" else args.list, args.path_mode, args.json)
     if args.detect_stack and args.query:
+        repo_dir = Path(args.detect_stack).resolve()
+        if not repo_dir.is_dir():
+            print(f"ERROR: Not a directory: {repo_dir}", file=sys.stderr)
+            return 2
+        q_str = " ".join(args.query)
         if args.json:
-            # Combined single-turn JSON payload
-            reg = load_json(REGISTRY_PATH)
-            smap = load_json(STACK_MAP_PATH)
-            by_id = {e["id"]: e for e in reg.get("entries", [])}
-            repo_dir = Path(args.detect_stack).resolve()
-            marker_files: set[str] = set()
-            exts: set[str] = set()
-            if repo_dir.is_dir():
-                for p in walk_repo(repo_dir):
-                    if len(p.relative_to(repo_dir).parts) <= 2:
-                        marker_files.add(p.name)
-                    if p.suffix:
-                        exts.add(p.suffix.lower())
-            stacks = [
-                sn for sn, cfg in smap.get("stacks", {}).items()
-                if any(f in marker_files for f in cfg.get("files", [])) or any(e in exts for e in cfg.get("extensions", []))
-            ]
-            print(json.dumps({"root": ROOT.as_posix(), "detected_stacks": stacks, "query": " ".join(args.query)}, indent=2))
+            stacks, recommended = _detect_stack_data(repo_dir, args.path_mode)
+            results = _query_results(q_str, args.top, args.path_mode)
+            print(
+                json.dumps(
+                    {
+                        "root": ROOT.as_posix(),
+                        "repo": repo_dir.as_posix(),
+                        "detected_stacks": stacks,
+                        "stacks": stacks,
+                        "recommended": recommended,
+                        "query": q_str,
+                        "results": results,
+                    },
+                    indent=2,
+                )
+            )
             return 0
-        rc1 = cmd_detect_stack(Path(args.detect_stack).resolve(), args.path_mode, False)
+        rc1 = cmd_detect_stack(repo_dir, args.path_mode, False)
         print()
-        rc2 = cmd_query(" ".join(args.query), args.top, args.path_mode, False)
+        rc2 = cmd_query(q_str, args.top, args.path_mode, False)
         return rc1 or rc2
     if args.detect_stack:
         return cmd_detect_stack(Path(args.detect_stack).resolve(), args.path_mode, args.json)

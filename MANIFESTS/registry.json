@@ -3,24 +3,24 @@
   "stack": "Kawsar-Stack",
   "counts": {
     "core": 2,
-    "skill": 23,
+    "skill": 27,
     "pack": 14,
-    "agent": 18,
-    "command": 20,
+    "agent": 19,
+    "command": 25,
     "rule": 15,
-    "script": 12
+    "script": 13
   },
-  "total": 104,
+  "total": 115,
   "entries": [
     {
       "id": "ks-modes",
       "kind": "core",
       "path": "CORE/KS-MODES.md",
       "title": "Kawsar-Stack Operating Modes",
-      "summary": "Lean behavioral overlays for dev, research, and review modes.",
-      "lines": 22,
-      "tokens_est": 319,
-      "sha256": "802a6a5718dffb7f",
+      "summary": "Lean behavioral overlays for create, dev, research, and review modes.",
+      "lines": 26,
+      "tokens_est": 431,
+      "sha256": "4f4f0e5295884d97",
       "tags": [
         "modes"
       ]
@@ -30,10 +30,10 @@
       "kind": "core",
       "path": "CORE/KS-SYSTEM.md",
       "title": "Kawsar-Stack Core System Constitution",
-      "summary": "Always-on operating constitution for Kawsar-Stack across any AI harness.",
-      "lines": 54,
-      "tokens_est": 1784,
-      "sha256": "c2308bc91dc6c9ca",
+      "summary": "Always-on two-track constitution with multi-angle brief, overwrite protection, anti-fake gate, and KS-CONCISE token discipline.",
+      "lines": 57,
+      "tokens_est": 1615,
+      "sha256": "57204d2a70eb20ee",
       "tags": [
         "system"
       ]
@@ -121,10 +121,10 @@
       "kind": "skill",
       "path": "SKILLS/ks-core-mode/SKILL.md",
       "title": "ks-core-mode",
-      "summary": "End-to-end disciplined execution playbook covering discovery, localization, non-git benchmarks, tool-failure recovery, and anti-fake verification.",
+      "summary": "End-to-end disciplined execution playbook covering Two-Track selection, discovery, localization, tool-failure recovery, and anti-fake verification.",
       "lines": 23,
-      "tokens_est": 441,
-      "sha256": "93b8af070272b105",
+      "tokens_est": 431,
+      "sha256": "186ad0b06c6dd85c",
       "tags": [
         "core",
         "discipline",
@@ -161,16 +161,14 @@
       "kind": "skill",
       "path": "SKILLS/ks-frontend-design/SKILL.md",
       "title": "ks-frontend-design",
-      "summary": "Studio-grade anti-AI-slop UI creation with bold art direction, expressive typography, motion choreography, WCAG 2.2 AA accessibility, and live browser visual critique.",
-      "lines": 35,
-      "tokens_est": 1057,
-      "sha256": "697a6d7b6b530189",
+      "summary": "Studio-grade anti-AI-slop UI creation with subject-authentic art direction, expressive typography, motion choreography, WCAG 2.2 AA accessibility, and live browser critique.",
+      "lines": 36,
+      "tokens_est": 1091,
+      "sha256": "099014e450ab491b",
       "tags": [
         "a11y",
         "accessibility",
         "animation",
-        "arena",
-        "audit",
         "css",
         "dashboard",
         "design",
@@ -179,7 +177,8 @@
         "landing page",
         "motion",
         "ui",
-        "ux"
+        "ux",
+        "visual audit"
       ]
     },
     {
@@ -270,8 +269,8 @@
       "title": "ks-principles",
       "summary": "21 trigger-based engineering principles, anti-over-engineering smell tests, and language-agnostic type discipline.",
       "lines": 42,
-      "tokens_est": 771,
-      "sha256": "6a9a6ba5b119e58d",
+      "tokens_est": 774,
+      "sha256": "19897e05ec30c765",
       "tags": [
         "architecture",
         "clean code",
@@ -280,6 +279,28 @@
         "one-liner",
         "principles",
         "types"
+      ]
+    },
+    {
+      "id": "ks-product-craft",
+      "kind": "skill",
+      "path": "SKILLS/ks-product-craft/SKILL.md",
+      "title": "ks-product-craft",
+      "summary": "Experience-first greenfield product and feature creation combining multi-angle product thinking, complete UX states, and studio visual craft.",
+      "lines": 34,
+      "tokens_est": 673,
+      "sha256": "8b9a509909859d85",
+      "tags": [
+        "arena",
+        "build app",
+        "create app",
+        "game",
+        "greenfield",
+        "interactive app",
+        "mvp",
+        "product craft",
+        "prototype",
+        "web app"
       ]
     },
     {
@@ -339,6 +360,27 @@
       ]
     },
     {
+      "id": "ks-safe-migration",
+      "kind": "skill",
+      "path": "SKILLS/ks-safe-migration/SKILL.md",
+      "title": "ks-safe-migration",
+      "summary": "Zero-downtime repo-wide schema, database, dependency, and API migrations with exhaustive caller tracing, rollback safety, and atomic cutover.",
+      "lines": 30,
+      "tokens_est": 532,
+      "sha256": "895fff25754c5d25",
+      "tags": [
+        "api migration",
+        "backfill",
+        "breaking change",
+        "cutover",
+        "migrate",
+        "migration",
+        "rename symbol",
+        "schema change",
+        "upgrade framework"
+      ]
+    },
+    {
       "id": "ks-security-review",
       "kind": "skill",
       "path": "SKILLS/ks-security-review/SKILL.md",
@@ -374,6 +416,26 @@
         "requirements",
         "scope",
         "sharpen"
+      ]
+    },
+    {
+      "id": "ks-slide-craft",
+      "kind": "skill",
+      "path": "SKILLS/ks-slide-craft/SKILL.md",
+      "title": "ks-slide-craft",
+      "summary": "Zero-dependency animated HTML presentation and pitch-deck craft with strict 16:9 viewport-fit verification, crisp visual hierarchy, and keyboard navigation.",
+      "lines": 31,
+      "tokens_est": 727,
+      "sha256": "1c626c5213dab90b",
+      "tags": [
+        "deck",
+        "keynote",
+        "pitch deck",
+        "presentation",
+        "slide deck",
+        "slides",
+        "talk",
+        "webinar"
       ]
     },
     {
@@ -434,6 +496,26 @@
       ]
     },
     {
+      "id": "ks-token-saver",
+      "kind": "skill",
+      "path": "SKILLS/ks-token-saver/SKILL.md",
+      "title": "ks-token-saver",
+      "summary": "Zero-quality-loss token compression for narration, read-only exploration, and deterministically validated markdown context compression.",
+      "lines": 51,
+      "tokens_est": 857,
+      "sha256": "042d8e0b784338fc",
+      "tags": [
+        "compact markdown",
+        "compress",
+        "concise",
+        "context size",
+        "save tokens",
+        "terse",
+        "token",
+        "trim docs"
+      ]
+    },
+    {
       "id": "ks-unstick",
       "kind": "skill",
       "path": "SKILLS/ks-unstick/SKILL.md",
@@ -457,10 +539,10 @@
       "kind": "skill",
       "path": "SKILLS/ks-verify-loop/SKILL.md",
       "title": "ks-verify-loop",
-      "summary": "Tight edit-verify loop, 6-phase pre-ship ladder, non-git hygiene, and mechanically verified 3-perspective outsider audit.",
-      "lines": 31,
-      "tokens_est": 449,
-      "sha256": "f294de27d38d13a3",
+      "summary": "Tight edit-verify loop, pre-ship verification ladder, non-git hygiene, and mechanically verified 3-perspective outsider audit.",
+      "lines": 28,
+      "tokens_est": 441,
+      "sha256": "487dd2a67b230765",
       "tags": [
         "build",
         "check",
@@ -808,8 +890,8 @@
       "title": "ks-autonomous-worker",
       "summary": "Isolated end-to-end implementation worker",
       "lines": 37,
-      "tokens_est": 377,
-      "sha256": "debc32078e5791a4",
+      "tokens_est": 399,
+      "sha256": "3598a490352ba40b",
       "tags": [
         "autonomous",
         "balanced",
@@ -876,6 +958,20 @@
         "docs",
         "fast",
         "maintainer"
+      ]
+    },
+    {
+      "id": "ks-fast-explorer",
+      "kind": "agent",
+      "path": "AGENTS/ks-fast-explorer.md",
+      "title": "Citation-Only Fast Codebase Explorer",
+      "summary": "Citation-Only Fast Codebase Explorer",
+      "lines": 24,
+      "tokens_est": 213,
+      "sha256": "9e16d655f19c966f",
+      "tags": [
+        "explorer",
+        "fast"
       ]
     },
     {
@@ -1076,6 +1172,20 @@
       ]
     },
     {
+      "id": "ks-build",
+      "kind": "command",
+      "path": "COMMANDS/ks-build.md",
+      "title": "ks-build",
+      "summary": "Build a complete greenfield app, interactive tool, or full-stack feature using Track B experience-first product craft, studio visuals, and real browser QA.",
+      "lines": 52,
+      "tokens_est": 604,
+      "sha256": "44740209f3b7e862",
+      "tags": [
+        "build",
+        "ks-build"
+      ]
+    },
+    {
       "id": "ks-cleanup",
       "kind": "command",
       "path": "COMMANDS/ks-cleanup.md",
@@ -1083,7 +1193,7 @@
       "summary": "Strip AI slop, narration comments, lint suppressions, dead code, and duplicated helpers without changing behavior.",
       "lines": 42,
       "tokens_est": 393,
-      "sha256": "ffbfc5888ee4d902",
+      "sha256": "34c4d3124c6dc157",
       "tags": [
         "cleanup",
         "ks-cleanup"
@@ -1104,14 +1214,28 @@
       ]
     },
     {
+      "id": "ks-compress",
+      "kind": "command",
+      "path": "COMMANDS/ks-compress.md",
+      "title": "ks-compress",
+      "summary": "Switch KS-CONCISE verbosity mode (ultra | standard | off) or run deterministically validated structural compression on markdown context/memory files.",
+      "lines": 42,
+      "tokens_est": 477,
+      "sha256": "f1a2a887dfdb2810",
+      "tags": [
+        "compress",
+        "ks-compress"
+      ]
+    },
+    {
       "id": "ks-design",
       "kind": "command",
       "path": "COMMANDS/ks-design.md",
       "title": "ks-design",
-      "summary": "Build or visually audit frontend interfaces with studio-grade art direction, expressive typography, motion choreography, WCAG 2.2 AA accessibility, and live browser QA.",
+      "summary": "Build or visually audit frontend interfaces with subject-authentic art direction, expressive typography, rich motion, WCAG 2.2 AA accessibility, and live browser polish.",
       "lines": 50,
-      "tokens_est": 795,
-      "sha256": "dca0fc5eeb0133ce",
+      "tokens_est": 754,
+      "sha256": "60482bd6bada7ddf",
       "tags": [
         "design",
         "ks-design"
@@ -1147,6 +1271,20 @@
       ]
     },
     {
+      "id": "ks-formal",
+      "kind": "command",
+      "path": "COMMANDS/ks-formal.md",
+      "title": "ks-formal",
+      "summary": "Formally specify and model-check state machines, concurrency protocols, retries, and lock invariants via TLA+/TLC, Lean 4, or executable statecharts.",
+      "lines": 45,
+      "tokens_est": 562,
+      "sha256": "c03322218fe1905f",
+      "tags": [
+        "formal",
+        "ks-formal"
+      ]
+    },
+    {
       "id": "ks-help",
       "kind": "command",
       "path": "COMMANDS/ks-help.md",
@@ -1165,10 +1303,10 @@
       "kind": "command",
       "path": "COMMANDS/ks-implement.md",
       "title": "ks-implement",
-      "summary": "Execute a scoped feature or fix using repro-first, minimal-diff, verified steps and the anti-fake gate.",
-      "lines": 48,
-      "tokens_est": 509,
-      "sha256": "1dcb5fdac73fce80",
+      "summary": "Execute a scoped feature or fix using Track A repro-first surgical edits, TDD when requested, and the anti-fake gate.",
+      "lines": 47,
+      "tokens_est": 502,
+      "sha256": "123a48db07577166",
       "tags": [
         "implement",
         "ks-implement"
@@ -1195,11 +1333,25 @@
       "title": "ks-loop",
       "summary": "Run parallel disjoint swarm workers, Best-of-N arena with patch judging, or generator-evaluator iteration loop.",
       "lines": 44,
-      "tokens_est": 473,
-      "sha256": "8da376b49c8045c9",
+      "tokens_est": 474,
+      "sha256": "0e2465ccc64cbea3",
       "tags": [
         "ks-loop",
         "loop"
+      ]
+    },
+    {
+      "id": "ks-migrate",
+      "kind": "command",
+      "path": "COMMANDS/ks-migrate.md",
+      "title": "ks-migrate",
+      "summary": "Execute safe repo-wide schema, database, dependency, or breaking API migrations with exhaustive caller tracing, rollback safety, and atomic cutover.",
+      "lines": 52,
+      "tokens_est": 518,
+      "sha256": "6c3649ea0298d7d7",
+      "tags": [
+        "ks-migrate",
+        "migrate"
       ]
     },
     {
@@ -1207,10 +1359,10 @@
       "kind": "command",
       "path": "COMMANDS/ks-mode.md",
       "title": "ks-mode",
-      "summary": "Default Kawsar-Stack orchestrator mode that automatically discovers rules/packs/skills, executes minimal root-cause edits, and enforces the anti-fake 3-persona gate.",
-      "lines": 56,
-      "tokens_est": 864,
-      "sha256": "9cfa10018e7c7912",
+      "summary": "Default Kawsar-Stack orchestrator mode that selects Track A (FIX) or Track B (CREATE/UI), auto-discovers stack assets, and enforces the anti-fake 3-persona gate.",
+      "lines": 53,
+      "tokens_est": 622,
+      "sha256": "a65b6e5b643954be",
       "tags": [
         "ks-mode",
         "mode"
@@ -1224,7 +1376,7 @@
       "summary": "Profile-first latency, memory, DB query, and repeatable benchmark vetting workflow with identical-condition A/B verification.",
       "lines": 47,
       "tokens_est": 542,
-      "sha256": "f79900ded04054d8",
+      "sha256": "97bf539fc69f789e",
       "tags": [
         "ks-perf",
         "perf"
@@ -1294,10 +1446,24 @@
       "summary": "Open, monitor, adopt, revive, or ship a PR with clean verification gates and explicit merge authorization.",
       "lines": 40,
       "tokens_est": 412,
-      "sha256": "f851f1587b3c78ad",
+      "sha256": "05724f74df98ac64",
       "tags": [
         "ks-ship",
         "ship"
+      ]
+    },
+    {
+      "id": "ks-slides",
+      "kind": "command",
+      "path": "COMMANDS/ks-slides.md",
+      "title": "ks-slides",
+      "summary": "Build a zero-dependency animated HTML presentation or pitch deck with strict 16:9 viewport-fit verification, crisp typography, and keyboard navigation.",
+      "lines": 45,
+      "tokens_est": 540,
+      "sha256": "0dd1ee78a7d797f1",
+      "tags": [
+        "ks-slides",
+        "slides"
       ]
     },
     {
@@ -1307,8 +1473,8 @@
       "title": "ks-test",
       "summary": "Write failing behavioral tests first (TDD) or run localhost browser E2E QA verification.",
       "lines": 44,
-      "tokens_est": 399,
-      "sha256": "7ee143fbaadae012",
+      "tokens_est": 411,
+      "sha256": "521ec0670648b0d0",
       "tags": [
         "ks-test",
         "test"
@@ -1320,9 +1486,9 @@
       "path": "COMMANDS/ks-verify.md",
       "title": "ks-verify",
       "summary": "Run the 6-phase verification ladder and anti-fake 3-perspective completion gate before declaring any task done.",
-      "lines": 49,
-      "tokens_est": 509,
-      "sha256": "a67e9ed0ec6830d0",
+      "lines": 46,
+      "tokens_est": 486,
+      "sha256": "74ae781c751faf54",
       "tags": [
         "ks-verify",
         "verify"
@@ -1334,9 +1500,9 @@
       "path": "RULES/common.md",
       "title": "Universal Security, Testing & Verdict Rules",
       "summary": "Prompt-defense baseline, security hygiene, testing discipline, and canonical structured-verdict-v1 schema.",
-      "lines": 37,
-      "tokens_est": 555,
-      "sha256": "46d1d43848fd04be",
+      "lines": 30,
+      "tokens_est": 447,
+      "sha256": "e493b035462ac302",
       "tags": [
         "common"
       ]
@@ -1529,9 +1695,9 @@
       "path": "SCRIPTS/build_registry.py",
       "title": "build_registry.py",
       "summary": "Generate MANIFESTS/registry.json, MANIFESTS/commands.json, and DOCS/INVENTORY.md from disk and validate cross-references.",
-      "lines": 413,
-      "tokens_est": 5066,
-      "sha256": "01f30e2524a80523",
+      "lines": 420,
+      "tokens_est": 5265,
+      "sha256": "c20aa0e96f37dd27",
       "tags": [
         "build",
         "build_registry",
@@ -1546,10 +1712,27 @@
       "title": "codemaps.py",
       "summary": "Generate a compact symbol-aware repository codemap (stdlib Python 3).",
       "lines": 96,
-      "tokens_est": 880,
-      "sha256": "41e8326709b3c647",
+      "tokens_est": 887,
+      "sha256": "f67657cf52c480ba",
       "tags": [
         "codemaps",
+        "script"
+      ]
+    },
+    {
+      "id": "doc_compress_check",
+      "kind": "script",
+      "path": "SCRIPTS/doc_compress_check.py",
+      "title": "doc_compress_check.py",
+      "summary": "Deterministic structural validator for compressed markdown docs (zero-dep stdlib).",
+      "lines": 217,
+      "tokens_est": 2137,
+      "sha256": "01dc408fcabc651e",
+      "tags": [
+        "check",
+        "compress",
+        "doc",
+        "doc_compress_check",
         "script"
       ]
     },
@@ -1559,9 +1742,9 @@
       "path": "SCRIPTS/filemap.py",
       "title": "filemap.py",
       "summary": "Structure-preserving filemap viewer: preserves signatures, docstrings, and class methods while eliding long bodies.",
-      "lines": 192,
-      "tokens_est": 1627,
-      "sha256": "96b23bea48a5396d",
+      "lines": 220,
+      "tokens_est": 1856,
+      "sha256": "0928abb25f7f49ca",
       "tags": [
         "filemap",
         "script"
@@ -1589,9 +1772,9 @@
       "path": "SCRIPTS/ks_install.py",
       "title": "ks_install.py",
       "summary": "Universal harness-agnostic installer and prompt exporter for Kawsar-Stack.",
-      "lines": 138,
-      "tokens_est": 1405,
-      "sha256": "0402c1d01420e24b",
+      "lines": 144,
+      "tokens_est": 1450,
+      "sha256": "7f535c5fe5b36a52",
       "tags": [
         "install",
         "ks",
@@ -1605,9 +1788,9 @@
       "path": "SCRIPTS/ks_lookup.py",
       "title": "ks_lookup.py",
       "summary": "Deterministic lookup over Kawsar-Stack registry, triggers, and stack mappings.",
-      "lines": 223,
-      "tokens_est": 2313,
-      "sha256": "0c1629666c48e188",
+      "lines": 235,
+      "tokens_est": 2389,
+      "sha256": "022feda2f38c2eee",
       "tags": [
         "ks",
         "ks_lookup",
@@ -1621,9 +1804,9 @@
       "path": "SCRIPTS/lint_edit_check.py",
       "title": "lint_edit_check.py",
       "summary": "Diff-filtered syntax, conflict-marker, and lint checker (zero __pycache__ pollution; cross-OS).",
-      "lines": 213,
-      "tokens_est": 2127,
-      "sha256": "1a13568efe7a1a9f",
+      "lines": 262,
+      "tokens_est": 2522,
+      "sha256": "445672a17b7fc6c3",
       "tags": [
         "check",
         "edit",
@@ -1638,9 +1821,9 @@
       "path": "SCRIPTS/media_verify.py",
       "title": "media_verify.py",
       "summary": "Deterministic media verification for /ks-code2vid: caption timing, ffprobe codec/AV sync, and keyframe extraction.",
-      "lines": 168,
-      "tokens_est": 1673,
-      "sha256": "ab576384c75f3ee5",
+      "lines": 210,
+      "tokens_est": 2036,
+      "sha256": "c2a044086901fa80",
       "tags": [
         "media",
         "media_verify",
@@ -1653,10 +1836,10 @@
       "kind": "script",
       "path": "SCRIPTS/submit_gate.py",
       "title": "submit_gate.py",
-      "summary": "Anti-fake pre-completion verification gate with diff-computed risk tiers, nonce lock, check execution, and 3-persona audit verification.",
-      "lines": 771,
-      "tokens_est": 8776,
-      "sha256": "23540cb6bf03a771",
+      "summary": "Anti-fake pre-completion verification gate with diff-computed risk tiers, nonce lock, multi-lang fake-test/overwrite/UI guards, and 3-persona audit.",
+      "lines": 1179,
+      "tokens_est": 13052,
+      "sha256": "055bf10bbb065a2c",
       "tags": [
         "gate",
         "script",
@@ -1669,10 +1852,10 @@
       "kind": "script",
       "path": "SCRIPTS/ui_audit.py",
       "title": "ui_audit.py",
-      "summary": "Static visual craft, typography, motion, accessibility, and CSS bloat auditor for /ks-design.",
-      "lines": 173,
-      "tokens_est": 2048,
-      "sha256": "044d551f54070f17",
+      "summary": "Static visual craft, typography, motion, accessibility, and responsive auditor for /ks-design and /ks-build.",
+      "lines": 243,
+      "tokens_est": 2864,
+      "sha256": "c0c251f63c2e2d17",
       "tags": [
         "audit",
         "script",
@@ -1685,10 +1868,10 @@
       "kind": "script",
       "path": "SCRIPTS/validate_stack.py",
       "title": "validate_stack.py",
-      "summary": "Validate Kawsar-Stack: zero upstream traces, strict frontmatter, valid JSON, no manifest bloat, valid paths & syntax.",
-      "lines": 150,
-      "tokens_est": 1696,
-      "sha256": "875380c692f16c16",
+      "summary": "Validate Kawsar-Stack: zero upstream traces, strict frontmatter, valid JSON, CLI verb drift, valid paths & syntax.",
+      "lines": 178,
+      "tokens_est": 2056,
+      "sha256": "c36552b0cda9c83c",
       "tags": [
         "script",
         "stack",
@@ -1701,10 +1884,10 @@
       "kind": "script",
       "path": "SCRIPTS/watch_pr.py",
       "title": "watch_pr.py",
-      "summary": "Bounded GitHub PR/CI/review poller (handles CheckRun + StatusContext + null reviewDecision + first-poll baseline).",
-      "lines": 152,
-      "tokens_est": 1455,
-      "sha256": "5fbd77750c7250db",
+      "summary": "Bounded GitHub PR/CI/review poller (handles CheckRun + StatusContext + isDraft + BLOCKED/UNSTABLE + null reviewDecision).",
+      "lines": 156,
+      "tokens_est": 1538,
+      "sha256": "00aeb38ee2c8840b",
       "tags": [
         "pr",
         "script",

@@ -35,7 +35,7 @@ Write high-signal behavioral tests (TDD) or execute live browser E2E QA with zer
    - Write Arrange-Act-Assert behavioral tests through public entrypoints covering happy path PLUS empty/null/boundary/malformed/error-path/idempotency cases.
    - Verify new tests FAIL for the right reason before writing the minimal production fix, then verify they PASS (`exit 0` and observed test count `> 0`).
 3. **Lint & completion gate:**
-   - Run `ks-run lint --git-diff`, full relevant suite, and `ks-run gate --double-confirm`.
+   - Run full relevant test suite (`> 0` executed) and `ks-run gate --double-confirm` (includes diff-filtered lint and fake-test checks).
 
 ## Output
 - Tests added/updated, exact test command + observed pass count (`> 0`), edge cases verified, and `KS-GATE-PASS` stamp.

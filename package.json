@@ -1,6 +1,6 @@
 {
   "name": "kawsar-stack",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Harness-agnostic coding agent stack with slash commands, skills, rules, verification scripts, and a cross-platform installer.",
   "author": "Dihaz Kawsar",
   "license": "MIT",
@@ -25,7 +25,7 @@
     "build:registry": "python3 -B SCRIPTS/build_registry.py",
     "validate": "python3 -B SCRIPTS/validate_stack.py",
     "check:cli": "node --check bin/kawsar-stack.mjs && node --check bin/ks-run.mjs",
-    "test": "node --check bin/kawsar-stack.mjs && node --check bin/ks-run.mjs && python3 -B SCRIPTS/build_registry.py --check && python3 -B SCRIPTS/validate_stack.py"
+    "test": "node --check bin/kawsar-stack.mjs && node --check bin/ks-run.mjs && python3 -B SCRIPTS/build_registry.py --check && python3 -B SCRIPTS/validate_stack.py && python3 -B TESTS/test_stack_penalizer.py && node TESTS/test_cli_runner.mjs"
   },
   "files": [
     "AGENTS.md",

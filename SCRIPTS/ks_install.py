@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -126,6 +127,11 @@ def main() -> int:
         git_hooks.mkdir(parents=True, exist_ok=True)
         dst = git_hooks / "pre-commit"
         link_or_copy(ROOT / "HOOKS" / "pre-commit", dst, args.copy)
+        if os.name != "nt" and dst.is_file() and not dst.is_symlink():
+            try:
+                dst.chmod(0o755)
+            except OSError:
+                pass
         print(f"Installed pre-commit hook -> {dst}")
         did_work = True
 

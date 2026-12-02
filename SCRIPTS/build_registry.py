@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _common import MANIFESTS_DIR, ROOT, estimate_tokens, managed_md_files, parse_frontmatter  # noqa: E402
+from _common import IGNORE_DIRS, MANIFESTS_DIR, ROOT, estimate_tokens, managed_md_files, parse_frontmatter, walk_repo  # noqa: E402
 
 FORBIDDEN_CMD_MANIFESTS = {
     "MANIFESTS/registry.json",
@@ -53,6 +53,8 @@ EXTRA_FILE_DESCRIPTIONS: dict[str, tuple[str, str]] = {
     ".github/PULL_REQUEST_TEMPLATE.md": ("Installer/CI", "Pull request checklist template."),
     ".github/ISSUE_TEMPLATE/bug_report.md": ("Installer/CI", "GitHub bug report issue template."),
     ".github/ISSUE_TEMPLATE/feature_request.md": ("Installer/CI", "GitHub feature request issue template."),
+    "TESTS/test_stack_penalizer.py": ("Tests", "Hard-penalizer adversarial test suite verifying security, multi-language fake-test blocking, overwrite guard, UI audit, doc compression, and hooks."),
+    "TESTS/test_cli_runner.mjs": ("Tests", "Cross-platform CLI test suite verifying symlinked ks-run, path traversal blocking, Node fallbacks, Antigravity de-cluttered install, and OpenCode rules wiring."),
 }
 
 
@@ -219,12 +221,14 @@ def validate_cross_refs(entries: list[dict[str, object]]) -> list[str]:
 
     valid_tiers: set[str] = set()
     valid_caps: set[str] = set()
+    valid_contracts: set[str] = set()
     tc_path = MANIFESTS_DIR / "tool-contract.json"
     if tc_path.is_file():
         try:
             tc = json.loads(tc_path.read_text(encoding="utf-8"))
             valid_tiers = set(tc.get("tiers", {}).keys())
             valid_caps = set(tc.get("capabilities", {}).keys())
+            valid_contracts = set(tc.get("output_contracts", {}).keys())
         except json.JSONDecodeError as exc:
             errors.append(f"tool-contract.json invalid JSON: {exc}")
 
@@ -252,6 +256,9 @@ def validate_cross_refs(entries: list[dict[str, object]]) -> list[str]:
             for cap in fm.get("capabilities", []) or []:
                 if valid_caps and str(cap) not in valid_caps:
                     errors.append(f"{rel}: invalid capability '{cap}' (valid: {sorted(valid_caps)})")
+            oc = str(fm.get("output_contract") or "")
+            if valid_contracts and oc not in valid_contracts:
+                errors.append(f"{rel}: invalid output_contract '{oc}' (valid: {sorted(valid_contracts)})")
 
     return errors
 
@@ -327,8 +334,8 @@ def build_inventory_md(entries: list[dict[str, object]], cmds_obj: dict[str, obj
 
     all_files = sorted(
         p.relative_to(ROOT).as_posix()
-        for p in ROOT.rglob("*")
-        if p.is_file() and ".git" not in p.parts and "__pycache__" not in p.parts
+        for p in walk_repo(ROOT, max_files=10000)
+        if p.is_file() and not any(part in IGNORE_DIRS for part in p.relative_to(ROOT).parts)
     )
     if "DOCS/INVENTORY.md" not in all_files:
         all_files.append("DOCS/INVENTORY.md")

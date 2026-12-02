@@ -26,7 +26,7 @@ Prepare, open, monitor, or revive a pull request without bypassing verification 
 
 ## Steps
 1. **Pre-ship local verification:**
-   - Confirm clean branch state (`git status`, `git diff --stat`), run `ks-run lint --git-diff`, full relevant tests (`> 0` executed), and pass `ks-run gate --double-confirm` (`KS-GATE-PASS`).
+   - Confirm clean branch state (`git status`, `git diff --stat`), run full relevant tests (`> 0` executed), and pass `ks-run gate --double-confirm` (`KS-GATE-PASS`, includes diff-filtered lint).
 2. **Mode dispatch:**
    - Default / `--ready`: push branch and create/update PR with concise summary, exact test commands + observed output, and risk notes (draft unless `--ready`).
    - `--watch <pr>`: poll CI checks and review threads with `ks-run watch-pr <pr>` (handles CheckRun + StatusContext + review baseline); fix verified CI/review findings and re-verify.

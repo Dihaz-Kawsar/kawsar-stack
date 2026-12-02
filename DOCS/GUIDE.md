@@ -1,117 +1,76 @@
 # Kawsar-Stack Complete Guide
 
-A concise, practical handbook covering every `/ks-*` slash command, skill, pack, agent, rule, script, manifest, harness workflow, and context-management mechanism in **Kawsar-Stack**.
+A practical handbook covering all **25 `/ks-*` slash commands**, **27 skills**, **14 domain packs**, **19 agents**, **15 rules**, **13 Python tools**, and **24-harness installation**.
 
 ---
 
-## 1. Flagship Default Mode: `/ks-mode`
-Start any task with **`/ks-mode <your request>`** when you want Kawsar-Stack to orchestrate everything automatically:
-- Loads `CORE/KS-SYSTEM.md`, `CORE/KS-MODES.md`, `SKILLS/ks-core-mode`, `SKILLS/ks-principles`, `SKILLS/ks-router`, `RULES/common.md`, and auto-detected repo `PACKS/` + `RULES/` + `AGENTS/stack-reviewers/`.
-- Automatically runs `ks_lookup.py` before each new phase so the right skill/agent/script is always loaded.
-- Enforces the 2-strike unstick rule, DRY/one-liner discipline, diff-filtered linting (`lint_edit_check.py`), and the two-stage outsider completion lock (`submit_gate.py --double-confirm`).
+## 1. Two-Track Operating Model (`/ks-mode` & `/ks-build`)
+- **Track A (`FIX / REFACTOR / PERF`):** Repro first -> smallest root-cause edit -> real tests (`> 0`) + adversarial probes -> `ks-run gate --double-confirm`.
+- **Track B (`CREATE / UI / FEATURE`):** Experience-first craft. Choose light/dark aesthetics from the subject's world, build complete obvious UX controls + dominant focal layout (>=65% stage) + motion choreography, verify with `ks-run ui-audit .` and a real browser (1440px + 390px) with 1 polish pass, and THEN run `ks-run gate --double-confirm`.
+- **Always-On `KS-CONCISE`:** Cuts narration chatter without ever compressing production code quality, visual craft, adversarial tests, security warnings, or user-facing reports.
 
 ---
 
-## 2. When to Use Which `/ks-*` Slash Command (All 16 Commands)
+## 2. All 25 `/ks-*` Slash Commands
 
 | Command | Flags | When to Use It |
 |---|---|---|
-| **`/ks-mode`** | `[<task>]` | **Default everyday entrypoint.** Automatically picks the right mode, skills, principles, rules, and gates for any task. |
-| **`/ks-help`** | `[<task> \| --detect-stack \| --list]` | Ask which Kawsar-Stack skill/command/script fits a task, detect a repo's stack, or list all registered assets. |
-| **`/ks-plan`** | `[--sharpen] [--blueprint] <task>` | Before coding a vague, greenfield, or multi-file change: sharpen scope, design minimal interfaces, and critique a 3–10 step plan. |
-| **`/ks-implement`** | `[--tdd] <task or step>` | Implement a scoped feature or fix using repro-first, minimal-diff, verified steps. |
-| **`/ks-design`** | `[--audit \| --build] <target>` | Build or visually audit frontend UIs with token-first craft, WCAG 2.2 AA accessibility, zero AI-slop defaults, and browser QA. |
-| **`/ks-build-fix`** | `[--cmd <cmd>]` | Fix compile, typecheck, or lint failures one root cause at a time with the 2-strike unstick circuit breaker. |
-| **`/ks-test`** | `[--tdd \| --e2e \| --target <path>]` | Write a true-red behavioral bug-fix test first (`--tdd`) or run localhost browser click-path QA (`--e2e`). |
-| **`/ks-review`** | `[--base <b> \| --pr <n> \| --files <p>]` | Run a cold-outsider read-only code review (correctness, security, edge cases, missing features, DRYness). |
-| **`/ks-dual-review`** | `[--rounds <1-3>] [--base <b>]` | High-stakes diffs: spawn 2 independent fresh reviewers + `ks-patch-judge` to eliminate single-reviewer sycophancy. |
-| **`/ks-cleanup`** | `[--files <paths>]` | Strip narration comments, `@ts-ignore`/`noqa` workarounds, dead code, AI slop, and duplicated helpers without changing behavior. |
-| **`/ks-verify`** | `[--security] [--blast-radius]` | Run the full 6-phase pre-ship verification ladder, optional security/blast-radius audits, and 3-perspective outsider gate. |
-| **`/ks-loop`** | `[--mode swarm\|arena\|eval] [--n 3]` | Parallel disjoint file fan-out (`swarm`), Best-of-N isolated candidates + grafting (`arena`), or generator-evaluator loop (`eval`). |
-| **`/ks-ship`** | `[--ready \| --merge \| --watch <pr> \| --revive <pr>]` | Open/update a concise PR, poll CI via `watch_pr.py`, audit stale PRs, or merge when explicitly authorized. |
-| **`/ks-docs`** | `[--explain <target> \| --update \| --codemap]` | Strictly read-only codebase walkthrough (`--explain`), sync docs (`--update`), or generate a symbol codemap (`--codemap`). |
-| **`/ks-session`** | `[--save \| --resume \| --catchup]` | Save/resume `<150`-line `PROGRESS.md` outside git at phase boundaries, or get a read-only `<100`-word live catchup. |
-| **`/ks-learn`** | `[--reflect \| --correct]` | Turn repeated session mistakes (≥2) into durable repo guardrails (Structure → Types → Lint → Test → Docs) with mutation proof. |
+| **`/ks-mode`** | `[<task>]` | Default orchestrator: selects Track A/B, auto-discovers stack assets, enforces anti-fake gate. |
+| **`/ks-build`** | `<app or feature>` | Greenfield Track B experience-first product/app creation with studio visuals and live browser QA. |
+| **`/ks-design`** | `[--audit \| --build] <target>` | Studio-grade UI creation or read-only visual audit with subject-authentic art direction and polish. |
+| **`/ks-slides`** | `<topic or outline>` | Zero-dependency animated HTML presentation/pitch deck with strict 16:9 viewport-fit QA. |
+| **`/ks-plan`** | `[--sharpen] [--blueprint] <task>` | Sharpen requirements, design minimal boundaries, and critique an ordered 3–10 step plan. |
+| **`/ks-implement`** | `[--tdd] <task or step>` | Scoped Track A feature or bug fix with repro-first surgical edits and optional TDD. |
+| **`/ks-migrate`** | `<migration target>` | Repo-wide schema, DB, dependency, or breaking API migration with 5-level caller tracing and cutover. |
+| **`/ks-formal`** | `<protocol or invariant>` | State-machine, concurrency, lock, and retry formal verification via TLA+/TLC, Lean 4, or statecharts. |
+| **`/ks-compress`** | `[ultra \| standard \| off \| <file.md>]` | Switch `KS-CONCISE` verbosity mode OR run deterministically verified markdown context compression. |
+| **`/ks-build-fix`** | `[--cmd <cmd>]` | Fix compile, typecheck, lint, or test failures one root cause at a time with 2-strike unstick. |
+| **`/ks-test`** | `[--tdd \| --e2e \| --target <path>]` | Write failing behavioral bug tests first (`--tdd`) or run localhost browser click-path QA (`--e2e`). |
+| **`/ks-review`** | `[--base <b> \| --pr <n> \| --files <p>]` | Cold-outsider read-only code review (`structured-verdict-v1`). |
+| **`/ks-dual-review`** | `[--rounds <1-3>] [--base <b>]` | Two independent fresh reviewers + `ks-patch-judge` reconciliation for high-stakes diffs. |
+| **`/ks-audit`** | `[--scope <path>]` | Read-only adversarial security, supply-chain, trust-boundary, and 5-level blast-radius audit. |
+| **`/ks-perf`** | `<bottleneck or query>` | Profile-first latency, memory, and DB optimization with identical-condition A/B benchmarks. |
+| **`/ks-cleanup`** | `[--files <paths>]` | Strip AI slop, narration comments, suppressions, dead code, and duplicated helpers. |
+| **`/ks-verify`** | `[--security] [--blast-radius]` | Pre-ship verification ladder and mechanically verified 3-perspective completion gate. |
+| **`/ks-loop`** | `[--mode swarm\|arena\|eval] [--n 3]` | Disjoint parallel swarm, Best-of-N candidate arena + grafting, or generator-evaluator loop. |
+| **`/ks-ship`** | `[--ready \| --merge \| --watch <pr> \| --revive <pr>]` | Open concise PRs, poll CI via `watch_pr.py`, revive stale PRs, enforce ready vs merge boundary. |
+| **`/ks-docs`** | `[--explain <target> \| --update \| --codemap]` | Cited read-only subsystem walkthroughs, doc sync, or symbol codemaps. |
+| **`/ks-research`** | `<topic or question>` | Multi-source version-grounded technical/literature/codebase research brief. |
+| **`/ks-code2vid`** | `<repo, diff, or PR>` | Turn any repo, diff, PR, or changelog into a storyboarded, caption-verified explainer video. |
+| **`/ks-session`** | `[--save \| --resume \| --catchup]` | Externalized `<150`-line `PROGRESS.md` handoff outside git and live read-only catchup. |
+| **`/ks-learn`** | `[--reflect \| --correct]` | Convert repeated mistakes (>=2) into durable repo guardrails with mutation proof. |
+| **`/ks-help`** | `[<task> \| --detect-stack \| --list]` | Route any task or stalled run to the exact command, skill, pack, rule, and script. |
 
-Inspect or bundle any command for any harness:
+Inspect or bundle any command via `ks-run`:
 ```bash
-python3 "$KAWSAR_STACK_DIR/SCRIPTS/ks_dispatch.py" <ks-command> --repo .
-python3 "$KAWSAR_STACK_DIR/SCRIPTS/ks_dispatch.py" <ks-command> --repo . --bundle
+ks-run dispatch --list
+ks-run dispatch ks-build --repo . --tokens
+ks-run dispatch ks-build --repo . --bundle
 ```
 
 ---
 
-## 3. Core Skills (`SKILLS/` — 20 Universal Skills)
-- `ks-core-mode` — Default disciplined execution loop (discover → localize → repro → minimal fix → lint → double-confirm).
-- `ks-router` — Complete task-to-asset routing map (works with or without shell).
-- `ks-principles` — 21 engineering principles, DRY/one-liner smell tests, and type discipline.
-- `ks-sharpen` — Deepen vague prompts with domain framing, obvious-feature checks, and autonomous defaults.
-- `ks-blueprint` — Types/interfaces/boundaries first, comparing ≥2 minimal structural options before coding.
-- `ks-plan-loop` — Dependency-ordered 3–10 step plan with per-step runnable checks and fresh critique.
-- `ks-tdd` — True-red behavioral tests, minimal root-cause fix, sibling-bug scan, 2-strike unstick.
-- `ks-verify-loop` — Narrow check loop, 6-phase pre-ship ladder, non-git hygiene, and 3-perspective outsider audit.
-- `ks-blast-radius` — Beyond-grep impact analysis graded on a 5-level proof ladder (L1–L5).
-- `ks-unstick` — 2-strike circuit breaker: revert debris, name shared hidden assumption, run 1-variable probe, pivot.
-- `ks-review-loop` — Author + fresh-context reviewer convergence loop (and dual-reviewer anti-sycophancy).
-- `ks-quality-cleanup` — Cross-file DRY scan, comment/suppression/dead-code cleanup, local production audit.
-- `ks-swarm-arena` — Parallel disjoint `swarm`, Best-of-N `arena` + grafting, and generator-evaluator `eval` loop.
-- `ks-pr-ship` — Concise PRs, `watch_pr.py` polling, adopt/revive stale PRs, untrusted-issue guard, ready vs merge boundary.
-- `ks-context-ledger` — Externalized `PROGRESS.md` + `.ks-ledger.tsv` (outside git), phase-boundary handoff, read-only catchup.
-- `ks-lessons` — Encode recurring mistakes at the highest structural layer with mutation-test proof.
-- `ks-security-review` — OWASP, secrets, SQL/shell/XSS injection, path/SSRF/deserialization, authz, and supply-chain checks.
-- `ks-frontend-design` — Anti-AI-slop UI creation, scoped tokens, WCAG 2.2 AA floor, responsive 390/768/1440px audit.
-- `ks-browser-qa` — Localhost browser E2E, readiness polling, full click-path + reload persistence, zero console/network errors.
-- `ks-writing-explain` — Citation-grounded codebase walkthroughs, Diátaxis writing, and AI-slop prose cleanup.
+## 3. Core Tools (`SCRIPTS/` — 13 Zero-Dependency Python 3 Tools)
+Invoke from any directory via `ks-run <tool> [args...]`:
+- `lookup` (`ks_lookup.py`) — Single-turn `--detect-stack . "<task>"` search across registry, triggers, and stack mappings.
+- `dispatch` (`ks_dispatch.py`) — List commands, inspect token budgets, or bundle files for custom harnesses.
+- `gate` (`submit_gate.py`) — Diff-computed Tier 0/1/2 completion gate: diff-filtered lint, multi-language fake-test blocking (Python/JS/TS/Go/Rust), lazy-truncation stub blocking, `[OVERWRITE RISK]` warnings, auto `ui-audit`, `--check-cmd` execution, and 3-persona `--audit - <<'EOF'` receipt verification.
+- `lint` (`lint_edit_check.py`) — Standalone diff-filtered syntax/lint checker.
+- `ui-audit` (`ui_audit.py`) — Static typography, motion, responsive, WCAG, and layout dominance auditor for HTML/CSS/TSX/JSX/Vue/Svelte.
+- `doc-compress` (`doc_compress_check.py`) — Deterministic structural validator for compressed markdown docs (frontmatter, headings, code blocks, inline spans, URLs, paths, numbers, secret refusal, net token delta).
+- `filemap` (`filemap.py`) — Compact line-numbered structural outline for large source files.
+- `codemaps` (`codemaps.py`) — Symbol-aware directory/module codemap generator.
+- `watch-pr` (`watch_pr.py`) — Bounded GitHub PR/CI/review poller handling drafts, `BLOCKED`/`UNSTABLE`, CheckRuns, and StatusContexts.
+- `media-verify` (`media_verify.py`) — Caption timing, `ffprobe` codec/AV sync, and keyframe verification for `/ks-code2vid`.
+- `install` (`ks_install.py`) — Low-level custom-directory installer and system-prompt exporter.
+- `build-registry` (`build_registry.py`) & `validate` (`validate_stack.py`) — Manifest generator, zero-trace scanner, and CLI Verb Drift Gate.
 
 ---
 
-## 4. On-Demand Domain Packs (`PACKS/` — 14 Packs)
-Loaded only when `--detect-stack` or `ks_lookup.py` matches:
-`lang-js-ts` (TS/React/Vue/Next/NestJS/Node), `lang-python` (Python/venv/Django/FastAPI/pytest), `lang-systems` (Go/Rust/C++/C#/.NET), `lang-jvm-mobile` (Java/Spring/Quarkus/Kotlin/Swift/Flutter), `lang-web-other` (Laravel/Rails/Godot), `databases` (zero-downtime SQL/Postgres/Prisma/ClickHouse/Redis), `devops-cloud` (Docker/K8s/Terraform/CI/shell safety), `security-audit` (boundary hardening/tool-server pinning/CLI reverse eng), `ml-data` (PyTorch/RecSys leakage defense/hybrid extraction), `video-motion` (easing curves/match-cuts/Remotion/Manim/FFmpeg), `performance` (stack profilers/p50-p99/benchmark vetting), `formal-verification` (TLA+/Lean 4), `agent-engineering` (loop/schema/eval/skill design), `research-docs` (tool-agnostic OSINT/version-grounded research/living docs).
-
----
-
-## 5. Specialist Agents (`AGENTS/` — 16 Fresh-Context Personas)
-All agents emit `structured-verdict-v1` (`PASS|WARN|FAIL|BLOCKED`, verified `file:line`, `BLOCKER|SHOULD|NIT`) and degrade cleanly to a Cold Self-Audit in single-agent harnesses:
-- **10 Core (`AGENTS/`):** `ks-architect-planner` (`read-only/reasoning`), `ks-autonomous-worker` (`read-write/balanced`), `ks-code-reviewer` (`read-only/reasoning`), `ks-comment-slop-auditor` (`read-only/fast`), `ks-refactor-perf` (`read-write/balanced`), `ks-build-test-resolver` (`read-write/balanced`), `ks-security-auditor` (`read-only/reasoning`), `ks-patch-judge` (`read-only/reasoning`), `ks-adversarial-evaluator` (`read-only/reasoning`), `ks-docs-maintainer` (`read-write/fast`).
-- **6 Stack Reviewers (`AGENTS/stack-reviewers/`):** `ks-reviewer-web-js`, `ks-reviewer-python`, `ks-reviewer-systems`, `ks-reviewer-jvm`, `ks-reviewer-mobile-dotnet`, `ks-reviewer-data-ai`.
-
----
-
-## 6. Rules (`RULES/` — 15 Files) & Manifests (`MANIFESTS/`)
-- **`RULES/common.md`:** Prompt Defense Baseline, tool-failure/0-test false-green/truncation honesty, symptom-patch ban, DRY rules, security/testing discipline, and canonical `structured-verdict-v1`.
-- **14 Language Rules (`RULES/<lang>.md`):** Concise non-negotiable footguns + verification commands for `typescript`, `python`, `golang`, `rust`, `java`, `kotlin`, `cpp`, `csharp`, `react`, `web`, `swift`, `dart`, `php`, `ruby`.
-- **`MANIFESTS/`:**
-  - `registry.json` *(auto-generated)* — Every asset's ID, kind, path, summary, lines, sha256, and tags.
-  - `commands.json` *(auto-generated)* — Every `/ks-*` command's exact file dispatch bundle.
-  - `triggers.json` — Keyword/intent routes into skills, packs, commands, agents, rules, and scripts.
-  - `stack-mappings.json` — Repo file/extension fingerprints → matching rules, packs, and stack reviewers.
-  - `tool-contract.json` — Abstract capabilities, tiers, and `structured-verdict-v1` schema.
-  - `profiles/{lean,full}.json` & `schemas/*.json` — Core/full loading profiles and schemas.
-
----
-
-## 7. Scripts (`SCRIPTS/` — 10 Zero-Dependency Python 3 Tools) & How They Work in Any Harness
-Every script uses only Python 3 stdlib and runs from any target directory via `"${KAWSAR_STACK_DIR:-.}/SCRIPTS/<script>.py"`:
-- `ks_lookup.py` — Pre-action search (`"<task>"`, `--detect-stack <dir>`, `--list`, `--json`); auto-outputs resolved absolute paths outside the stack root.
-- `ks_dispatch.py` — Lists all 16 `/ks-*` commands, resolves exact file lists (`--repo .`), or outputs a ready-to-inject `--bundle` / `--json` for any harness.
-- `ks_install.py` — Symlinks/copies commands, skills, packs, agents, rules, or git hooks into any harness directory, or prints a pre-filled system prompt (`--print-system-prompt`).
-- `submit_gate.py` — Scans staged + unstaged + untracked changes for secrets (`file:line`), debug statements, scratch files, and cross-file duplicated helpers, and enforces the **two-stage `--double-confirm` completion lock** (Pass 1 records a SHA-256 fingerprint of the working tree and exits `3` with the 3-perspective outsider checklist; any edit resets the gate; Pass 2 exits `0` only on an identical clean pass).
-- `lint_edit_check.py` — Diff-filtered syntax/lint checker (Python in-memory `compile()`, `ruff`/`flake8`, JSON, TOML, YAML, JS `node --check`, Go `gofmt`, Bash `bash -n`) without creating `__pycache__`.
-- `filemap.py` — Line-numbered structural file viewer preserving multi-line Python signatures/docstrings and class methods while eliding long bodies (`--range`, `--max-lines`, `--max-bytes`).
-- `watch_pr.py` — Bounded GitHub PR/CI/review poller handling both `CheckRun` and legacy `StatusContext`, `null` `reviewDecision`, and clean first-poll baselining.
-- `codemaps.py` — Symbol-aware directory/module codemap generator.
-- `build_registry.py` — Auto-generates and cross-validates `registry.json` & `commands.json` (`--check` for CI).
-- `validate_stack.py` — Self-linter verifying zero forbidden traces, zero broken paths, valid frontmatter/JSON, fresh manifests, and clean Python/Bash syntax.
-- `HOOKS/pre-commit` — Portable git hook physically blocking staged secrets/scratch files/syntax errors even if an agent skips the gate.
-
----
-
-## 8. How Context Is Managed in Kawsar-Stack
-Kawsar-Stack manages context through **6 concrete mechanisms** (without artificial token caps):
-1. **Layered Progressive Disclosure:** Only `CORE/KS-SYSTEM.md` (+ `CORE/KS-MODES.md`) stays always-on. The 20 skills, 14 packs, 16 agents, and 15 rules stay on disk until queried via `ks_lookup.py` or dispatched via `/ks-*`.
-2. **Structural File Elision (`SCRIPTS/filemap.py`):** Large source files are read as compact line-numbered maps that keep signatures, docstrings, and class structures visible while eliding long bodies (`--range START:END` fetches exact lines on demand).
-3. **Bounded, Filtered Observations:** `KS-SYSTEM.md` enforces targeted reads, log filtering, `lint_edit_check.py` (showing *only* errors on newly edited lines), and explicit truncation honesty.
-4. **Fresh-Context Isolation (`AGENTS/`):** Reviewers, evaluators, and patch judges run in clean isolated contexts receiving only the goal, raw diff, and 30 lines of surrounding context—preventing author-context drift and confirmation bias.
-5. **Externalized Long-Run State (`SKILLS/ks-context-ledger`):** Multi-phase runs write `<150`-line `PROGRESS.md` handoffs and append-only `.ks-ledger.tsv` decision logs *outside* git (`/tmp/ks-session-<repo>/`) at clean phase boundaries so a fresh session can resume from verified live state (`git status`, `git diff --stat`, `git log -5`) with zero context rot.
-6. **2-Strike Circuit Breaker (`SKILLS/ks-unstick`):** Stops repetitive error loops after 2 failed attempts so failing retries never fill the context window with noise.
+## 4. Context & Verification Architecture
+1. **Lean Always-On Constitution:** `CORE/KS-SYSTEM.md` + `CORE/KS-MODES.md` + `RULES/common.md` (~1.6K tokens total).
+2. **Clean Harness Discovery:** Antigravity loads 25 clean `/ks-*` command-skills + plugin rules; OpenCode wires `opencode-rules.md` into `opencode.json` `"instructions"`.
+3. **Citation-Only Exploration:** `AGENTS/ks-fast-explorer.md` isolates bulk repo search and returns only `path:START-END  reason` lines.
+4. **Structural Elision & Compression:** `ks-run filemap` elides large function bodies; `/ks-compress` + `ks-run doc-compress` safely shrinks long context docs.
+5. **Externalized Long-Run State:** `/ks-session` stores `PROGRESS.md` outside git so handoffs never collide with `submit_gate.py`.
+6. **Hardened CI Penalizer Suite (`TESTS/`):** `npm test` runs syntax checks, manifest freshness, stack validation, and adversarial security/anti-fake-test/CLI torture tests across Ubuntu, macOS, and Windows.

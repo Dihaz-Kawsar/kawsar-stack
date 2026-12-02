@@ -19,10 +19,17 @@ CONTAINER_RE = re.compile(
 )
 
 
-def strip_strings_and_comments(line: str, in_block_comment: bool) -> tuple[str, bool]:
+def strip_strings_and_comments(
+    line: str,
+    in_block_comment: bool,
+    in_raw_backtick: bool = False,
+    ext: str = "",
+) -> tuple[str, bool, bool]:
     out: list[str] = []
     i, n = 0, len(line)
     quote: str | None = None
+    is_rust = ext == ".rs"
+    is_go = ext == ".go"
     while i < n:
         if in_block_comment:
             if line[i : i + 2] == "*/":
@@ -31,9 +38,14 @@ def strip_strings_and_comments(line: str, in_block_comment: bool) -> tuple[str, 
             else:
                 i += 1
             continue
+        if in_raw_backtick:
+            if line[i] == "`":
+                in_raw_backtick = False
+            i += 1
+            continue
         ch = line[i]
         if quote:
-            if ch == "\\" and i + 1 < n:
+            if ch == "\\" and quote != "`" and i + 1 < n:
                 i += 2
             elif ch == quote:
                 quote = None
@@ -47,13 +59,28 @@ def strip_strings_and_comments(line: str, in_block_comment: bool) -> tuple[str, 
             in_block_comment = True
             i += 2
             continue
+        if ch == "`" and is_go:
+            in_raw_backtick = True
+            i += 1
+            continue
+        if ch == "'" and is_rust:
+            # Distinguish Rust char literals ('a', '\n') from lifetimes ('a, 'static, '_)
+            if i + 2 < n and line[i + 1] != "\\" and line[i + 2] == "'":
+                i += 3
+                continue
+            if i + 3 < n and line[i + 1] == "\\" and line[i + 3] == "'":
+                i += 4
+                continue
+            out.append(ch)
+            i += 1
+            continue
         if ch in {'"', "'", "`"}:
             quote = ch
             i += 1
             continue
         out.append(ch)
         i += 1
-    return "".join(out), in_block_comment
+    return "".join(out), in_block_comment, in_raw_backtick
 
 
 def elide_python(lines: list[str], min_body: int) -> list[str]:
@@ -102,11 +129,12 @@ def elide_python(lines: list[str], min_body: int) -> list[str]:
     return out
 
 
-def elide_braced(lines: list[str], min_body: int) -> list[str]:
+def elide_braced(lines: list[str], min_body: int, ext: str = "") -> list[str]:
     cleaned: list[str] = []
     in_bc = False
+    in_raw = False
     for ln in lines:
-        c, in_bc = strip_strings_and_comments(ln, in_bc)
+        c, in_bc, in_raw = strip_strings_and_comments(ln, in_bc, in_raw, ext=ext)
         cleaned.append(c)
 
     out: list[str] = []
@@ -168,7 +196,7 @@ def main() -> int:
     if p.suffix.lower() == ".py":
         rendered = elide_python(lines, min_body)
     elif p.suffix.lower() in BRACED_EXTS:
-        rendered = elide_braced(lines, min_body)
+        rendered = elide_braced(lines, min_body, ext=p.suffix.lower())
     else:
         rendered = [f"{i + 1:5d} | {ln}" for i, ln in enumerate(lines)]
 

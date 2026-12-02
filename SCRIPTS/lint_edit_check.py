@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -59,107 +60,155 @@ def collect_git_targets(repo: Path, staged_only: bool) -> tuple[dict[Path, set[i
     return targets, ""
 
 
-def is_shell_shebang(path: Path) -> bool:
+def detect_shell_kind(text: str, ext: str) -> str | None:
+    first = text.splitlines()[:1]
+    if first and first[0].startswith("#!"):
+        shebang = first[0].lower()
+        if "bash" in shebang:
+            return "bash"
+        if "/sh" in shebang or " sh" in shebang or shebang.endswith("sh"):
+            return "sh"
+    if ext == ".bash":
+        return "bash"
+    if ext == ".sh":
+        return "sh"
+    return None
+
+
+def usable_shell(kind: str) -> str | None:
+    order = ["bash", "sh"] if kind == "bash" else ["sh", "bash"]
+    for name in order:
+        cand = shutil.which(name)
+        if not cand:
+            continue
+        if os.name == "nt" and "system32" in cand.lower():
+            continue
+        return cand
+    return None
+
+
+def _run_linter(cmd: list[str], label: str, timeout: int = 20) -> tuple[int, str, str]:
     try:
-        first = path.read_text(encoding="utf-8", errors="replace").splitlines()[:1]
-        return bool(first and first[0].startswith("#!") and ("bash" in first[0] or "/sh" in first[0] or " sh" in first[0]))
-    except OSError:
-        return False
-
-
-def usable_bash() -> str | None:
-    bash = shutil.which("bash")
-    if not bash:
-        return None
-    if os.name == "nt" and "system32" in bash.lower():
-        return None
-    return bash
-
-
-def check_file(path: Path, changed_lines: set[int] | None) -> list[str]:
-    issues: list[str] = []
-    ext = path.suffix.lower()
-
-    try:
-        raw_head = path.open("rb").read(4096)
-        if b"\x00" in raw_head:
-            return issues
-        text = path.read_text(encoding="utf-8", errors="replace")
+        p = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout,
+        )
+        return p.returncode, p.stdout, p.stderr
+    except subprocess.TimeoutExpired:
+        return 124, "", f"{label} timed out after {timeout}s"
     except OSError as exc:
-        return [f"{path.name}: unreadable ({exc})"]
+        return 127, "", f"{label} failed to launch: {exc}"
+
+
+def check_text(
+    display_name: str,
+    text: str,
+    ext: str,
+    changed_lines: set[int] | None,
+    disk_path: Path | None = None,
+) -> list[str]:
+    """Lint/syntax-check text content (supports both disk files and staged git blobs)."""
+    issues: list[str] = []
 
     for idx, line in enumerate(text.splitlines(), 1):
         if CONFLICT_RE.match(line) and (changed_lines is None or idx in changed_lines):
-            issues.append(f"{path.name}:{idx}: unresolved merge conflict marker")
+            issues.append(f"{display_name}:{idx}: unresolved merge conflict marker")
 
-    if ext == ".py":
-        try:
-            compile(text, str(path), "exec")
-        except SyntaxError as exc:
-            issues.append(f"{path.name}:{exc.lineno or 1}: SyntaxError: {exc.msg}")
-        linter = shutil.which("ruff") or shutil.which("flake8")
-        if linter:
-            stem = Path(linter).stem.lower()
-            cmd = [linter, "check", "--output-format=concise", str(path)] if stem == "ruff" else [linter, str(path)]
+    tmp_path: Path | None = None
+
+    def ensure_path() -> Path:
+        nonlocal tmp_path
+        if disk_path is not None:
+            return disk_path
+        if tmp_path is None:
+            fd, raw = tempfile.mkstemp(suffix=ext or ".txt", prefix="ks_lint_")
+            os.close(fd)
+            tmp_path = Path(raw)
+            tmp_path.write_text(text, encoding="utf-8")
+        return tmp_path
+
+    try:
+        if ext == ".py":
             try:
-                lp = subprocess.run(
-                    cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30
-                )
-                matched_any = False
-                for out_line in (lp.stdout + "\n" + lp.stderr).splitlines():
-                    m = re.match(r"^.+?:(\d+):\d+:\s*(.+)$", out_line)
-                    if m:
-                        matched_any = True
-                        ln = int(m.group(1))
-                        if changed_lines is None or ln in changed_lines:
-                            issues.append(f"{path.name}:{ln}: {m.group(2)}")
-                if lp.returncode != 0 and not matched_any:
-                    err_msg = (lp.stderr or lp.stdout).strip().splitlines()[:1]
-                    issues.append(f"{path.name}: {stem} failed (rc={lp.returncode}): {err_msg[0] if err_msg else 'unknown error'}")
-            except subprocess.TimeoutExpired:
-                issues.append(f"{path.name}: linter timed out")
+                compile(text, display_name, "exec")
+            except SyntaxError as exc:
+                issues.append(f"{display_name}:{exc.lineno or 1}: SyntaxError: {exc.msg}")
+            linter = shutil.which("ruff") or shutil.which("flake8")
+            if linter:
+                stem = Path(linter).stem.lower()
+                target = ensure_path()
+                cmd = [linter, "check", "--output-format=concise", str(target)] if stem == "ruff" else [linter, str(target)]
+                rc, out, err = _run_linter(cmd, stem, timeout=30)
+                if rc == 124:
+                    issues.append(f"{display_name}: {err}")
+                else:
+                    matched_any = False
+                    for out_line in (out + "\n" + err).splitlines():
+                        m = re.match(r"^.+?:(\d+):\d+:\s*(.+)$", out_line)
+                        if m:
+                            matched_any = True
+                            ln = int(m.group(1))
+                            if changed_lines is None or ln in changed_lines:
+                                issues.append(f"{display_name}:{ln}: {m.group(2)}")
+                    if rc != 0 and not matched_any:
+                        err_msg = (err or out).strip().splitlines()[:1]
+                        issues.append(f"{display_name}: {stem} failed (rc={rc}): {err_msg[0] if err_msg else 'unknown error'}")
 
-    elif ext == ".json":
-        try:
-            json.loads(text)
-        except json.JSONDecodeError as exc:
-            issues.append(f"{path.name}:{exc.lineno}: JSONDecodeError: {exc.msg}")
+        elif ext == ".json":
+            try:
+                json.loads(text)
+            except json.JSONDecodeError as exc:
+                issues.append(f"{display_name}:{exc.lineno}: JSONDecodeError: {exc.msg}")
 
-    elif ext == ".toml" and tomllib is not None:
-        try:
-            tomllib.loads(text)
-        except Exception as exc:
-            issues.append(f"{path.name}: TOML error: {exc}")
+        elif ext == ".toml" and tomllib is not None:
+            try:
+                tomllib.loads(text)
+            except Exception as exc:
+                issues.append(f"{display_name}: TOML error: {exc}")
 
-    elif ext in {".yml", ".yaml"}:
-        for idx, line in enumerate(text.splitlines(), 1):
-            if "\t" in line and (changed_lines is None or idx in changed_lines):
-                issues.append(f"{path.name}:{idx}: tab character in YAML indentation")
+        elif ext in {".yml", ".yaml"}:
+            for idx, line in enumerate(text.splitlines(), 1):
+                if "\t" in line and (changed_lines is None or idx in changed_lines):
+                    issues.append(f"{display_name}:{idx}: tab character in YAML indentation")
 
-    elif ext in {".js", ".mjs", ".cjs"} and shutil.which("node"):
-        p = subprocess.run(
-            ["node", "--check", str(path)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20
-        )
-        if p.returncode != 0:
-            issues.append((p.stderr or p.stdout).strip() or f"node --check failed on {path.name}")
+        elif ext in {".js", ".mjs", ".cjs"} and shutil.which("node"):
+            rc, out, err = _run_linter(["node", "--check", str(ensure_path())], "node --check", timeout=20)
+            if rc != 0:
+                issues.append((err or out).strip() or f"node --check failed on {display_name}")
 
-    elif ext == ".sh" or (ext == "" and is_shell_shebang(path)):
-        sh_bin = usable_bash() or shutil.which("sh")
-        if sh_bin:
-            p = subprocess.run(
-                [sh_bin, "-n", str(path)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15
-            )
-            if p.returncode != 0:
-                issues.append((p.stderr or p.stdout).strip() or f"{Path(sh_bin).name} -n failed on {path.name}")
+        elif ext in {".sh", ".bash"} or (ext == "" and detect_shell_kind(text, ext) is not None):
+            sh_kind = detect_shell_kind(text, ext) or "sh"
+            sh_bin = usable_shell(sh_kind)
+            if sh_bin:
+                rc, out, err = _run_linter([sh_bin, "-n", str(ensure_path())], f"{Path(sh_bin).name} -n", timeout=15)
+                if rc != 0:
+                    issues.append((err or out).strip() or f"{Path(sh_bin).name} -n failed on {display_name}")
 
-    elif ext == ".go" and shutil.which("gofmt"):
-        p = subprocess.run(
-            ["gofmt", "-e", str(path)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20
-        )
-        if p.returncode != 0:
-            issues.append((p.stderr or p.stdout).strip() or f"gofmt syntax error in {path.name}")
+        elif ext == ".go" and shutil.which("gofmt"):
+            rc, out, err = _run_linter(["gofmt", "-e", str(ensure_path())], "gofmt", timeout=20)
+            if rc != 0:
+                issues.append((err or out).strip() or f"gofmt syntax error in {display_name}")
+    finally:
+        if tmp_path is not None:
+            tmp_path.unlink(missing_ok=True)
 
     return issues
+
+
+def check_file(path: Path, changed_lines: set[int] | None) -> list[str]:
+    ext = path.suffix.lower()
+    try:
+        with path.open("rb") as fh:
+            if b"\x00" in fh.read(4096):
+                return []
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError as exc:
+        return [f"{path.name}: unreadable ({exc})"]
+    return check_text(path.name, text, ext, changed_lines, disk_path=path)
 
 
 def main() -> int:

@@ -39,18 +39,10 @@ jobs:
           python -B SCRIPTS/build_registry.py --check
           python -B SCRIPTS/validate_stack.py
 
-      - name: Smoke test installer and ks-run
-        shell: bash
+      - name: Run hard-penalizer test suite (Python + Node CLI)
         run: |
-          TMP_HOME="$(mktemp -d)"
-          export KAWSAR_HOME_OVERRIDE="$TMP_HOME"
-          node bin/kawsar-stack.mjs --harnesses universal-agents --mode symlink
-          node bin/kawsar-stack.mjs --status
-          node bin/kawsar-stack.mjs --update
-          node bin/ks-run.mjs dispatch --list
-          node bin/kawsar-stack.mjs --harnesses universal-agents --mode copy
-          node bin/kawsar-stack.mjs --uninstall
-          rm -rf "$TMP_HOME"
+          python -B TESTS/test_stack_penalizer.py
+          node TESTS/test_cli_runner.mjs
 
       - name: Check npm tarball
         run: npm pack --dry-run

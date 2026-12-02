@@ -4,26 +4,25 @@ This file is the root entrypoint for any coding agent, IDE assistant, CLI harnes
 
 ## Core instructions
 
-Read and follow `CORE/KS-SYSTEM.md` (and `CORE/KS-MODES.md` when switching between `dev`, `research`, and `review` modes).
+Read and follow `CORE/KS-SYSTEM.md` (and `CORE/KS-MODES.md` when switching between `create`, `dev`, `research`, and `review` modes).
 
 ## Zero-config tool runner
 
-Run Kawsar-Stack tools from any repository with `ks-run <tool>` (auto-resolves `~/.kawsar-stack`, selects Python 3.9+ safely across Windows/macOS/Linux, and falls back to Node.js for `lookup`/`dispatch`/`gate` if Python is absent):
+Run Kawsar-Stack tools from any repository with `ks-run <tool>` (auto-resolves `./` -> `$KAWSAR_STACK_DIR` -> `~/.kawsar-stack`, selects Python 3.9+ safely across Windows/macOS/Linux, and falls back to Node.js for `lookup`/`dispatch`/`gate` if Python is absent):
 
 ```bash
-ks-run lookup --detect-stack .
-ks-run lookup "<task or phase>"
-ks-run lint --git-diff
+ks-run lookup --detect-stack . "<task or phase>"
+ks-run ui-audit .
 ks-run gate --double-confirm
 ```
 
 If `ks-run` is not installed globally, invoke `python3 -B "$KAWSAR_STACK_DIR/SCRIPTS/<script>.py"` directly.
 
-## Slash commands (20 commands)
+## Slash commands (25 commands)
 
-Start with `/ks-mode <task>` for automatic discovery, execution, and anti-fake 3-persona verification, or invoke a focused command directly:
+Start with `/ks-mode <task>` for automatic Track A/B routing, discovery, and anti-fake 3-persona verification, or invoke a focused command directly:
 
-`/ks-mode`, `/ks-help`, `/ks-plan`, `/ks-implement`, `/ks-design`, `/ks-build-fix`, `/ks-test`, `/ks-review`, `/ks-dual-review`, `/ks-audit`, `/ks-perf`, `/ks-cleanup`, `/ks-verify`, `/ks-loop`, `/ks-ship`, `/ks-docs`, `/ks-research`, `/ks-code2vid`, `/ks-session`, `/ks-learn`
+`/ks-mode`, `/ks-help`, `/ks-build`, `/ks-plan`, `/ks-implement`, `/ks-design`, `/ks-slides`, `/ks-migrate`, `/ks-formal`, `/ks-compress`, `/ks-build-fix`, `/ks-test`, `/ks-review`, `/ks-dual-review`, `/ks-audit`, `/ks-perf`, `/ks-cleanup`, `/ks-verify`, `/ks-loop`, `/ks-ship`, `/ks-docs`, `/ks-research`, `/ks-code2vid`, `/ks-session`, `/ks-learn`
 
 Inspect exact files and context token counts for any command:
 

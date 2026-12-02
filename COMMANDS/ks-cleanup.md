@@ -33,7 +33,7 @@ Remove narration comments, dead code, unused imports, suppressions, and duplicat
    - Consolidate duplicated helpers appearing in >=2 files into 1 shared helper (check `ks-run gate --repo .` duplicate-helper scan).
    - Remove unjustified `# noqa`, `@ts-ignore`, or `as any` by fixing the underlying type/lint issue.
 3. **Verify zero behavior regression:**
-   - Run `ks-run lint --git-diff`, re-run full tests (`> 0` executed), and pass `ks-run gate --double-confirm`.
+   - Re-run full tests (`> 0` executed) and pass `ks-run gate --double-confirm` (includes diff-filtered lint).
 
 ## Output
 - Cleaned files, removed slop/duplicates summary, unchanged green test output (`> 0` tests), and `KS-GATE-PASS` stamp.

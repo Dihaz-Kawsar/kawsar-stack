@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "stack": "Kawsar-Stack",
   "routes": [
     {
@@ -7,6 +7,7 @@
         "constitution",
         "system prompt",
         "dev mode",
+        "create mode",
         "research mode",
         "review mode",
         "help",
@@ -36,6 +37,39 @@
     },
     {
       "keywords": [
+        "build app",
+        "greenfield",
+        "create app",
+        "mvp",
+        "prototype",
+        "web app",
+        "interactive app",
+        "game",
+        "arena",
+        "product craft"
+      ],
+      "skills": [
+        "ks-product-craft",
+        "ks-frontend-design",
+        "ks-browser-qa"
+      ],
+      "commands": [
+        "ks-build",
+        "ks-design"
+      ],
+      "agents": [
+        "ks-autonomous-worker"
+      ],
+      "rules": [
+        "rule-web"
+      ],
+      "scripts": [
+        "ui_audit",
+        "submit_gate"
+      ]
+    },
+    {
+      "keywords": [
         "implement",
         "feature",
         "endpoint",
@@ -54,7 +88,6 @@
         "ks-autonomous-worker"
       ],
       "scripts": [
-        "lint_edit_check",
         "submit_gate"
       ]
     },
@@ -79,7 +112,8 @@
         "ks-plan"
       ],
       "agents": [
-        "ks-architect-planner"
+        "ks-architect-planner",
+        "ks-fast-explorer"
       ]
     },
     {
@@ -104,7 +138,6 @@
         "ks-build-test-resolver"
       ],
       "scripts": [
-        "lint_edit_check",
         "submit_gate"
       ]
     },
@@ -195,21 +228,26 @@
         "ks-blast-radius"
       ],
       "commands": [
-        "ks-audit",
-        "ks-verify"
+        "ks-verify",
+        "ks-audit"
       ],
       "agents": [
         "ks-adversarial-evaluator"
       ],
       "scripts": [
-        "submit_gate",
-        "lint_edit_check"
+        "submit_gate"
       ]
     },
     {
       "keywords": [
         "security",
+        "security audit",
+        "red team",
         "owasp",
+        "perimeter",
+        "supply chain",
+        "binary audit",
+        "trust boundary",
         "auth",
         "secret",
         "injection",
@@ -220,7 +258,8 @@
         "reverse engineering"
       ],
       "skills": [
-        "ks-security-review"
+        "ks-security-review",
+        "ks-blast-radius"
       ],
       "packs": [
         "pack-security-audit"
@@ -249,8 +288,8 @@
         "accessibility",
         "a11y",
         "visual audit",
-        "animation",
-        "arena"
+        "ui animation",
+        "design"
       ],
       "skills": [
         "ks-frontend-design",
@@ -261,7 +300,7 @@
       ],
       "commands": [
         "ks-design",
-        "ks-implement"
+        "ks-build"
       ],
       "scripts": [
         "ui_audit"
@@ -273,6 +312,111 @@
         "rule-web",
         "rule-react",
         "rule-typescript"
+      ]
+    },
+    {
+      "keywords": [
+        "slides",
+        "presentation",
+        "pitch deck",
+        "keynote",
+        "slide deck",
+        "deck",
+        "talk"
+      ],
+      "skills": [
+        "ks-slide-craft",
+        "ks-frontend-design",
+        "ks-browser-qa"
+      ],
+      "commands": [
+        "ks-slides"
+      ],
+      "rules": [
+        "rule-web"
+      ],
+      "scripts": [
+        "ui_audit",
+        "submit_gate"
+      ]
+    },
+    {
+      "keywords": [
+        "compress",
+        "token",
+        "concise",
+        "terse",
+        "save tokens",
+        "compact markdown",
+        "trim docs",
+        "fast explorer",
+        "locate files"
+      ],
+      "skills": [
+        "ks-token-saver"
+      ],
+      "commands": [
+        "ks-compress"
+      ],
+      "agents": [
+        "ks-fast-explorer"
+      ],
+      "scripts": [
+        "doc_compress_check"
+      ]
+    },
+    {
+      "keywords": [
+        "migrate",
+        "migration",
+        "schema change",
+        "api migration",
+        "upgrade framework",
+        "breaking change",
+        "cutover",
+        "backfill"
+      ],
+      "skills": [
+        "ks-safe-migration",
+        "ks-blast-radius"
+      ],
+      "packs": [
+        "pack-databases"
+      ],
+      "commands": [
+        "ks-migrate"
+      ],
+      "agents": [
+        "ks-fast-explorer",
+        "ks-code-reviewer"
+      ],
+      "scripts": [
+        "codemaps",
+        "submit_gate"
+      ]
+    },
+    {
+      "keywords": [
+        "formal",
+        "tla",
+        "tlc",
+        "lean",
+        "model check",
+        "state machine",
+        "concurrency invariant",
+        "protocol verification"
+      ],
+      "skills": [
+        "ks-blueprint"
+      ],
+      "packs": [
+        "pack-formal-verification"
+      ],
+      "commands": [
+        "ks-formal"
+      ],
+      "agents": [
+        "ks-architect-planner"
       ]
     },
     {
@@ -318,7 +462,7 @@
       "keywords": [
         "swarm",
         "parallel",
-        "arena",
+        "candidate arena",
         "best of n",
         "worktree",
         "candidates",
@@ -385,7 +529,8 @@
         "ks-docs"
       ],
       "agents": [
-        "ks-docs-maintainer"
+        "ks-docs-maintainer",
+        "ks-fast-explorer"
       ],
       "scripts": [
         "codemaps",
@@ -444,7 +589,6 @@
         "rust",
         "cargo",
         "cpp",
-        "c++",
         "csharp",
         "dotnet",
         "fsharp"
@@ -512,7 +656,6 @@
         "sql",
         "postgres",
         "mysql",
-        "migration",
         "prisma",
         "redis",
         "clickhouse",
@@ -543,7 +686,6 @@
       "keywords": [
         "video",
         "motion",
-        "animation",
         "remotion",
         "manim",
         "ffmpeg",
@@ -594,42 +736,6 @@
       ],
       "agents": [
         "ks-refactor-perf"
-      ]
-    },
-    {
-      "keywords": [
-        "security audit",
-        "red team",
-        "owasp",
-        "perimeter",
-        "supply chain",
-        "binary audit",
-        "trust boundary"
-      ],
-      "skills": [
-        "ks-security-review",
-        "ks-blast-radius"
-      ],
-      "packs": [
-        "pack-security-audit"
-      ],
-      "commands": [
-        "ks-audit"
-      ],
-      "agents": [
-        "ks-security-auditor"
-      ]
-    },
-    {
-      "keywords": [
-        "formal",
-        "tla",
-        "lean",
-        "model check",
-        "state machine"
-      ],
-      "packs": [
-        "pack-formal-verification"
       ]
     },
     {

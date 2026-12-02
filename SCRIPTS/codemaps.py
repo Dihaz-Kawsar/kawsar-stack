@@ -22,13 +22,13 @@ SYM_PATTERNS: dict[str, re.Pattern[str]] = {
 
 
 def extract_symbols(path: Path, limit: int = 8) -> list[str]:
-    if path.stat().st_size > 250_000:
-        return []
-    ext = path.suffix.lower()
     try:
+        if not path.is_file() or path.stat().st_size > 250_000:
+            return []
         src = path.read_text(encoding="utf-8", errors="replace")
     except OSError:
         return []
+    ext = path.suffix.lower()
     syms: list[str] = []
     if ext == ".py":
         try:

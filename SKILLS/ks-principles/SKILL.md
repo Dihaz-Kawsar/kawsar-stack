@@ -33,7 +33,7 @@ Before designing, editing, or reviewing code to keep solutions minimal, root-cau
 17. **Build the lever:** Automate repeated checks into scripts/lints instead of repeating manual steps.
 
 ## Process & Type Discipline (18–21)
-18. **Guard context:** Use targeted reads and `${KAWSAR_STACK_DIR:-.}/SCRIPTS/filemap.py`.
+18. **Guard context:** Use targeted reads, `ks-run filemap <file>`, and `AGENTS/ks-fast-explorer.md`.
 19. **Never block on the human:** Proceed on reversible work; pause only on irreversible choices.
 20. **Encode repeated lessons:** Convert recurring mistakes into types, lints, or tests—docs last.
 21. **Type-system discipline:** Prefer tagged unions/sum types over optional-property bags, parse untrusted data at boundaries into typed structures, enforce exhaustive matching on variants, avoid unsafe casts/untyped escape hatches, and brand distinct primitive IDs where confusion causes bugs.

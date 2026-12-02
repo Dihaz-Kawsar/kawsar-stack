@@ -40,6 +40,11 @@
         "inferred",
         "guessed"
       ]
+    },
+    "citation-list-v1": {
+      "description": "Line-only path:START-END reason citation list returned by fast read-only explorers.",
+      "format": "path/to/file.ext:START-END  <1-line reason>",
+      "empty_fallback": "no relevant locations found"
     }
   }
 }

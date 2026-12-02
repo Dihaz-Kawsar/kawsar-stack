@@ -38,7 +38,7 @@ Isolate real performance bottlenecks with profiler evidence, fix algorithmically
 3. **Minimal algorithmic/structural optimization:**
    - State 4-line Pre-Edit Contract; fix algorithmic complexity, allocations, N+1 queries, or lock contention without obscuring clarity or duplicating helpers.
 4. **Identical-condition A/B verification & completion gate:**
-   - Run `ks-run lint --git-diff`, re-run the exact baseline benchmark under identical conditions, run full functional tests (`> 0` executed), and pass `ks-run gate --double-confirm` (Pass 1 -> 3-persona audit + `--check-cmd` -> Pass 2 `KS-GATE-PASS`).
+   - Re-run the exact baseline benchmark under identical conditions, run full functional tests (`> 0` executed), and pass `ks-run gate --double-confirm` (Pass 1 -> 3-persona audit + `--check-cmd` -> Pass 2 via `--audit - <<'EOF'` -> `KS-GATE-PASS`).
 
 ## Output
 - Profiler hotspot (`file:line`), 4-gate benchmark vetting check, Before/After A/B table (`p50`/`p95`/`p99`, delta), functional test proof, and `KS-GATE-PASS` stamp.

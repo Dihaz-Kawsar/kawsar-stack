@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "stack": "Kawsar-Stack",
-  "total": 20,
+  "total": 25,
   "commands": {
     "ks-audit": {
       "id": "ks-audit",
@@ -67,6 +67,44 @@
         "rules"
       ]
     },
+    "ks-build": {
+      "id": "ks-build",
+      "command": "/ks-build",
+      "description": "Build a complete greenfield app, interactive tool, or full-stack feature using Track B experience-first product craft, studio visuals, and real browser QA.",
+      "args": "<app, tool, or feature to build>",
+      "command_file": "COMMANDS/ks-build.md",
+      "core": [
+        "CORE/KS-SYSTEM.md",
+        "CORE/KS-MODES.md"
+      ],
+      "skills": [
+        "SKILLS/ks-product-craft/SKILL.md",
+        "SKILLS/ks-frontend-design/SKILL.md",
+        "SKILLS/ks-browser-qa/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-autonomous-worker.md",
+      "agents": [],
+      "subagents": [
+        "AGENTS/ks-fast-explorer.md",
+        "AGENTS/ks-adversarial-evaluator.md"
+      ],
+      "rules": [
+        "RULES/common.md",
+        "RULES/web.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/ks_lookup.py",
+        "SCRIPTS/ui_audit.py",
+        "SCRIPTS/submit_gate.py"
+      ],
+      "auto_detect_stack": true,
+      "stack_inject": [
+        "rules",
+        "packs"
+      ]
+    },
     "ks-cleanup": {
       "id": "ks-cleanup",
       "command": "/ks-cleanup",
@@ -128,14 +166,44 @@
         "rules"
       ]
     },
+    "ks-compress": {
+      "id": "ks-compress",
+      "command": "/ks-compress",
+      "description": "Switch KS-CONCISE verbosity mode (ultra | standard | off) or run deterministically validated structural compression on markdown context/memory files.",
+      "args": "[ultra | standard | off | <markdown-file>]",
+      "command_file": "COMMANDS/ks-compress.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-token-saver/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-docs-maintainer.md",
+      "agents": [],
+      "subagents": [],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/doc_compress_check.py",
+        "SCRIPTS/submit_gate.py"
+      ],
+      "auto_detect_stack": false,
+      "stack_inject": [
+        "rules"
+      ]
+    },
     "ks-design": {
       "id": "ks-design",
       "command": "/ks-design",
-      "description": "Build or visually audit frontend interfaces with studio-grade art direction, expressive typography, motion choreography, WCAG 2.2 AA accessibility, and live browser QA.",
+      "description": "Build or visually audit frontend interfaces with subject-authentic art direction, expressive typography, rich motion, WCAG 2.2 AA accessibility, and live browser polish.",
       "args": "[--audit | --build] <page or component>",
       "command_file": "COMMANDS/ks-design.md",
       "core": [
-        "CORE/KS-SYSTEM.md"
+        "CORE/KS-SYSTEM.md",
+        "CORE/KS-MODES.md"
       ],
       "skills": [
         "SKILLS/ks-frontend-design/SKILL.md",
@@ -157,7 +225,6 @@
       "scripts": [
         "SCRIPTS/ks_lookup.py",
         "SCRIPTS/ui_audit.py",
-        "SCRIPTS/lint_edit_check.py",
         "SCRIPTS/submit_gate.py"
       ],
       "auto_detect_stack": false,
@@ -228,6 +295,41 @@
         "agents"
       ]
     },
+    "ks-formal": {
+      "id": "ks-formal",
+      "command": "/ks-formal",
+      "description": "Formally specify and model-check state machines, concurrency protocols, retries, and lock invariants via TLA+/TLC, Lean 4, or executable statecharts.",
+      "args": "<protocol, state machine, or concurrency invariant>",
+      "command_file": "COMMANDS/ks-formal.md",
+      "core": [
+        "CORE/KS-SYSTEM.md",
+        "CORE/KS-MODES.md"
+      ],
+      "skills": [
+        "SKILLS/ks-blueprint/SKILL.md"
+      ],
+      "packs": [
+        "PACKS/formal-verification/SKILL.md"
+      ],
+      "agent": "AGENTS/ks-architect-planner.md",
+      "agents": [],
+      "subagents": [
+        "AGENTS/ks-adversarial-evaluator.md"
+      ],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/ks_lookup.py",
+        "SCRIPTS/filemap.py",
+        "SCRIPTS/submit_gate.py"
+      ],
+      "auto_detect_stack": false,
+      "stack_inject": [
+        "rules"
+      ]
+    },
     "ks-help": {
       "id": "ks-help",
       "command": "/ks-help",
@@ -260,7 +362,7 @@
     "ks-implement": {
       "id": "ks-implement",
       "command": "/ks-implement",
-      "description": "Execute a scoped feature or fix using repro-first, minimal-diff, verified steps and the anti-fake gate.",
+      "description": "Execute a scoped feature or fix using Track A repro-first surgical edits, TDD when requested, and the anti-fake gate.",
       "args": "[--tdd] <task or plan step>",
       "command_file": "COMMANDS/ks-implement.md",
       "core": [
@@ -274,6 +376,7 @@
       "agent": "AGENTS/ks-autonomous-worker.md",
       "agents": [],
       "subagents": [
+        "AGENTS/ks-fast-explorer.md",
         "AGENTS/ks-adversarial-evaluator.md"
       ],
       "rules": [
@@ -283,7 +386,6 @@
       "scripts": [
         "SCRIPTS/ks_lookup.py",
         "SCRIPTS/filemap.py",
-        "SCRIPTS/lint_edit_check.py",
         "SCRIPTS/submit_gate.py"
       ],
       "auto_detect_stack": true,
@@ -356,10 +458,48 @@
         "rules"
       ]
     },
+    "ks-migrate": {
+      "id": "ks-migrate",
+      "command": "/ks-migrate",
+      "description": "Execute safe repo-wide schema, database, dependency, or breaking API migrations with exhaustive caller tracing, rollback safety, and atomic cutover.",
+      "args": "<migration target or breaking change>",
+      "command_file": "COMMANDS/ks-migrate.md",
+      "core": [
+        "CORE/KS-SYSTEM.md",
+        "CORE/KS-MODES.md"
+      ],
+      "skills": [
+        "SKILLS/ks-safe-migration/SKILL.md",
+        "SKILLS/ks-blast-radius/SKILL.md"
+      ],
+      "packs": [
+        "PACKS/databases/SKILL.md"
+      ],
+      "agent": "AGENTS/ks-autonomous-worker.md",
+      "agents": [],
+      "subagents": [
+        "AGENTS/ks-fast-explorer.md",
+        "AGENTS/ks-code-reviewer.md"
+      ],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/ks_lookup.py",
+        "SCRIPTS/codemaps.py",
+        "SCRIPTS/submit_gate.py"
+      ],
+      "auto_detect_stack": true,
+      "stack_inject": [
+        "rules",
+        "packs"
+      ]
+    },
     "ks-mode": {
       "id": "ks-mode",
       "command": "/ks-mode",
-      "description": "Default Kawsar-Stack orchestrator mode that automatically discovers rules/packs/skills, executes minimal root-cause edits, and enforces the anti-fake 3-persona gate.",
+      "description": "Default Kawsar-Stack orchestrator mode that selects Track A (FIX) or Track B (CREATE/UI), auto-discovers stack assets, and enforces the anti-fake 3-persona gate.",
       "args": "[<task or request>]",
       "command_file": "COMMANDS/ks-mode.md",
       "core": [
@@ -374,6 +514,7 @@
       "agent": "AGENTS/ks-autonomous-worker.md",
       "agents": [],
       "subagents": [
+        "AGENTS/ks-fast-explorer.md",
         "AGENTS/ks-code-reviewer.md",
         "AGENTS/ks-adversarial-evaluator.md"
       ],
@@ -385,7 +526,6 @@
         "SCRIPTS/ks_lookup.py",
         "SCRIPTS/ks_dispatch.py",
         "SCRIPTS/filemap.py",
-        "SCRIPTS/lint_edit_check.py",
         "SCRIPTS/submit_gate.py"
       ],
       "auto_detect_stack": true,
@@ -583,6 +723,40 @@
         "rules"
       ]
     },
+    "ks-slides": {
+      "id": "ks-slides",
+      "command": "/ks-slides",
+      "description": "Build a zero-dependency animated HTML presentation or pitch deck with strict 16:9 viewport-fit verification, crisp typography, and keyboard navigation.",
+      "args": "<topic, repo, or deck outline>",
+      "command_file": "COMMANDS/ks-slides.md",
+      "core": [
+        "CORE/KS-SYSTEM.md",
+        "CORE/KS-MODES.md"
+      ],
+      "skills": [
+        "SKILLS/ks-slide-craft/SKILL.md",
+        "SKILLS/ks-frontend-design/SKILL.md",
+        "SKILLS/ks-browser-qa/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-autonomous-worker.md",
+      "agents": [],
+      "subagents": [],
+      "rules": [
+        "RULES/common.md",
+        "RULES/web.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/ks_lookup.py",
+        "SCRIPTS/ui_audit.py",
+        "SCRIPTS/submit_gate.py"
+      ],
+      "auto_detect_stack": false,
+      "stack_inject": [
+        "rules"
+      ]
+    },
     "ks-test": {
       "id": "ks-test",
       "command": "/ks-test",
@@ -640,7 +814,6 @@
       "manifests": [],
       "scripts": [
         "SCRIPTS/ks_lookup.py",
-        "SCRIPTS/lint_edit_check.py",
         "SCRIPTS/submit_gate.py"
       ],
       "auto_detect_stack": true,

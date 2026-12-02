@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded GitHub PR/CI/review poller (handles CheckRun + StatusContext + null reviewDecision + first-poll baseline)."""
+"""Bounded GitHub PR/CI/review poller (handles CheckRun + StatusContext + isDraft + BLOCKED/UNSTABLE + null reviewDecision)."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import subprocess
 import sys
 import time
 
-FIELDS = "number,state,mergeStateStatus,reviewDecision,statusCheckRollup,comments,reviews"
+FIELDS = "number,state,isDraft,mergeStateStatus,reviewDecision,statusCheckRollup,comments,reviews"
 FAIL_CONCLUSIONS = {"FAILURE", "ERROR", "TIMED_OUT", "CANCELLED", "ACTION_REQUIRED", "STARTUP_FAILURE"}
 
 
@@ -75,30 +75,34 @@ def evaluate_poll(
     if state == "CLOSED":
         return 1, "stop: closed", c_len, r_len
 
-    if seen_comments is not None and c_len > seen_comments:
-        if until == "any":
-            return 1, f"stop: {c_len - seen_comments} new comment(s)", c_len, r_len
-    if seen_reviews is not None and r_len > seen_reviews:
-        if until == "any":
-            return 1, f"stop: {r_len - seen_reviews} new review(s)", c_len, r_len
+    if seen_comments is not None and c_len > seen_comments and until == "any":
+        return 1, f"stop: {c_len - seen_comments} new comment(s)", c_len, r_len
+    if seen_reviews is not None and r_len > seen_reviews and until == "any":
+        return 1, f"stop: {r_len - seen_reviews} new review(s)", c_len, r_len
 
-    failed, pending = classify_checks(data.get("statusCheckRollup") or [])
+    rollup = data.get("statusCheckRollup") or []
+    failed, pending = classify_checks(rollup)
     if failed:
         return 1, f"stop: failed checks ({', '.join(failed[:5])})", c_len, r_len
 
-    merge_state = str(data.get("mergeStateStatus") or "")
+    merge_state = str(data.get("mergeStateStatus") or "").upper()
     if merge_state in {"DIRTY", "BEHIND"}:
         return 1, f"stop: mergeStateStatus={merge_state}", c_len, r_len
 
-    review_dec = str(data.get("reviewDecision") or "")
+    review_dec = str(data.get("reviewDecision") or "").upper()
     if review_dec == "CHANGES_REQUESTED":
         return 1, "stop: changes requested", c_len, r_len
 
-    if not pending:
+    is_draft = bool(data.get("isDraft"))
+
+    # Empty statusCheckRollup is not treated as ready/green unless PR explicitly has checks or clean merge state
+    checks_green = bool(rollup) and not pending
+    if checks_green:
         if until == "green":
             return 0, "stop: checks green", c_len, r_len
-        if until == "ready" and review_dec in {"APPROVED", ""}:
-            return 0, "stop: ready", c_len, r_len
+        if until in {"ready", "any"}:
+            if not is_draft and merge_state not in {"BLOCKED", "UNSTABLE", "DRAFT"} and review_dec in {"APPROVED", ""}:
+                return 0, "stop: ready", c_len, r_len
 
     return None, "", c_len, r_len
 
