@@ -43,7 +43,7 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 | `.github/ISSUE_TEMPLATE/bug_report.md` | Installer/CI | ~89 | GitHub bug report issue template. |
 | `.github/ISSUE_TEMPLATE/feature_request.md` | Installer/CI | ~76 | GitHub feature request issue template. |
 | `.github/PULL_REQUEST_TEMPLATE.md` | Installer/CI | ~68 | Pull request checklist template. |
-| `.github/workflows/ci.yml` | Installer/CI | ~332 | GitHub Actions CI running syntax, manifest freshness, and stack validation on Ubuntu, macOS, and Windows. |
+| `.github/workflows/ci.yml` | Installer/CI | ~411 | GitHub Actions CI running syntax, manifest freshness, and stack validation on Ubuntu, macOS, and Windows. |
 | `.gitignore` | Meta | ~20 | Git ignore patterns for bytecode, tarballs, and local session files. |
 | `AGENTS.md` | Always-On | ~382 | Universal root entrypoint auto-discovered by coding harnesses that read AGENTS.md. |
 | `AGENTS/ks-adversarial-evaluator.md` | Agent | ~391 | Generator-separated 3-perspective runtime & spec verifier |
