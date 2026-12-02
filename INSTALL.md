@@ -7,6 +7,10 @@ Kawsar-Stack works on Windows, macOS, and Linux. You need Node.js 18+ for the in
 Install globally from GitHub and run the setup wizard:
 
 ```bash
+# npm 12+ (npm 12 disables git fetches by default via allow-git=none)
+npm install -g --allow-git=all github:Dihaz-Kawsar/kawsar-stack && kawsar-stack
+
+# npm 11 and earlier
 npm install -g github:Dihaz-Kawsar/kawsar-stack && kawsar-stack
 ```
 

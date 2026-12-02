@@ -12,6 +12,10 @@ Harness-agnostic operating rules, skills, `/ks-*` slash commands, and verificati
 Requires Node.js 18+ (installer and `ks-run` wrapper) and Python 3.9+ (verification scripts; `ks-run` falls back to Node.js for `lookup`, `dispatch`, and basic `gate` when Python is unavailable).
 
 ```bash
+# npm 12+ (git fetches are disabled by default in npm 12)
+npm install -g --allow-git=all github:Dihaz-Kawsar/kawsar-stack && kawsar-stack
+
+# npm 11 and earlier
 npm install -g github:Dihaz-Kawsar/kawsar-stack && kawsar-stack
 ```
 

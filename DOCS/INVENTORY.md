@@ -94,7 +94,7 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 | `HOOKS/README.md` | Docs | ~192 | Instructions for installing and using Kawsar-Stack git and stop hooks. |
 | `HOOKS/ks-stop-hook.py` | Hooks | ~534 | Portable Stop/pre-completion hook checking that dirty repos have a verified submit_gate.py receipt matching the live tree fingerprint. |
 | `HOOKS/pre-commit` | Hooks | ~619 | Portable POSIX sh git pre-commit hook using ks-run or safe Python probing for staged hygiene and syntax checks. |
-| `INSTALL.md` | Docs | ~990 | Cross-platform installation, update, flags, environment setup, and custom harness guide. |
+| `INSTALL.md` | Docs | ~1033 | Cross-platform installation, update, flags, environment setup, and custom harness guide. |
 | `LICENSE` | Meta | ~267 | MIT License. |
 | `MANIFESTS/commands.json` | Manifests | ~4533 | Auto-generated command dispatch map used by ks_dispatch.py and external harnesses. |
 | `MANIFESTS/profiles/full.json` | Manifests | ~60 | Full stack file list profile. |
@@ -119,7 +119,7 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 | `PACKS/research-docs/SKILL.md` | Pack | ~397 | Tool-agnostic deep research, sparse-clue OSINT triangulation, version-grounded docs, and living-docs governance. |
 | `PACKS/security-audit/SKILL.md` | Pack | ~456 | Web perimeter OWASP audits, external tool-server/plugin pinning, agent boundary hardening, and bounded CLI reverse engineering. |
 | `PACKS/video-motion/SKILL.md` | Pack | ~470 | Framework-agnostic motion doctrine (easing curves, match-cuts, seams, captions) plus Remotion, Manim, and FFmpeg workflows. |
-| `README.md` | Docs | ~2019 | Project overview, quick install instructions, and directory summary. |
+| `README.md` | Docs | ~2059 | Project overview, quick install instructions, and directory summary. |
 | `RULES/README.md` | Docs | ~120 | Overview of always-on common rules vs on-demand language rules. |
 | `RULES/common.md` | Rule | ~555 | Prompt-defense baseline, security hygiene, testing discipline, and canonical structured-verdict-v1 schema. |
 | `RULES/cpp.md` | Rule | ~135 | Non-negotiable engineering footguns and verification rules for C++. |
