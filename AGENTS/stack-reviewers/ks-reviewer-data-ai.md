@@ -1,6 +1,7 @@
 ---
 id: ks-reviewer-data-ai
 role: SQL, migrations, caching & ML/data pipeline reviewer
+description: SQL, migrations, caching & ML/data pipeline reviewer
 access: read-only
 tier: balanced
 capabilities: [read, search, exec]
@@ -11,6 +12,7 @@ rules:
   - RULES/common.md
 fresh_context: true
 output_contract: structured-verdict-v1
+mode: subagent
 ---
 
 # ks-reviewer-data-ai

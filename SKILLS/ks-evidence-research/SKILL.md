@@ -1,6 +1,6 @@
 ---
 id: ks-evidence-research
-name: Evidence-Grounded Multi-Source Research
+name: ks-evidence-research
 tier: core
 description: Version-grounded technical, literature, and codebase research with >=2 source triangulation, injection defense, and structured decision briefs.
 triggers: [research, investigate, evaluate, compare, literature, rfc, benchmark study, decision brief]

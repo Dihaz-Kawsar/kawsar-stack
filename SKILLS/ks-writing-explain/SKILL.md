@@ -1,6 +1,6 @@
 ---
 id: ks-writing-explain
-name: Technical Writing, Unslop & Codebase Explanation
+name: ks-writing-explain
 tier: core
 description: Citation-grounded codebase walkthroughs, Diataxis technical writing, and strict AI-slop prose cleanup.
 triggers: [explain, walkthrough, docs, technical writing, unslop, prose, readme]

@@ -1,6 +1,6 @@
 ---
 id: pack-research-docs
-name: Evidence Research, OSINT & Living Docs Pack
+name: ks-pack-research-docs
 tier: pack
 description: Tool-agnostic deep research, sparse-clue OSINT triangulation, version-grounded docs, and living-docs governance.
 triggers: [research, osint, literature review, scientific, living docs, citation]

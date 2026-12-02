@@ -1,6 +1,6 @@
 ---
 id: ks-tdd
-name: Behavioral Bug-Fix TDD
+name: ks-tdd
 tier: core
 description: Prove a true-red behavioral test fails for the exact bug, apply the minimal root-cause fix, and check sibling paths.
 triggers: [tdd, failing test, unit test, regression test, bug fix]

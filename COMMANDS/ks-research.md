@@ -1,5 +1,6 @@
 ---
 id: ks-research
+name: ks-research
 command: /ks-research
 description: Multi-source evidence-grounded technical, literature, and codebase research with version grounding, triangulation, and decision brief.
 args: "[--mode decision|eval|literature|codebase] [--out <report.md>] <topic or question>"
@@ -9,7 +10,7 @@ skills:
   - SKILLS/ks-evidence-research/SKILL.md
 packs:
   - PACKS/research-docs/SKILL.md
-agent: AGENTS/ks-research-analyst.md
+ks_agent: AGENTS/ks-research-analyst.md
 rules:
   - RULES/common.md
 scripts:
@@ -39,3 +40,6 @@ Conduct evidence-grounded multi-source technical, literature, or hybrid codebase
 
 ## Output
 - Structured Decision Brief with zero unsourced factual claims and untouched repo `git status` (unless `--out` was requested).
+
+## Input
+$ARGUMENTS

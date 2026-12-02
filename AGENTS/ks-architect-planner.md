@@ -1,6 +1,7 @@
 ---
 id: ks-architect-planner
 role: Grounded architecture, interface & step-plan specialist
+description: Grounded architecture, interface & step-plan specialist
 access: read-only
 tier: reasoning
 capabilities: [read, search, exec]
@@ -10,6 +11,7 @@ skills:
   - SKILLS/ks-sharpen/SKILL.md
 fresh_context: true
 output_contract: structured-verdict-v1
+mode: subagent
 ---
 
 # ks-architect-planner

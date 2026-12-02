@@ -1,6 +1,6 @@
 ---
 id: ks-swarm-arena
-name: Parallel Swarm, Best-of-N Arena & Eval Loop
+name: ks-swarm-arena
 tier: core
 description: Disjoint parallel fan-out (swarm), Best-of-N isolated candidates + grafting (arena), and generator-evaluator loop (eval), with single-agent fallbacks.
 triggers: [swarm, parallel, arena, best of n, fan out, worktree, candidates, eval loop]

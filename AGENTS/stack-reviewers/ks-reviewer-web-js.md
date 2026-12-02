@@ -1,6 +1,7 @@
 ---
 id: ks-reviewer-web-js
 role: TypeScript, React, Vue, NestJS & WCAG 2.2 accessibility reviewer
+description: TypeScript, React, Vue, NestJS & WCAG 2.2 accessibility reviewer
 access: read-only
 tier: balanced
 capabilities: [read, search, exec]
@@ -13,6 +14,7 @@ rules:
   - RULES/web.md
 fresh_context: true
 output_contract: structured-verdict-v1
+mode: subagent
 ---
 
 # ks-reviewer-web-js

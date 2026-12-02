@@ -1,6 +1,6 @@
 ---
 id: pack-video-motion
-name: Programmatic Video & Motion Design Craft Pack
+name: ks-pack-video-motion
 tier: pack
 description: Framework-agnostic motion doctrine (easing curves, match-cuts, seams, captions) plus Remotion, Manim, and FFmpeg workflows.
 triggers: [video, motion, animation, remotion, manim, ffmpeg, gsap, captions, transitions]

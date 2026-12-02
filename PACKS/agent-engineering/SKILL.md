@@ -1,6 +1,6 @@
 ---
 id: pack-agent-engineering
-name: Agent Harness, Eval & Skill Authoring Pack
+name: ks-pack-agent-engineering
 tier: pack
 description: Designing reliable agent loops, tool schemas, generator-evaluator separation, pass@k evals, and crisp operational skills.
 triggers: [agent harness, eval, skill author, create skill, loop design, pass@k, tool schema]

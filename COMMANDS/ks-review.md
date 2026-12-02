@@ -1,5 +1,6 @@
 ---
 id: ks-review
+name: ks-review
 command: /ks-review
 description: Run a cold-outsider code review on uncommitted changes, a branch diff, or a PR using structured-verdict-v1.
 args: "[--base <branch> | --pr <num> | --files <paths>]"
@@ -8,7 +9,7 @@ core:
 skills:
   - SKILLS/ks-review-loop/SKILL.md
   - SKILLS/ks-blast-radius/SKILL.md
-agent: AGENTS/ks-code-reviewer.md
+ks_agent: AGENTS/ks-code-reviewer.md
 rules:
   - RULES/common.md
 scripts:
@@ -42,3 +43,6 @@ Perform a cold, read-only outsider code review across correctness, edge cases, b
 - **Findings:** Numbered `F1 [BLOCKER|SHOULD|NIT] file:line - verified claim (measured) -> concrete fix`.
 - **Checks Run:** Exact commands + observed outputs.
 - **Open Risks:** Unverified external areas (`inferred`/`guessed`).
+
+## Input
+$ARGUMENTS

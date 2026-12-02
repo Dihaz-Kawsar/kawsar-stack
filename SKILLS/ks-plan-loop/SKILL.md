@@ -1,6 +1,6 @@
 ---
 id: ks-plan-loop
-name: Structured Plan & Critique Loop
+name: ks-plan-loop
 tier: core
 description: Write a 3-10 step dependency-ordered plan with per-step runnable checks, critique once in fresh context, then execute.
 triggers: [plan, roadmap, multi-step, breakdown, accept, criteria]

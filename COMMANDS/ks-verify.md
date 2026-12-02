@@ -1,5 +1,6 @@
 ---
 id: ks-verify
+name: ks-verify
 command: /ks-verify
 description: Run the 6-phase verification ladder and anti-fake 3-perspective completion gate before declaring any task done.
 args: "[--security] [--blast-radius]"
@@ -7,7 +8,7 @@ core:
   - CORE/KS-SYSTEM.md
 skills:
   - SKILLS/ks-verify-loop/SKILL.md
-agent: AGENTS/ks-adversarial-evaluator.md
+ks_agent: AGENTS/ks-adversarial-evaluator.md
 subagents:
   - AGENTS/ks-security-auditor.md
 rules:
@@ -43,3 +44,6 @@ Execute the complete 6-phase verification ladder and mechanically enforced 3-per
 - **Verdict:** `PASS | WARN | FAIL | BLOCKED`
 - **Scope & Checks Run:** Commands, exit codes, observed counts (`> 0`), `KS-GATE-PASS` stamp.
 - **Findings & Open Risks:** Confirmed defects (must be 0 `BLOCKER` for `PASS`) and external blockers only.
+
+## Input
+$ARGUMENTS

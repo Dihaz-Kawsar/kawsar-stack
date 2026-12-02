@@ -1,5 +1,6 @@
 ---
 id: ks-dual-review
+name: ks-dual-review
 command: /ks-dual-review
 description: Run 2 independent fresh-context reviewers plus patch-judge reconciliation for high-stakes diffs.
 args: "[--rounds 1-3] [--base <branch>]"
@@ -8,7 +9,7 @@ core:
 skills:
   - SKILLS/ks-review-loop/SKILL.md
   - SKILLS/ks-swarm-arena/SKILL.md
-agent: AGENTS/ks-code-reviewer.md
+ks_agent: AGENTS/ks-code-reviewer.md
 subagents:
   - AGENTS/ks-patch-judge.md
 rules:
@@ -41,3 +42,6 @@ Run two independent cold reviewers and reconcile disagreements with a patch judg
 - **Scope:** Files/diff reviewed (`measured`).
 - **Findings:** Reconciled numbered `F1 [BLOCKER|SHOULD|NIT] file:line - verified claim -> fix`.
 - **Checks Run & Open Risks:** Commands observed and external blockers only.
+
+## Input
+$ARGUMENTS

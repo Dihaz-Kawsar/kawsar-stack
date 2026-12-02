@@ -1,5 +1,6 @@
 ---
 id: ks-help
+name: ks-help
 command: /ks-help
 description: Route any task or stalled run to the exact Kawsar-Stack command, skill, pack, agent, rule, and script.
 args: "[<task or question> | --detect-stack | --list]"
@@ -7,7 +8,7 @@ core:
   - CORE/KS-SYSTEM.md
 skills:
   - SKILLS/ks-router/SKILL.md
-agent: AGENTS/ks-architect-planner.md
+ks_agent: AGENTS/ks-architect-planner.md
 rules:
   - RULES/common.md
 scripts:
@@ -33,3 +34,6 @@ Route a task, question, or stalled session to the exact Kawsar-Stack slash comma
 
 ## Output
 - Recommended `/ks-*` command, exact verified asset paths, token load, and immediate next step.
+
+## Input
+$ARGUMENTS

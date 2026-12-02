@@ -1,6 +1,6 @@
 ---
 id: ks-context-ledger
-name: Context Reset, Decision Ledger & Catchup
+name: ks-context-ledger
 tier: core
 description: Externalize long-run state cleanly outside git (avoiding submit_gate collisions), compact at phase boundaries, and give live-verified read-only catchups.
 triggers: [context, reset, ledger, progress, catchup, recall, memory, compact, handoff]

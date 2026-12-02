@@ -1,6 +1,7 @@
 ---
 id: ks-adversarial-evaluator
 role: Generator-separated 3-perspective runtime & spec verifier
+description: Generator-separated 3-perspective runtime & spec verifier
 access: read-only
 tier: reasoning
 capabilities: [read, search, exec, browser]
@@ -9,6 +10,7 @@ skills:
   - SKILLS/ks-browser-qa/SKILL.md
 fresh_context: true
 output_contract: structured-verdict-v1
+mode: subagent
 ---
 
 # ks-adversarial-evaluator

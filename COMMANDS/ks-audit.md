@@ -1,5 +1,6 @@
 ---
 id: ks-audit
+name: ks-audit
 command: /ks-audit
 description: Read-only adversarial security, supply-chain, trust-boundary, binary, and 5-level blast-radius audit.
 args: "[--perimeter | --deps | --binary <path> | --diff <base>] [<scope>]"
@@ -10,7 +11,7 @@ skills:
   - SKILLS/ks-blast-radius/SKILL.md
 packs:
   - PACKS/security-audit/SKILL.md
-agent: AGENTS/ks-security-auditor.md
+ks_agent: AGENTS/ks-security-auditor.md
 rules:
   - RULES/common.md
 scripts:
@@ -43,3 +44,6 @@ Run a read-only adversarial security and blast-radius audit across trust boundar
 - **Findings:** Numbered `F1 [BLOCKER|SHOULD|NIT] file:line - exploit path & verified claim (measured) -> concrete remediation`.
 - **Checks Run:** Commands + observed outputs.
 - **Open Risks:** External/untested boundaries (`inferred`/`guessed`).
+
+## Input
+$ARGUMENTS

@@ -1,6 +1,6 @@
 ---
 id: ks-router
-name: Kawsar-Stack Complete Asset Router
+name: ks-router
 tier: core
 description: Maps any task, domain, or stalled run to the exact Kawsar-Stack skill, pack, command, agent, or script (works with or without shell).
 triggers: [help, router, which skill, find skill, lookup, index, stuck]

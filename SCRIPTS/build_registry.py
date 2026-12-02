@@ -144,7 +144,7 @@ def build_commands_manifest() -> dict[str, object]:
             "core": list(fm.get("core") or []),
             "skills": list(fm.get("skills") or []),
             "packs": list(fm.get("packs") or []),
-            "agent": str(fm.get("agent") or ""),
+            "agent": str(fm.get("ks_agent") or fm.get("agent") or ""),
             "agents": list(fm.get("agents") or []),
             "subagents": list(fm.get("subagents") or []),
             "rules": list(fm.get("rules") or []),
@@ -242,9 +242,9 @@ def validate_cross_refs(entries: list[dict[str, object]]) -> list[str]:
                 if not (ROOT / ref_str).is_file():
                     errors.append(f"{rel}: missing {field} reference '{ref_str}'")
         if kind == "command":
-            aref = str(fm.get("agent") or "")
+            aref = str(fm.get("ks_agent") or fm.get("agent") or "")
             if aref and not (ROOT / aref).is_file():
-                errors.append(f"{rel}: missing agent reference '{aref}'")
+                errors.append(f"{rel}: missing ks_agent reference '{aref}'")
         if kind == "agent":
             tier = str(fm.get("tier") or "")
             if valid_tiers and tier not in valid_tiers:

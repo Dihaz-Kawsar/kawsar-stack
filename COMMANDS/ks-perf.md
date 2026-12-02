@@ -1,5 +1,6 @@
 ---
 id: ks-perf
+name: ks-perf
 command: /ks-perf
 description: Profile-first latency, memory, DB query, and repeatable benchmark vetting workflow with identical-condition A/B verification.
 args: "[--profile <cmd> | --memory | --db | --vet-bench <cmd>] [<target>]"
@@ -9,7 +10,7 @@ skills:
   - SKILLS/ks-perf-bench/SKILL.md
 packs:
   - PACKS/performance/SKILL.md
-agent: AGENTS/ks-refactor-perf.md
+ks_agent: AGENTS/ks-refactor-perf.md
 rules:
   - RULES/common.md
 scripts:
@@ -41,3 +42,6 @@ Isolate real performance bottlenecks with profiler evidence, fix algorithmically
 
 ## Output
 - Profiler hotspot (`file:line`), 4-gate benchmark vetting check, Before/After A/B table (`p50`/`p95`/`p99`, delta), functional test proof, and `KS-GATE-PASS` stamp.
+
+## Input
+$ARGUMENTS

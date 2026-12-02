@@ -1,5 +1,6 @@
 ---
 id: ks-test
+name: ks-test
 command: /ks-test
 description: Write failing behavioral tests first (TDD) or run localhost browser E2E QA verification.
 args: "[--tdd | --e2e | --target <path>]"
@@ -8,7 +9,7 @@ core:
 skills:
   - SKILLS/ks-tdd/SKILL.md
   - SKILLS/ks-verify-loop/SKILL.md
-agent: AGENTS/ks-build-test-resolver.md
+ks_agent: AGENTS/ks-build-test-resolver.md
 subagents:
   - AGENTS/ks-adversarial-evaluator.md
 rules:
@@ -38,3 +39,6 @@ Write high-signal behavioral tests (TDD) or execute live browser E2E QA with zer
 
 ## Output
 - Tests added/updated, exact test command + observed pass count (`> 0`), edge cases verified, and `KS-GATE-PASS` stamp.
+
+## Input
+$ARGUMENTS

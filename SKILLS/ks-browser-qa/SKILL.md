@@ -1,6 +1,6 @@
 ---
 id: ks-browser-qa
-name: Browser E2E & Click-Path QA
+name: ks-browser-qa
 tier: core
 description: Localhost-served browser verification, readiness polling, full click-path state audits, persistence checks, and zero-console-error verification.
 triggers: [browser, playwright, e2e, qa, click path, ui test, screenshot]

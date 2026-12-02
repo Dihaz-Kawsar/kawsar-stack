@@ -1,5 +1,6 @@
 ---
 id: ks-ship
+name: ks-ship
 command: /ks-ship
 description: Open, monitor, adopt, revive, or ship a PR with clean verification gates and explicit merge authorization.
 args: "[--ready | --merge | --watch <pr> | --revive <pr>]"
@@ -7,7 +8,7 @@ core:
   - CORE/KS-SYSTEM.md
 skills:
   - SKILLS/ks-pr-ship/SKILL.md
-agent: AGENTS/ks-autonomous-worker.md
+ks_agent: AGENTS/ks-autonomous-worker.md
 subagents:
   - AGENTS/ks-code-reviewer.md
 rules:
@@ -34,3 +35,6 @@ Prepare, open, monitor, or revive a pull request without bypassing verification 
 
 ## Output
 - Branch/PR URL, `KS-GATE-PASS` stamp, CI/review status (`measured`), and next action.
+
+## Input
+$ARGUMENTS

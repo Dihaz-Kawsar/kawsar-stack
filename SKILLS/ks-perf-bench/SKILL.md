@@ -1,6 +1,6 @@
 ---
 id: ks-perf-bench
-name: Profile-First Performance & Benchmark Vetting
+name: ks-perf-bench
 tier: core
 description: Profiler-backed bottleneck isolation, anti-DCE repeatable benchmarking (p50/p95/p99), and identical-condition A/B verification.
 triggers: [performance, perf, latency, profile, benchmark, throughput, memory, slow, optimize, flamegraph]

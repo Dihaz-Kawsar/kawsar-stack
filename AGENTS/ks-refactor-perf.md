@@ -1,6 +1,7 @@
 ---
 id: ks-refactor-perf
 role: DRY simplifier, dead-code cleaner & profiled perf optimizer
+description: DRY simplifier, dead-code cleaner & profiled perf optimizer
 access: read-write
 tier: balanced
 capabilities: [read, search, edit, exec]
@@ -9,6 +10,7 @@ skills:
   - PACKS/performance/SKILL.md
 fresh_context: true
 output_contract: structured-verdict-v1
+mode: subagent
 ---
 
 # ks-refactor-perf

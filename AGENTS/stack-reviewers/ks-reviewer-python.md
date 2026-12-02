@@ -1,6 +1,7 @@
 ---
 id: ks-reviewer-python
 role: Python, Django & FastAPI reviewer
+description: Python, Django & FastAPI reviewer
 access: read-only
 tier: balanced
 capabilities: [read, search, exec]
@@ -10,6 +11,7 @@ rules:
   - RULES/python.md
 fresh_context: true
 output_contract: structured-verdict-v1
+mode: subagent
 ---
 
 # ks-reviewer-python

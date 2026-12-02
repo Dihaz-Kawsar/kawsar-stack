@@ -1,5 +1,6 @@
 ---
 id: ks-implement
+name: ks-implement
 command: /ks-implement
 description: Execute a scoped feature or fix using repro-first, minimal-diff, verified steps and the anti-fake gate.
 args: "[--tdd] <task or plan step>"
@@ -8,7 +9,7 @@ core:
 skills:
   - SKILLS/ks-core-mode/SKILL.md
   - SKILLS/ks-verify-loop/SKILL.md
-agent: AGENTS/ks-autonomous-worker.md
+ks_agent: AGENTS/ks-autonomous-worker.md
 subagents:
   - AGENTS/ks-adversarial-evaluator.md
 rules:
@@ -42,3 +43,6 @@ Implement a scoped feature or bug fix with minimal root-cause edits, TDD when re
 
 ## Output
 - 1-line goal, changed paths, exact verification commands + observed output, `KS-GATE-PASS` stamp, and external blockers only.
+
+## Input
+$ARGUMENTS

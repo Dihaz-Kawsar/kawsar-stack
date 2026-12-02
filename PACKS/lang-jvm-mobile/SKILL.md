@@ -1,6 +1,6 @@
 ---
 id: pack-lang-jvm-mobile
-name: Java, Kotlin, Swift & Flutter Pack
+name: ks-pack-lang-jvm-mobile
 tier: pack
 description: JVM (Spring Boot, Quarkus, Kotlin) and mobile (Android, Swift/SwiftUI, Flutter/Dart) engineering patterns.
 triggers: [java, spring, quarkus, kotlin, android, swift, swiftui, flutter, dart]

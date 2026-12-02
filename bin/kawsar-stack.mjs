@@ -1,10 +1,14 @@
 #!/usr/bin/env node
 /**
  * Kawsar-Stack global CLI installer and updater (Windows, macOS, Linux).
- * Zero dependencies. Detects 24 AI harnesses, supports SymLink (global single source)
- * and Harness-Specific Copy modes, and handles fresh installs and updates.
+ * Zero dependencies. Mimics the universal Agent Skills canonical-store architecture:
+ * - Detects 24 AI harnesses accurately across OSes
+ * - Compiles harness-safe commands (no reserved frontmatter collisions) and SKILL.md slash commands
+ * - Supports SymLink (single global store with Windows junctions) and Harness-Specific Copy modes
+ * - Automatically configures KAWSAR_STACK_DIR and PATH in shell profiles (no manual setup required)
  */
 
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -18,12 +22,16 @@ const PKG_ROOT = path.resolve(__dirname, "..");
 const PKG_JSON = JSON.parse(fs.readFileSync(path.join(PKG_ROOT, "package.json"), "utf8"));
 const VERSION = PKG_JSON.version || "0.1.0";
 
-const HOME = process.env.KAWSAR_HOME_OVERRIDE
-  ? path.resolve(process.env.KAWSAR_HOME_OVERRIDE)
-  : os.homedir();
+const IS_TEST_HOME = Boolean(process.env.KAWSAR_HOME_OVERRIDE);
+const HOME = IS_TEST_HOME ? path.resolve(process.env.KAWSAR_HOME_OVERRIDE) : os.homedir();
 const IS_WIN = process.platform === "win32";
+const IS_MAC = process.platform === "darwin";
 const GLOBAL_DIR = path.join(HOME, ".kawsar-stack");
+const COMPILED_DIR = path.join(GLOBAL_DIR, ".compiled");
 const STATE_FILE = path.join(GLOBAL_DIR, ".ks-install-state.json");
+
+const ENV_START = "# >>> kawsar-stack >>>";
+const ENV_END = "# <<< kawsar-stack <<<";
 
 const STACK_COPY_ENTRIES = [
   "AGENTS.md",
@@ -79,6 +87,7 @@ const HARNESSES = [
     name: "Cursor",
     detectDirs: [path.join(HOME, ".cursor")],
     detectBins: ["cursor"],
+    detectApps: ["/Applications/Cursor.app"],
     targets: {
       skills: path.join(HOME, ".cursor", "skills"),
       commands: path.join(HOME, ".cursor", "commands"),
@@ -89,13 +98,30 @@ const HARNESSES = [
   {
     id: "antigravity",
     name: "Antigravity",
-    detectDirs: [path.join(HOME, ".gemini", "antigravity")],
+    detectDirs: [path.join(HOME, ".gemini", "config"), path.join(HOME, ".gemini", "antigravity")],
     detectBins: ["agy", "antigravity"],
+    detectApps: ["/Applications/Antigravity.app"],
     targets: {
-      skills: path.join(HOME, ".gemini", "antigravity", "skills"),
-      commands: path.join(HOME, ".gemini", "antigravity", "global_workflows"),
-      agents: path.join(HOME, ".gemini", "antigravity", "agents"),
-      rules: path.join(HOME, ".gemini", "antigravity", "rules"),
+      // Antigravity 2.0 discovers global skills as first-class /<name> slash commands under ~/.gemini/config/skills/
+      skills: path.join(HOME, ".gemini", "config", "skills"),
+      antigravityPlugin: path.join(HOME, ".gemini", "config", "plugins", "kawsar-stack"),
+    },
+    legacyCleanupDirs: [
+      path.join(HOME, ".gemini", "antigravity", "global_workflows"),
+      path.join(HOME, ".gemini", "antigravity", "skills"),
+      path.join(HOME, ".gemini", "antigravity", "agents"),
+      path.join(HOME, ".gemini", "antigravity", "rules"),
+    ],
+  },
+  {
+    id: "opencode",
+    name: "OpenCode",
+    detectDirs: [xdgConfig("opencode"), path.join(HOME, ".opencode")],
+    detectBins: ["opencode"],
+    targets: {
+      skills: path.join(xdgConfig("opencode"), "skills"),
+      commands: path.join(xdgConfig("opencode"), "commands"),
+      agents: path.join(xdgConfig("opencode"), "agents"),
     },
   },
   {
@@ -114,21 +140,11 @@ const HARNESSES = [
     name: "Windsurf",
     detectDirs: [path.join(HOME, ".codeium", "windsurf")],
     detectBins: ["windsurf"],
+    detectApps: ["/Applications/Windsurf.app"],
     targets: {
       skills: path.join(HOME, ".codeium", "windsurf", "skills"),
       commands: path.join(HOME, ".codeium", "windsurf", "global_workflows"),
       rules: path.join(HOME, ".codeium", "windsurf", "memories"),
-    },
-  },
-  {
-    id: "opencode",
-    name: "OpenCode",
-    detectDirs: [xdgConfig("opencode")],
-    detectBins: ["opencode"],
-    targets: {
-      skills: path.join(xdgConfig("opencode"), "skills"),
-      commands: path.join(xdgConfig("opencode"), "commands"),
-      agents: path.join(xdgConfig("opencode"), "agents"),
     },
   },
   {
@@ -156,7 +172,7 @@ const HARNESSES = [
   {
     id: "gemini-cli",
     name: "Gemini CLI",
-    detectDirs: [path.join(HOME, ".gemini")],
+    detectDirs: [path.join(HOME, ".gemini", "settings.json"), path.join(HOME, ".gemini", "GEMINI.md")],
     detectBins: ["gemini"],
     targets: {
       skills: path.join(HOME, ".gemini", "skills"),
@@ -230,6 +246,7 @@ const HARNESSES = [
     name: "Trae",
     detectDirs: [path.join(HOME, ".trae")],
     detectBins: ["trae"],
+    detectApps: ["/Applications/Trae.app"],
     targets: {
       skills: path.join(HOME, ".trae", "skills"),
       rules: path.join(HOME, ".trae", "rules"),
@@ -240,6 +257,7 @@ const HARNESSES = [
     name: "Zed AI",
     detectDirs: [xdgConfig("zed")],
     detectBins: ["zed"],
+    detectApps: ["/Applications/Zed.app"],
     targets: {
       skills: path.join(xdgConfig("zed"), "skills"),
       commands: path.join(xdgConfig("zed"), "prompts"),
@@ -320,10 +338,29 @@ const HARNESSES = [
   },
 ];
 
-const PATH_DIRS = (process.env.PATH || "")
-  .split(path.delimiter)
-  .map((d) => d.trim().replace(/^"+|"+$/g, ""))
-  .filter(Boolean);
+const EXTRA_BIN_DIRS = IS_TEST_HOME
+  ? []
+  : IS_WIN
+    ? [
+        process.env.APPDATA ? path.join(process.env.APPDATA, "npm") : "",
+        process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, "Programs") : "",
+      ].filter(Boolean)
+    : [
+        path.join(HOME, ".local", "bin"),
+        path.join(HOME, ".npm-global", "bin"),
+        "/usr/local/bin",
+        "/opt/homebrew/bin",
+      ];
+
+const PATH_DIRS = Array.from(
+  new Set([
+    ...(process.env.PATH || "")
+      .split(path.delimiter)
+      .map((d) => d.trim().replace(/^"+|"+$/g, ""))
+      .filter(Boolean),
+    ...EXTRA_BIN_DIRS,
+  ])
+);
 const WIN_EXTS = IS_WIN ? (process.env.PATHEXT || ".EXE;.CMD;.BAT;.COM").split(";") : [""];
 
 function binExists(binName) {
@@ -341,7 +378,10 @@ function binExists(binName) {
 }
 
 function detectHarness(h) {
-  return h.detectDirs.some((d) => fs.existsSync(d)) || (h.detectBins || []).some((b) => binExists(b));
+  if (h.detectDirs.some((d) => fs.existsSync(d))) return true;
+  if ((h.detectBins || []).some((b) => binExists(b))) return true;
+  if (IS_MAC && !IS_TEST_HOME && (h.detectApps || []).some((a) => fs.existsSync(a))) return true;
+  return false;
 }
 
 function pathExistsOrSymlink(target) {
@@ -396,6 +436,134 @@ function linkOrCopyItem(src, dst, mode) {
   return "copy";
 }
 
+function parseSimpleFrontmatter(raw) {
+  const norm = raw.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+  const m = norm.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!m) return { fm: {}, body: norm };
+  const fm = {};
+  for (const line of m[1].split("\n")) {
+    const kv = line.match(/^([A-Za-z0-9_-]+):\s*(.+)$/);
+    if (kv) fm[kv[1]] = kv[2].trim().replace(/^["']|["']$/g, "");
+  }
+  return { fm, body: m[2] };
+}
+
+function yamlStr(val) {
+  return JSON.stringify(String(val || "").replace(/\s+/g, " ").trim());
+}
+
+/**
+ * Compile harness-safe commands, skills (including all 20 /ks-* slash-command skills),
+ * agents, and Antigravity plugin bundle inside ~/.kawsar-stack/.compiled/.
+ */
+function compileCanonicalAssets(baseDir) {
+  const compDir = path.join(baseDir, ".compiled");
+  rmSafe(compDir);
+  const compCommands = path.join(compDir, "commands");
+  const compCmdSkills = path.join(compDir, "command-skills");
+  const compSkills = path.join(compDir, "skills");
+  const compPacks = path.join(compDir, "packs");
+  const compAgents = path.join(compDir, "agents");
+  const compAgyPlugin = path.join(compDir, "antigravity-plugin");
+
+  fs.mkdirSync(compCommands, { recursive: true });
+  fs.mkdirSync(compCmdSkills, { recursive: true });
+  fs.mkdirSync(compSkills, { recursive: true });
+  fs.mkdirSync(compPacks, { recursive: true });
+  fs.mkdirSync(compAgents, { recursive: true });
+  fs.mkdirSync(path.join(compAgyPlugin, "rules"), { recursive: true });
+
+  // 1. Compile all 20 COMMANDS/ks-*.md into:
+  //    (a) harness-safe commands/*.md (ONLY `description:` in frontmatter - zero OpenCode `agent:` collisions!)
+  //    (b) Agent Skills spec command-skills/<cmd>/SKILL.md (`name:` lowercase hyphenated + `description:`)
+  const cmdsSrc = path.join(baseDir, "COMMANDS");
+  for (const fname of fs.readdirSync(cmdsSrc).sort()) {
+    if (!fname.startsWith("ks-") || !fname.endsWith(".md")) continue;
+    const slug = fname.replace(/\.md$/, "");
+    const raw = fs.readFileSync(path.join(cmdsSrc, fname), "utf8");
+    const { fm, body } = parseSimpleFrontmatter(raw);
+    const desc = fm.description || `Run Kawsar-Stack /${slug} workflow.`;
+    const bodyWithArgs = body.includes("$ARGUMENTS") ? body.trim() : `${body.trim()}\n\n## Input\n$ARGUMENTS`;
+
+    // (a) Clean command markdown (OpenCode / Claude Code / Cursor / Codex / Windsurf safe)
+    const cmdOut = `---\ndescription: ${yamlStr(desc)}\n---\n\n${bodyWithArgs}\n`;
+    fs.writeFileSync(path.join(compCommands, fname), cmdOut, "utf8");
+
+    // (b) Clean SKILL.md (Antigravity 2.0 / Agent Skills spec - surfaces directly as /<slug> slash command)
+    const skillDir = path.join(compCmdSkills, slug);
+    fs.mkdirSync(skillDir, { recursive: true });
+    const skillDesc = `${desc} Use when the user invokes /${slug} or asks for this workflow.`;
+    const skillBody = body.replace(/\n## Input\n\$ARGUMENTS\s*$/, "").trim();
+    const skillOut = `---\nname: ${slug}\ndescription: ${yamlStr(skillDesc)}\n---\n\n${skillBody}\n`;
+    fs.writeFileSync(path.join(skillDir, "SKILL.md"), skillOut, "utf8");
+  }
+
+  // 2. Compile all 23 SKILLS/ks-*/SKILL.md with clean lowercase hyphenated `name:` + `description:`
+  const skillsSrc = path.join(baseDir, "SKILLS");
+  for (const d of fs.readdirSync(skillsSrc, { withFileTypes: true })) {
+    if (!d.isDirectory() || !d.name.startsWith("ks-")) continue;
+    const srcSkill = path.join(skillsSrc, d.name, "SKILL.md");
+    if (!fs.existsSync(srcSkill)) continue;
+    const { fm, body } = parseSimpleFrontmatter(fs.readFileSync(srcSkill, "utf8"));
+    const dstDir = path.join(compSkills, d.name);
+    copyRecursive(path.join(skillsSrc, d.name), dstDir);
+    const out = `---\nname: ${d.name}\ndescription: ${yamlStr(fm.description || d.name)}\n---\n\n${body.trim()}\n`;
+    fs.writeFileSync(path.join(dstDir, "SKILL.md"), out, "utf8");
+  }
+
+  // 3. Compile all 14 PACKS/*/SKILL.md as ks-pack-<name>/SKILL.md
+  const packsSrc = path.join(baseDir, "PACKS");
+  for (const d of fs.readdirSync(packsSrc, { withFileTypes: true })) {
+    if (!d.isDirectory()) continue;
+    const srcPack = path.join(packsSrc, d.name, "SKILL.md");
+    if (!fs.existsSync(srcPack)) continue;
+    const slug = `ks-pack-${d.name}`;
+    const { fm, body } = parseSimpleFrontmatter(fs.readFileSync(srcPack, "utf8"));
+    const dstDir = path.join(compPacks, slug);
+    copyRecursive(path.join(packsSrc, d.name), dstDir);
+    const out = `---\nname: ${slug}\ndescription: ${yamlStr(fm.description || slug)}\n---\n\n${body.trim()}\n`;
+    fs.writeFileSync(path.join(dstDir, "SKILL.md"), out, "utf8");
+  }
+
+  // 4. Compile all 18 AGENTS/**/*.md with clean `description:` + `mode: subagent`
+  const agentsSrc = path.join(baseDir, "AGENTS");
+  const agentFiles = [];
+  for (const f of fs.readdirSync(agentsSrc)) {
+    if (f.endsWith(".md")) agentFiles.push(path.join(agentsSrc, f));
+  }
+  const stackRevSrc = path.join(agentsSrc, "stack-reviewers");
+  if (fs.existsSync(stackRevSrc)) {
+    for (const f of fs.readdirSync(stackRevSrc)) {
+      if (f.endsWith(".md")) agentFiles.push(path.join(stackRevSrc, f));
+    }
+  }
+  for (const af of agentFiles) {
+    const { fm, body } = parseSimpleFrontmatter(fs.readFileSync(af, "utf8"));
+    const desc = fm.description || fm.role || path.basename(af, ".md");
+    const out = `---\ndescription: ${yamlStr(desc)}\nmode: subagent\n---\n\n${body.trim()}\n`;
+    fs.writeFileSync(path.join(compAgents, path.basename(af)), out, "utf8");
+  }
+
+  // 5. Compile Antigravity 2.0 native plugin (rules/AGENTS.md + plugin.json)
+  const pluginJson = {
+    name: "kawsar-stack",
+    author: { name: "Dihaz Kawsar", url: "https://github.com/Dihaz-Kawsar" },
+    homepage: "https://github.com/Dihaz-Kawsar/kawsar-stack",
+    repository: "https://github.com/Dihaz-Kawsar/kawsar-stack",
+  };
+  fs.writeFileSync(path.join(compAgyPlugin, "plugin.json"), JSON.stringify(pluginJson, null, 2) + "\n", "utf8");
+  const coreSys = parseSimpleFrontmatter(fs.readFileSync(path.join(baseDir, "CORE", "KS-SYSTEM.md"), "utf8")).body.trim();
+  const coreModes = parseSimpleFrontmatter(fs.readFileSync(path.join(baseDir, "CORE", "KS-MODES.md"), "utf8")).body.trim();
+  const commonRules = parseSimpleFrontmatter(fs.readFileSync(path.join(baseDir, "RULES", "common.md"), "utf8")).body.trim();
+  fs.writeFileSync(
+    path.join(compAgyPlugin, "rules", "AGENTS.md"),
+    `${coreSys}\n\n---\n\n${coreModes}\n\n---\n\n${commonRules}\n`,
+    "utf8"
+  );
+
+  return compDir;
+}
+
 function loadState() {
   try {
     return JSON.parse(fs.readFileSync(STATE_FILE, "utf8"));
@@ -418,9 +586,168 @@ function syncGlobalStore() {
     rmSafe(dst);
     copyRecursive(src, dst);
   }
+  compileCanonicalAssets(GLOBAL_DIR);
   const posixGlobal = GLOBAL_DIR.replace(/\\/g, "/");
   fs.writeFileSync(path.join(GLOBAL_DIR, "env.sh"), `export KAWSAR_STACK_DIR="${posixGlobal}"\n`, "utf8");
   fs.writeFileSync(path.join(GLOBAL_DIR, "env.ps1"), `$env:KAWSAR_STACK_DIR = "${GLOBAL_DIR}"\n`, "utf8");
+}
+
+function detectNpmBinDir() {
+  if (IS_TEST_HOME) return path.join(HOME, ".local", "bin");
+  try {
+    const argvDir = path.dirname(path.resolve(process.argv[1] || ""));
+    if (argvDir && path.basename(argvDir) === "bin" && !argvDir.includes("Master-Stack")) {
+      return argvDir;
+    }
+  } catch {
+    // fallback
+  }
+  try {
+    const res = spawnSync(IS_WIN ? "npm.cmd" : "npm", ["prefix", "-g"], {
+      encoding: "utf8",
+      timeout: 3000,
+      windowsHide: true,
+    });
+    if (res.status === 0 && res.stdout.trim()) {
+      const prefix = res.stdout.trim();
+      return IS_WIN ? prefix : path.join(prefix, "bin");
+    }
+  } catch {
+    // ignore
+  }
+  return IS_WIN ? (process.env.APPDATA ? path.join(process.env.APPDATA, "npm") : "") : path.join(HOME, ".local", "bin");
+}
+
+function upsertManagedBlock(filePath, blockContent) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  let existing = "";
+  if (fs.existsSync(filePath)) {
+    existing = fs.readFileSync(filePath, "utf8");
+  }
+  const blockRe = new RegExp(`\\n?${ENV_START}[\\s\\S]*?${ENV_END}\\n?`, "g");
+  const stripped = existing.replace(blockRe, "\n").replace(/\n+$/, "");
+  const next = stripped ? `${stripped}\n\n${blockContent}\n` : `${blockContent}\n`;
+  if (next !== existing) {
+    fs.writeFileSync(filePath, next, "utf8");
+    return true;
+  }
+  return false;
+}
+
+function removeManagedBlock(filePath) {
+  if (!fs.existsSync(filePath)) return false;
+  const existing = fs.readFileSync(filePath, "utf8");
+  const blockRe = new RegExp(`\\n?${ENV_START}[\\s\\S]*?${ENV_END}\\n?`, "g");
+  if (!blockRe.test(existing)) return false;
+  const cleaned = existing.replace(blockRe, "\n").replace(/\n{3,}/g, "\n\n").trimEnd();
+  fs.writeFileSync(filePath, cleaned ? `${cleaned}\n` : "", "utf8");
+  return true;
+}
+
+function configureShellEnv() {
+  const npmBin = detectNpmBinDir();
+  const updatedFiles = [];
+
+  if (IS_WIN) {
+    if (!IS_TEST_HOME) {
+      const psScript = [
+        `[Environment]::SetEnvironmentVariable('KAWSAR_STACK_DIR', '${GLOBAL_DIR.replace(/'/g, "''")}', 'User')`,
+        npmBin
+          ? `$p = [Environment]::GetEnvironmentVariable('Path', 'User'); if (-not $p) { $p = '' }; $parts = $p -split ';' | Where-Object { $_ }; if ($parts -notcontains '${npmBin.replace(/'/g, "''")}') { [Environment]::SetEnvironmentVariable('Path', (($parts + '${npmBin.replace(/'/g, "''")}') -join ';'), 'User') }`
+          : "",
+      ]
+        .filter(Boolean)
+        .join("; ");
+      for (const sh of ["pwsh", "powershell.exe"]) {
+        const res = spawnSync(sh, ["-NoProfile", "-NonInteractive", "-Command", psScript], {
+          stdio: "ignore",
+          timeout: 5000,
+          windowsHide: true,
+        });
+        if (res.status === 0) {
+          updatedFiles.push("Windows User Environment (KAWSAR_STACK_DIR + PATH)");
+          break;
+        }
+      }
+    }
+    const psBlock = [
+      ENV_START,
+      `$env:KAWSAR_STACK_DIR = "${GLOBAL_DIR}"`,
+      npmBin ? `if (($env:PATH -split ';') -notcontains "${npmBin}") { $env:PATH = "${npmBin};$env:PATH" }` : "",
+      ENV_END,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    const psProfile = path.join(HOME, "Documents", "PowerShell", "Microsoft.PowerShell_profile.ps1");
+    if (upsertManagedBlock(psProfile, psBlock)) updatedFiles.push(psProfile);
+    return updatedFiles;
+  }
+
+  const posixGlobal = GLOBAL_DIR.replace(/\\/g, "/");
+  const posixBin = (npmBin || "").replace(/\\/g, "/");
+  const shBlock = [
+    ENV_START,
+    `export KAWSAR_STACK_DIR="${posixGlobal}"`,
+    posixBin ? `case ":$PATH:" in *":${posixBin}:"*) ;; *) export PATH="${posixBin}:$PATH" ;; esac` : "",
+    ENV_END,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const candidates = [path.join(HOME, ".bashrc"), path.join(HOME, ".zshrc"), path.join(HOME, ".profile")];
+  const existing = candidates.filter((p) => fs.existsSync(p));
+  if (existing.length === 0) {
+    const shell = process.env.SHELL || "";
+    existing.push(shell.includes("zsh") || IS_MAC ? path.join(HOME, ".zshrc") : path.join(HOME, ".bashrc"));
+  }
+  for (const rc of existing) {
+    if (upsertManagedBlock(rc, shBlock)) updatedFiles.push(rc);
+  }
+
+  const fishDir = path.join(HOME, ".config", "fish");
+  if (fs.existsSync(fishDir)) {
+    const fishCfg = path.join(fishDir, "config.fish");
+    const fishBlock = [
+      ENV_START,
+      `set -gx KAWSAR_STACK_DIR "${posixGlobal}"`,
+      posixBin ? `fish_add_path -g "${posixBin}"` : "",
+      ENV_END,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    if (upsertManagedBlock(fishCfg, fishBlock)) updatedFiles.push(fishCfg);
+  }
+
+  return updatedFiles;
+}
+
+function unconfigureShellEnv() {
+  const cleaned = [];
+  const files = IS_WIN
+    ? [path.join(HOME, "Documents", "PowerShell", "Microsoft.PowerShell_profile.ps1")]
+    : [
+        path.join(HOME, ".bashrc"),
+        path.join(HOME, ".zshrc"),
+        path.join(HOME, ".profile"),
+        path.join(HOME, ".config", "fish", "config.fish"),
+      ];
+  for (const f of files) {
+    if (removeManagedBlock(f)) cleaned.push(f);
+  }
+  if (IS_WIN && !IS_TEST_HOME) {
+    for (const sh of ["pwsh", "powershell.exe"]) {
+      const res = spawnSync(
+        sh,
+        ["-NoProfile", "-NonInteractive", "-Command", "[Environment]::SetEnvironmentVariable('KAWSAR_STACK_DIR', $null, 'User')"],
+        { stdio: "ignore", timeout: 5000, windowsHide: true }
+      );
+      if (res.status === 0) {
+        cleaned.push("Windows User Environment (KAWSAR_STACK_DIR)");
+        break;
+      }
+    }
+  }
+  return cleaned;
 }
 
 function cleanOldPaths(oldPaths) {
@@ -434,9 +761,29 @@ function cleanOldPaths(oldPaths) {
   return removed;
 }
 
+function cleanLegacyKsEntries(dirs) {
+  for (const dir of dirs || []) {
+    if (!fs.existsSync(dir)) continue;
+    try {
+      for (const entry of fs.readdirSync(dir)) {
+        if (entry.startsWith("ks-")) {
+          rmSafe(path.join(dir, entry));
+        }
+      }
+    } catch {
+      // ignore unreadable dir
+    }
+  }
+}
+
 function installToHarness(harness, sourceRoot, mode, includePacks, prevPaths = []) {
-  // Remove stale entries from previous install of this harness (e.g. if --no-packs toggled)
   cleanOldPaths(prevPaths);
+  cleanLegacyKsEntries(harness.legacyCleanupDirs);
+
+  const compDir = path.join(sourceRoot, ".compiled");
+  if (!fs.existsSync(compDir)) {
+    compileCanonicalAssets(sourceRoot);
+  }
 
   const installedPaths = [];
   let fallbackCopies = 0;
@@ -448,24 +795,36 @@ function installToHarness(harness, sourceRoot, mode, includePacks, prevPaths = [
   };
 
   if (harness.targets.skills) {
-    const skillsSrc = path.join(sourceRoot, "SKILLS");
+    // Harnesses without a dedicated commands dir (e.g. Antigravity 2.0, Copilot, Aider, Trae, Junie, Kiro)
+    // expose all 20 /ks-* slash commands directly as first-class skills (<skills>/ks-<cmd>/SKILL.md).
+    if (!harness.targets.commands) {
+      const cmdSkillsSrc = path.join(compDir, "command-skills");
+      for (const d of fs.readdirSync(cmdSkillsSrc, { withFileTypes: true })) {
+        if (d.isDirectory() && d.name.startsWith("ks-")) {
+          track(path.join(cmdSkillsSrc, d.name), path.join(harness.targets.skills, d.name));
+        }
+      }
+    }
+
+    const skillsSrc = path.join(compDir, "skills");
     for (const d of fs.readdirSync(skillsSrc, { withFileTypes: true })) {
       if (d.isDirectory() && d.name.startsWith("ks-")) {
         track(path.join(skillsSrc, d.name), path.join(harness.targets.skills, d.name));
       }
     }
+
     if (includePacks) {
-      const packsSrc = path.join(sourceRoot, "PACKS");
+      const packsSrc = path.join(compDir, "packs");
       for (const d of fs.readdirSync(packsSrc, { withFileTypes: true })) {
-        if (d.isDirectory() && fs.existsSync(path.join(packsSrc, d.name, "SKILL.md"))) {
-          track(path.join(packsSrc, d.name), path.join(harness.targets.skills, `ks-pack-${d.name}`));
+        if (d.isDirectory() && d.name.startsWith("ks-pack-")) {
+          track(path.join(packsSrc, d.name), path.join(harness.targets.skills, d.name));
         }
       }
     }
   }
 
   if (harness.targets.commands) {
-    const cmdsSrc = path.join(sourceRoot, "COMMANDS");
+    const cmdsSrc = path.join(compDir, "commands");
     for (const f of fs.readdirSync(cmdsSrc)) {
       if (f.startsWith("ks-") && f.endsWith(".md")) {
         track(path.join(cmdsSrc, f), path.join(harness.targets.commands, f));
@@ -474,29 +833,31 @@ function installToHarness(harness, sourceRoot, mode, includePacks, prevPaths = [
   }
 
   if (harness.targets.agents) {
-    const agentsSrc = path.join(sourceRoot, "AGENTS");
+    const agentsSrc = path.join(compDir, "agents");
     for (const f of fs.readdirSync(agentsSrc)) {
       if (f.endsWith(".md")) {
         track(path.join(agentsSrc, f), path.join(harness.targets.agents, f));
       }
     }
-    const stackRevSrc = path.join(agentsSrc, "stack-reviewers");
-    if (fs.existsSync(stackRevSrc)) {
-      for (const f of fs.readdirSync(stackRevSrc)) {
-        if (f.endsWith(".md")) {
-          track(path.join(stackRevSrc, f), path.join(harness.targets.agents, f));
-        }
-      }
-    }
   }
 
-  if (harness.targets.rules) {
+  if (harness.targets.antigravityPlugin) {
+    track(path.join(compDir, "antigravity-plugin"), harness.targets.antigravityPlugin);
+  } else if (harness.targets.rules) {
     track(path.join(sourceRoot, "CORE", "KS-SYSTEM.md"), path.join(harness.targets.rules, "ks-system.md"));
     track(path.join(sourceRoot, "CORE", "KS-MODES.md"), path.join(harness.targets.rules, "ks-modes.md"));
     track(path.join(sourceRoot, "RULES", "common.md"), path.join(harness.targets.rules, "ks-common.md"));
   } else if (harness.targets.skills) {
-    // Ensure harnesses without a dedicated rules dir still receive CORE/KS-SYSTEM.md
-    track(path.join(sourceRoot, "CORE", "KS-SYSTEM.md"), path.join(harness.targets.skills, "ks-system", "SKILL.md"));
+    // Ensure harnesses without a rules dir or plugin still receive CORE/KS-SYSTEM.md
+    const sysSkillDir = path.join(compDir, "ks-system-skill");
+    fs.mkdirSync(sysSkillDir, { recursive: true });
+    const coreSys = parseSimpleFrontmatter(fs.readFileSync(path.join(sourceRoot, "CORE", "KS-SYSTEM.md"), "utf8")).body.trim();
+    fs.writeFileSync(
+      path.join(sysSkillDir, "SKILL.md"),
+      `---\nname: ks-system\ndescription: "Always-on Kawsar-Stack core operating constitution."\n---\n\n${coreSys}\n`,
+      "utf8"
+    );
+    track(sysSkillDir, path.join(harness.targets.skills, "ks-system"));
   }
 
   return { installedPaths, fallbackCopies };
@@ -510,8 +871,15 @@ function uninstallAll(state) {
       removed += cleanOldPaths(paths);
     }
   }
+  for (const h of HARNESSES) {
+    cleanLegacyKsEntries(h.legacyCleanupDirs);
+  }
+  const cleanedEnv = unconfigureShellEnv();
   rmSafe(GLOBAL_DIR);
   console.log(c.green(`Uninstalled Kawsar-Stack (${removed} harness entries + ${GLOBAL_DIR}).`));
+  if (cleanedEnv.length) {
+    console.log(`  [rm] Cleaned shell env block from: ${cleanedEnv.join(", ")}`);
+  }
 }
 
 let _sharedRl = null;
@@ -583,7 +951,7 @@ async function interactiveMultiSelect(items, prevState) {
   if (selected.size === 0) selected.add("universal-agents");
 
   if (!process.stdin.isTTY || !process.stdin.setRawMode) {
-    console.log("\n" + c.bold("Available AI Harnesses (24):"));
+    console.log("\n" + c.bold(`Available AI Harnesses (${items.length}):`));
     items.forEach((it, idx) => {
       const mark = selected.has(it.id) ? c.green("[x]") : "[ ]";
       const badge = it.detected ? c.green(" [detected]") : c.dim(" [not found]");
@@ -706,6 +1074,7 @@ function parseArgs(argv) {
     help: false,
     version: false,
     includePacks: true,
+    configureEnv: true,
     mode: null,
     harnesses: null,
   };
@@ -719,6 +1088,7 @@ function parseArgs(argv) {
     else if (a === "-h" || a === "--help") opts.help = true;
     else if (a === "-v" || a === "--version") opts.version = true;
     else if (a === "--no-packs") opts.includePacks = false;
+    else if (a === "--no-env") opts.configureEnv = false;
     else if (a === "--mode" && argv[i + 1]) opts.mode = argv[++i].toLowerCase();
     else if (a === "--harnesses" && argv[i + 1]) {
       opts.harnesses = argv[++i].split(",").map((s) => s.trim()).filter(Boolean);
@@ -735,20 +1105,22 @@ Usage:
   kawsar-stack                       Interactive install or update wizard (24 harnesses)
   kawsar-stack --update              Update global store and all previously installed harnesses
   kawsar-stack --status              Show installation state and detected harnesses
-  kawsar-stack --uninstall           Remove all Kawsar-Stack symlinks, copies, and ~/.kawsar-stack
+  kawsar-stack --uninstall           Remove all Kawsar-Stack links, copies, shell env, and ~/.kawsar-stack
+  kawsar-stack run <tool> [args...]  Run any Kawsar-Stack script (lookup, dispatch, lint, gate, etc.)
 
 Options:
   -y, --yes                          Accept detected harnesses + SymLink mode + all packs
   --all                              Select all 24 supported harnesses
-  --harnesses <id1,id2,...>          Comma-separated harness IDs (e.g. claude-code,cursor,codex)
+  --harnesses <id1,id2,...>          Comma-separated harness IDs (e.g. antigravity,opencode,claude-code)
   --mode <symlink|copy>              1. symlink (global store) or 2. copy (harness-specific)
-  --no-packs                         Install 20 core skills only (skip 14 domain packs)
+  --no-packs                         Install core skills and commands only (skip 14 domain packs)
+  --no-env                           Skip automatic shell PATH / KAWSAR_STACK_DIR setup
   -v, --version                      Print version
   -h, --help                         Show this help
 `);
 }
 
-function runQuickUpdate(prevState, detectedItems) {
+function runQuickUpdate(prevState, detectedItems, configureEnv) {
   syncGlobalStore();
   const nextInstalled = {};
   for (const hid of prevState.harnesses || []) {
@@ -758,10 +1130,13 @@ function runQuickUpdate(prevState, detectedItems) {
     const hMode = prevEntry && !Array.isArray(prevEntry) ? prevEntry.mode : prevState.mode || "symlink";
     const hPacks = prevEntry && !Array.isArray(prevEntry) ? prevEntry.includePacks : prevState.includePacks ?? true;
     const prevPaths = Array.isArray(prevEntry) ? prevEntry : prevEntry?.paths || [];
-    const sourceRoot = hMode === "symlink" ? GLOBAL_DIR : PKG_ROOT;
-    const { installedPaths } = installToHarness(h, sourceRoot, hMode, hPacks, prevPaths);
+    const { installedPaths } = installToHarness(h, GLOBAL_DIR, hMode, hPacks, prevPaths);
     nextInstalled[hid] = { mode: hMode, includePacks: hPacks, paths: installedPaths };
     console.log(`  [ok] Updated ${h.name} (${hMode}, ${installedPaths.length} items)`);
+  }
+  if (configureEnv) {
+    const envFiles = configureShellEnv();
+    if (envFiles.length) console.log(`  [ok] Shell PATH & KAWSAR_STACK_DIR updated: ${envFiles.join(", ")}`);
   }
   saveState({
     ...prevState,
@@ -834,7 +1209,7 @@ async function main() {
       opts.yes = true;
     } else {
       console.log(c.bold(`\nUpdating global store and ${(prevState.harnesses || []).length} harness(es)...`));
-      runQuickUpdate(prevState, detectedItems);
+      runQuickUpdate(prevState, detectedItems, opts.configureEnv);
       return;
     }
   }
@@ -843,14 +1218,14 @@ async function main() {
     const nextAction = await interactiveChoice("Existing installation found. Choose an action:", [
       { value: "quick-update", label: `Update existing installation (${prevState.mode})`, desc: `Refresh global store and ${(prevState.harnesses || []).length} configured harness(es)` },
       { value: "reconfigure", label: "Pick harnesses and install mode", desc: "Add or remove harnesses, or switch between SymLink and Copy" },
-      { value: "uninstall", label: "Uninstall Kawsar-Stack", desc: "Remove all links, copies, and ~/.kawsar-stack" },
+      { value: "uninstall", label: "Uninstall Kawsar-Stack", desc: "Remove all links, copies, shell env, and ~/.kawsar-stack" },
     ]);
     if (nextAction === "uninstall") {
       uninstallAll(prevState);
       return;
     }
     if (nextAction === "quick-update") {
-      runQuickUpdate(prevState, detectedItems);
+      runQuickUpdate(prevState, detectedItems, opts.configureEnv);
       return;
     }
   }
@@ -903,12 +1278,9 @@ async function main() {
 
   console.log(c.bold(`\nInstalling Kawsar-Stack v${VERSION} (${mode === "symlink" ? "SymLink" : "Harness-Specific Copy"})...`));
   syncGlobalStore();
-  console.log(`  [ok] Global store synced -> ${GLOBAL_DIR}`);
+  console.log(`  [ok] Global store synced & compiled -> ${GLOBAL_DIR}`);
 
-  const sourceRoot = mode === "symlink" ? GLOBAL_DIR : PKG_ROOT;
   const chosenIds = new Set(chosen.map((h) => h.id));
-
-  // Preserve unaffected previous harnesses if --harnesses targeted a subset; clean dropped ones on full reconfigure
   const installedByHarness = {};
   if (prevState?.installedByHarness) {
     for (const [hid, entry] of Object.entries(prevState.installedByHarness)) {
@@ -930,14 +1302,24 @@ async function main() {
   for (const h of chosen) {
     const prevEntry = prevState?.installedByHarness?.[h.id];
     const prevPaths = Array.isArray(prevEntry) ? prevEntry : prevEntry?.paths || [];
-    const { installedPaths, fallbackCopies } = installToHarness(h, sourceRoot, mode, opts.includePacks, prevPaths);
+    const { installedPaths, fallbackCopies } = installToHarness(h, GLOBAL_DIR, mode, opts.includePacks, prevPaths);
     installedByHarness[h.id] = { mode, includePacks: opts.includePacks, paths: installedPaths };
     totalFallbacks += fallbackCopies;
     console.log(`  [ok] ${h.name.padEnd(20)} -> ${installedPaths.length} items installed (${mode})`);
   }
 
+  let envFiles = [];
+  if (opts.configureEnv) {
+    envFiles = configureShellEnv();
+    if (envFiles.length) {
+      console.log(`  [ok] Auto-configured KAWSAR_STACK_DIR & PATH in: ${envFiles.join(", ")}`);
+    } else {
+      console.log("  [ok] Shell PATH & KAWSAR_STACK_DIR already configured");
+    }
+  }
+
   saveState({
-    schema_version: "1.0.0",
+    schema_version: "1.1.0",
     stack: "Kawsar-Stack",
     version: VERSION,
     mode,
@@ -954,14 +1336,10 @@ async function main() {
   }
 
   console.log(c.green(c.bold(`\nDone: Kawsar-Stack v${VERSION} (${actionLabel}).`)));
-  console.log("\nNext steps:");
-  if (IS_WIN) {
-    console.log(`  1. PowerShell: $env:KAWSAR_STACK_DIR = "${GLOBAL_DIR}" (or run ${path.join(GLOBAL_DIR, "env.ps1")})`);
-  } else {
-    console.log(`  1. Add to your shell profile: export KAWSAR_STACK_DIR="${GLOBAL_DIR}"`);
-  }
-  console.log("  2. Start any session with: /ks-mode <your task>");
-  console.log("  3. Update later with: npm install -g kawsar-stack && kawsar-stack --update\n");
+  console.log("\nReady to use:");
+  console.log("  - Open a new terminal (or restart your editor) so the updated PATH and skills load.");
+  console.log("  - Start any session with: /ks-mode <your task> (or /ks-design, /ks-plan, /ks-code2vid, /ks-research)");
+  console.log("  - Update anytime with: kawsar-stack --update\n");
 }
 
 main()

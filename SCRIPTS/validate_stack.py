@@ -42,7 +42,7 @@ REQUIRED_FM_BY_KIND: dict[str, tuple[str, ...]] = {
     "skill": ("id", "name", "tier", "description", "triggers"),
     "pack": ("id", "name", "tier", "description", "triggers"),
     "agent": ("id", "role", "access", "tier", "capabilities", "skills", "output_contract"),
-    "command": ("id", "command", "description", "args", "core", "skills", "agent", "rules", "scripts"),
+    "command": ("id", "name", "command", "description", "args", "core", "skills", "ks_agent", "rules", "scripts"),
     "rule": ("id", "name", "kind", "description"),
 }
 
@@ -85,6 +85,8 @@ def main() -> int:
         for req in REQUIRED_FM_BY_KIND[kind]:
             if not fm.get(req):
                 errors.append(f"{rel}: frontmatter missing required field '{req}'")
+        if kind == "command" and "agent" in fm:
+            errors.append(f"{rel}: use 'ks_agent:' instead of reserved harness key 'agent:' (collides with OpenCode)")
         item_id = str(fm.get("id") or "")
         if item_id:
             if item_id in seen_ids:

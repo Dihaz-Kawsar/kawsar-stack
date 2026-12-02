@@ -1,6 +1,6 @@
 ---
 id: ks-core-mode
-name: Core Execution Mode
+name: ks-core-mode
 tier: core
 description: End-to-end disciplined execution playbook covering discovery, localization, non-git benchmarks, tool-failure recovery, and anti-fake verification.
 triggers: [core, mode, workflow, discipline, execute, start, implement, feature]

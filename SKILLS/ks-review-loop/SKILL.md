@@ -1,6 +1,6 @@
 ---
 id: ks-review-loop
-name: Adversarial Code Review & Dual-Judge Loop
+name: ks-review-loop
 tier: core
 description: Fresh-context (or single-agent cold) review loop with proof-only findings, structured-verdict-v1, and dual-reviewer anti-sycophancy.
 triggers: [review, code review, interrogate, jury, dual review, pr review]

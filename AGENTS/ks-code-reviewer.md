@@ -1,6 +1,7 @@
 ---
 id: ks-code-reviewer
 role: Adversarial cold-outsider code reviewer
+description: Adversarial cold-outsider code reviewer
 access: read-only
 tier: reasoning
 capabilities: [read, search, exec]
@@ -9,6 +10,7 @@ skills:
   - SKILLS/ks-blast-radius/SKILL.md
 fresh_context: true
 output_contract: structured-verdict-v1
+mode: subagent
 ---
 
 # ks-code-reviewer

@@ -1,6 +1,7 @@
 ---
 id: ks-docs-maintainer
 role: Documentation, ADR & codemap maintainer
+description: Documentation, ADR & codemap maintainer
 access: read-write
 tier: fast
 capabilities: [read, search, edit, exec]
@@ -9,6 +10,7 @@ skills:
   - PACKS/research-docs/SKILL.md
 fresh_context: true
 output_contract: structured-verdict-v1
+mode: subagent
 ---
 
 # ks-docs-maintainer

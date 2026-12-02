@@ -1,6 +1,7 @@
 ---
 id: ks-reviewer-mobile-dotnet
 role: Swift, Flutter/Dart & .NET (C#/F#) reviewer
+description: Swift, Flutter/Dart & .NET (C#/F#) reviewer
 access: read-only
 tier: balanced
 capabilities: [read, search, exec]
@@ -13,6 +14,7 @@ rules:
   - RULES/csharp.md
 fresh_context: true
 output_contract: structured-verdict-v1
+mode: subagent
 ---
 
 # ks-reviewer-mobile-dotnet

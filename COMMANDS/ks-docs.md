@@ -1,5 +1,6 @@
 ---
 id: ks-docs
+name: ks-docs
 command: /ks-docs
 description: Explain a subsystem with file:line citations (read-only) or update READMEs, ADRs, and codemaps.
 args: "[--explain <target> | --update | --codemap]"
@@ -7,7 +8,7 @@ core:
   - CORE/KS-SYSTEM.md
 skills:
   - SKILLS/ks-writing-explain/SKILL.md
-agent: AGENTS/ks-docs-maintainer.md
+ks_agent: AGENTS/ks-docs-maintainer.md
 rules:
   - RULES/common.md
 scripts:
@@ -31,3 +32,6 @@ Explain code accurately with `file:line` citations or update repository document
 
 ## Output
 - Cited explanation, codemap, or updated doc paths with verified accuracy checks.
+
+## Input
+$ARGUMENTS

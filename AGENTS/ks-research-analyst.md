@@ -1,6 +1,7 @@
 ---
 id: ks-research-analyst
 role: Multi-source evidence-grounded technical & literature research analyst
+description: Multi-source evidence-grounded technical & literature research analyst
 access: read-only
 tier: reasoning
 capabilities: [read, search, browser]
@@ -9,6 +10,7 @@ skills:
   - PACKS/research-docs/SKILL.md
 fresh_context: true
 output_contract: structured-verdict-v1
+mode: subagent
 ---
 
 # ks-research-analyst

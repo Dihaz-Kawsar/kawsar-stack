@@ -1,6 +1,6 @@
 ---
 id: ks-blast-radius
-name: Blast Radius & Impact Analysis
+name: ks-blast-radius
 tier: core
 description: Trace callers, shared state, and external boundaries beyond grep using a 5-level proof ladder.
 triggers: [blast radius, impact, risk, regression, callers, breaking change, legacy]

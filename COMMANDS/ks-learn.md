@@ -1,5 +1,6 @@
 ---
 id: ks-learn
+name: ks-learn
 command: /ks-learn
 description: Convert repeated session mistakes (>=2 occurrences) into durable repo guardrails proved by verification.
 args: "[--reflect | --correct]"
@@ -9,7 +10,7 @@ skills:
   - SKILLS/ks-lessons/SKILL.md
 packs:
   - PACKS/agent-engineering/SKILL.md
-agent: AGENTS/ks-architect-planner.md
+ks_agent: AGENTS/ks-architect-planner.md
 rules:
   - RULES/common.md
 scripts:
@@ -34,3 +35,6 @@ Turn repeated mistakes (>=2 occurrences) into concise, durable tests, linter rul
 
 ## Output
 - Root failure pattern, durable guardrail added (`file:line`), and proof that it catches the regression.
+
+## Input
+$ARGUMENTS

@@ -1,6 +1,6 @@
 ---
 id: ks-sharpen
-name: Prompt Sharpen & Reframe
+name: ks-sharpen
 tier: core
 description: Deepen ambiguous tasks with domain-standard framing, obvious-feature checks, and verifiable acceptance criteria.
 triggers: [sharpen, reframe, clarify, ambiguous, requirements, scope]

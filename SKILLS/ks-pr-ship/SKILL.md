@@ -1,6 +1,6 @@
 ---
 id: ks-pr-ship
-name: Git, PR Lifecycle & Shipping
+name: ks-pr-ship
 tier: core
 description: Open concise PRs, poll CI via watch_pr.py, adopt/revive stale PRs, guard against untrusted issue injection, and enforce ready vs merge boundaries.
 triggers: [pr, pull request, ship, ready, watch pr, adopt, revive, git, commit, issue]

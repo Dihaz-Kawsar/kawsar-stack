@@ -1,6 +1,6 @@
 ---
 id: pack-databases
-name: Databases, Migrations & Caching Pack
+name: ks-pack-databases
 tier: pack
 description: Zero-downtime SQL migrations, Postgres/MySQL indexing, Prisma/ORM hygiene, Redis caching, and ClickHouse analytics.
 triggers: [database, sql, postgres, mysql, prisma, migration, redis, clickhouse, cache]

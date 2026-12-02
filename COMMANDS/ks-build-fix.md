@@ -1,5 +1,6 @@
 ---
 id: ks-build-fix
+name: ks-build-fix
 command: /ks-build-fix
 description: Fix build, typecheck, test, or lint failures one root cause at a time with a strict 2-strike unstick breaker.
 args: "[--cmd <build-or-test-command>]"
@@ -8,7 +9,7 @@ core:
 skills:
   - SKILLS/ks-unstick/SKILL.md
   - SKILLS/ks-verify-loop/SKILL.md
-agent: AGENTS/ks-build-test-resolver.md
+ks_agent: AGENTS/ks-build-test-resolver.md
 rules:
   - RULES/common.md
 scripts:
@@ -39,3 +40,6 @@ Resolve failing builds, typechecks, linters, or broken tests one root cause at a
 
 ## Output
 - Root cause (`file:line`), minimal fix applied, exact green command output (`> 0` tests), and `KS-GATE-PASS` stamp.
+
+## Input
+$ARGUMENTS

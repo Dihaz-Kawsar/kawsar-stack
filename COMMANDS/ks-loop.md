@@ -1,5 +1,6 @@
 ---
 id: ks-loop
+name: ks-loop
 command: /ks-loop
 description: Run parallel disjoint swarm workers, Best-of-N arena with patch judging, or generator-evaluator iteration loop.
 args: "[--mode swarm|arena|eval] [--n 3] <task>"
@@ -8,7 +9,7 @@ core:
 skills:
   - SKILLS/ks-swarm-arena/SKILL.md
   - SKILLS/ks-verify-loop/SKILL.md
-agent: AGENTS/ks-autonomous-worker.md
+ks_agent: AGENTS/ks-autonomous-worker.md
 subagents:
   - AGENTS/ks-patch-judge.md
   - AGENTS/ks-adversarial-evaluator.md
@@ -38,3 +39,6 @@ Orchestrate multi-agent execution (with clean sequential fallback in single-agen
 
 ## Output
 - Selected mode, worker/candidate verdicts, final merged diff paths, green test output (`> 0` tests), and `KS-GATE-PASS` stamp.
+
+## Input
+$ARGUMENTS

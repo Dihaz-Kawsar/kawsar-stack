@@ -1,5 +1,6 @@
 ---
 id: ks-code2vid
+name: ks-code2vid
 command: /ks-code2vid
 description: Turn any repo, architecture, git diff, PR, or changelog into a storyboarded, caption-verified deterministic explainer video.
 args: "[--source repo|diff|pr|changelog] [--engine auto|html|remotion|manim|ffmpeg] [--duration 45-60] [--render]"
@@ -9,7 +10,7 @@ skills:
   - SKILLS/ks-storyboard-motion/SKILL.md
 packs:
   - PACKS/video-motion/SKILL.md
-agent: AGENTS/ks-media-producer.md
+ks_agent: AGENTS/ks-media-producer.md
 rules:
   - RULES/common.md
 scripts:
@@ -41,3 +42,6 @@ Convert a repository, architecture, git diff, PR, or changelog into a determinis
 
 ## Output
 - Storyboard & beat script path, source project path, rendered video path (if rendered), `ks-run media-verify` JSON result, and verified keyframe paths.
+
+## Input
+$ARGUMENTS

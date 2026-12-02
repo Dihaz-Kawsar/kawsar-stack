@@ -1,6 +1,7 @@
 ---
 id: ks-reviewer-systems
 role: Go, Rust & C/C++ systems reviewer
+description: Go, Rust & C/C++ systems reviewer
 access: read-only
 tier: balanced
 capabilities: [read, search, exec]
@@ -12,6 +13,7 @@ rules:
   - RULES/cpp.md
 fresh_context: true
 output_contract: structured-verdict-v1
+mode: subagent
 ---
 
 # ks-reviewer-systems

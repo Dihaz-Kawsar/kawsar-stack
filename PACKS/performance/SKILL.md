@@ -1,6 +1,6 @@
 ---
 id: pack-performance
-name: Performance Profiling & Benchmark Vetting Pack
+name: ks-pack-performance
 tier: pack
 description: Scientific latency profiling (p50/p95/p99), stack profilers, memory-leak checks, and strict benchmark vetting checklists.
 triggers: [performance, benchmark, latency, profiling, slow, optimize, memory leak]

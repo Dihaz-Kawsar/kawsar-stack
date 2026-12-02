@@ -1,6 +1,6 @@
 ---
 id: ks-storyboard-motion
-name: Code-to-Video Storyboard & Deterministic Motion
+name: ks-storyboard-motion
 tier: core
 description: Turns repos, diffs, PRs, or changelogs into storyboarded, caption-verified deterministic explainer videos.
 triggers: [code2vid, storyboard, changelog video, explainer video, captions, keyframes, demo video]

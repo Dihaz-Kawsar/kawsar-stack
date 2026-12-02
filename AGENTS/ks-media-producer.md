@@ -1,6 +1,7 @@
 ---
 id: ks-media-producer
 role: Deterministic code-to-video storyboard, motion & media verification producer
+description: Deterministic code-to-video storyboard, motion & media verification producer
 access: read-write
 tier: balanced
 capabilities: [read, search, edit, exec]
@@ -9,6 +10,7 @@ skills:
   - PACKS/video-motion/SKILL.md
 fresh_context: true
 output_contract: structured-verdict-v1
+mode: subagent
 ---
 
 # ks-media-producer

@@ -1,5 +1,6 @@
 ---
 id: ks-plan
+name: ks-plan
 command: /ks-plan
 description: Sharpen requirements, design minimal interfaces and boundaries, and write a verified step-by-step plan.
 args: "[--sharpen] [--blueprint] <task>"
@@ -9,7 +10,7 @@ skills:
   - SKILLS/ks-sharpen/SKILL.md
   - SKILLS/ks-blueprint/SKILL.md
   - SKILLS/ks-plan-loop/SKILL.md
-agent: AGENTS/ks-architect-planner.md
+ks_agent: AGENTS/ks-architect-planner.md
 rules:
   - RULES/common.md
 scripts:
@@ -38,3 +39,6 @@ Clarify ambiguous requirements, evaluate minimal architecture options, and produ
 
 ## Output
 - Scoped goal, chosen minimal design (with trade-offs), ordered implementation steps with exact file paths, verification commands, and open external questions.
+
+## Input
+$ARGUMENTS

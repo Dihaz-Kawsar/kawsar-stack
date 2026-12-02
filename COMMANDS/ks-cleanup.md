@@ -1,5 +1,6 @@
 ---
 id: ks-cleanup
+name: ks-cleanup
 command: /ks-cleanup
 description: Strip AI slop, narration comments, lint suppressions, dead code, and duplicated helpers without changing behavior.
 args: "[--files <paths>]"
@@ -7,7 +8,7 @@ core:
   - CORE/KS-SYSTEM.md
 skills:
   - SKILLS/ks-quality-cleanup/SKILL.md
-agent: AGENTS/ks-comment-slop-auditor.md
+ks_agent: AGENTS/ks-comment-slop-auditor.md
 rules:
   - RULES/common.md
 scripts:
@@ -36,3 +37,6 @@ Remove narration comments, dead code, unused imports, suppressions, and duplicat
 
 ## Output
 - Cleaned files, removed slop/duplicates summary, unchanged green test output (`> 0` tests), and `KS-GATE-PASS` stamp.
+
+## Input
+$ARGUMENTS

@@ -1,5 +1,6 @@
 ---
 id: ks-mode
+name: ks-mode
 command: /ks-mode
 description: Default Kawsar-Stack orchestrator mode that automatically discovers rules/packs/skills, executes minimal root-cause edits, and enforces the anti-fake 3-persona gate.
 args: "[<task or request>]"
@@ -9,7 +10,7 @@ core:
 skills:
   - SKILLS/ks-core-mode/SKILL.md
   - SKILLS/ks-verify-loop/SKILL.md
-agent: AGENTS/ks-autonomous-worker.md
+ks_agent: AGENTS/ks-autonomous-worker.md
 subagents:
   - AGENTS/ks-code-reviewer.md
   - AGENTS/ks-adversarial-evaluator.md
@@ -49,3 +50,6 @@ Default end-to-end execution mode. Automatically discovers the right rules, pack
 
 ## Output
 - 1-line goal -> changed paths -> exact commands + observed exit codes/counts + `KS-GATE-PASS` stamp (or explicit `VERIFICATION_TIER`) -> external blockers only.
+
+## Input
+$ARGUMENTS

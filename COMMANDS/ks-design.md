@@ -1,5 +1,6 @@
 ---
 id: ks-design
+name: ks-design
 command: /ks-design
 description: Build or visually audit frontend interfaces with intentional typography/layout, WCAG 2.2 AA accessibility, and live browser QA.
 args: "[--audit | --build] <page or component>"
@@ -8,7 +9,7 @@ core:
 skills:
   - SKILLS/ks-frontend-design/SKILL.md
   - SKILLS/ks-browser-qa/SKILL.md
-agent: AGENTS/ks-autonomous-worker.md
+ks_agent: AGENTS/ks-autonomous-worker.md
 subagents:
   - AGENTS/stack-reviewers/ks-reviewer-web-js.md
 rules:
@@ -39,3 +40,6 @@ Build or visually audit frontend UI with real visual craft, WCAG 2.2 AA accessib
 
 ## Output
 - Changed paths (or read-only audit findings in `structured-verdict-v1`), live browser QA checks observed, and `KS-GATE-PASS` stamp for edits.
+
+## Input
+$ARGUMENTS

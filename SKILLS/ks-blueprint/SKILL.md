@@ -1,6 +1,6 @@
 ---
 id: ks-blueprint
-name: Architecture & Blueprint First
+name: ks-blueprint
 tier: core
 description: Design types, interfaces, and module boundaries before writing code while avoiding speculative over-engineering.
 triggers: [blueprint, architect, design, interfaces, types, module, adr]

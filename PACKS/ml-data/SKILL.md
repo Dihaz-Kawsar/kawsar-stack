@@ -1,6 +1,6 @@
 ---
 id: pack-ml-data
-name: ML Engineering, PyTorch, RecSys & Data Pipelines Pack
+name: ks-pack-ml-data
 tier: pack
 description: Reproducible PyTorch training, RecSys leakage defense, data pipeline schemas, and hybrid regex-vs-LLM structured extraction.
 triggers: [ml, pytorch, training, dataset, pipeline, recsys, structured extraction, data]

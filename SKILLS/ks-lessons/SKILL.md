@@ -1,6 +1,6 @@
 ---
 id: ks-lessons
-name: Lessons to Structural Guardrails
+name: ks-lessons
 tier: core
 description: Convert repeated mistakes (>=2) into durable repo-level enforcement (Structure -> Types -> Lint -> Test -> Docs) with mutation proof.
 triggers: [lessons, reflect, correct, postmortem, guardrail, mistake, learn]

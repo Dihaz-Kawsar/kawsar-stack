@@ -1,6 +1,6 @@
 ---
 id: ks-security-review
-name: Security Review & Boundary Hardening
+name: ks-security-review
 tier: core
 description: Practical OWASP, auth, secrets, injection, SSRF, deserialization, race-condition, and supply-chain security checklist.
 triggers: [security, owasp, auth, secrets, injection, xss, ssrf, vulnerability]

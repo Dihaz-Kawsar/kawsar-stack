@@ -1,6 +1,6 @@
 ---
 id: pack-lang-js-ts
-name: JS/TS, React, Vue, NestJS & Node Pack
+name: ks-pack-lang-js-ts
 tier: pack
 description: Idiomatic TypeScript, React, Vue/Nuxt, Next/Vite, NestJS, and Node/Bun engineering patterns.
 triggers: [typescript, javascript, react, vue, nuxt, nextjs, node, bun, vite, nestjs]

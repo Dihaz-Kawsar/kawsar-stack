@@ -1,6 +1,7 @@
 ---
 id: ks-security-auditor
 role: Security & trust-boundary auditor
+description: Security & trust-boundary auditor
 access: read-only
 tier: reasoning
 capabilities: [read, search, exec]
@@ -9,6 +10,7 @@ skills:
   - PACKS/security-audit/SKILL.md
 fresh_context: true
 output_contract: structured-verdict-v1
+mode: subagent
 ---
 
 # ks-security-auditor

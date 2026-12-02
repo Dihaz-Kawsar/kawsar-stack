@@ -1,6 +1,6 @@
 ---
 id: ks-verify-loop
-name: Verification Loop & Anti-Fake 3-Perspective Gate
+name: ks-verify-loop
 tier: core
 description: Tight edit-verify loop, 6-phase pre-ship ladder, non-git hygiene, and mechanically verified 3-perspective outsider audit.
 triggers: [verify, check, build, lint, test, done, complete, submit]

@@ -1,6 +1,6 @@
 ---
 id: ks-unstick
-name: 2-Strike Unstick Circuit Breaker
+name: ks-unstick
 tier: core
 description: Break doom-loops after 2 failed attempts by reverting debris, naming the shared hidden assumption, and probing 1 variable at a time.
 triggers: [stuck, unstick, loop, failing, debug, root cause, retry]

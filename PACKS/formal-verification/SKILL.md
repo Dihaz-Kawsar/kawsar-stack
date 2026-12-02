@@ -1,6 +1,6 @@
 ---
 id: pack-formal-verification
-name: Formal Verification (TLA+ & Lean 4) Pack
+name: ks-pack-formal-verification
 tier: pack
 description: Model-checking concurrency, retries, state machines, and protocol invariants with TLA+/TLC or Lean 4.
 triggers: [formal verification, tla, lean, model check, state machine, concurrency proof]

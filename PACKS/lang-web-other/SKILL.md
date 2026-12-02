@@ -1,6 +1,6 @@
 ---
 id: pack-lang-web-other
-name: Laravel/PHP, Rails/Ruby & Godot Pack
+name: ks-pack-lang-web-other
 tier: pack
 description: Practical patterns and verification workflows for PHP/Laravel, Ruby/Rails, and Godot/GDScript.
 triggers: [php, laravel, ruby, rails, godot, gdscript]

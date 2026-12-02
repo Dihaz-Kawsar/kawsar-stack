@@ -1,6 +1,7 @@
 ---
 id: ks-build-test-resolver
 role: Build, typecheck, lint & test failure resolver
+description: Build, typecheck, lint & test failure resolver
 access: read-write
 tier: balanced
 capabilities: [read, search, edit, exec]
@@ -10,6 +11,7 @@ skills:
   - SKILLS/ks-verify-loop/SKILL.md
 fresh_context: true
 output_contract: structured-verdict-v1
+mode: subagent
 ---
 
 # ks-build-test-resolver

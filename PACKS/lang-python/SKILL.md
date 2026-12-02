@@ -1,6 +1,6 @@
 ---
 id: pack-lang-python
-name: Python, Django & FastAPI Pack
+name: ks-pack-lang-python
 tier: pack
 description: Modern Python 3.10+, venv/uv detection, pytest, Django, and FastAPI patterns and verification.
 triggers: [python, django, fastapi, pytest, pydantic, ruff, mypy, uv, poetry]

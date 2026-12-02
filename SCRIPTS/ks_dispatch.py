@@ -29,7 +29,7 @@ def load_commands_manifest() -> dict:
             "core": list(fm.get("core") or []),
             "skills": list(fm.get("skills") or []),
             "packs": list(fm.get("packs") or []),
-            "agent": str(fm.get("agent") or ""),
+            "agent": str(fm.get("ks_agent") or fm.get("agent") or ""),
             "agents": list(fm.get("agents") or []),
             "subagents": list(fm.get("subagents") or []),
             "rules": list(fm.get("rules") or []),

@@ -1,6 +1,7 @@
 ---
 id: ks-reviewer-jvm
 role: Java, Spring, Quarkus & Kotlin reviewer
+description: Java, Spring, Quarkus & Kotlin reviewer
 access: read-only
 tier: balanced
 capabilities: [read, search, exec]
@@ -11,6 +12,7 @@ rules:
   - RULES/kotlin.md
 fresh_context: true
 output_contract: structured-verdict-v1
+mode: subagent
 ---
 
 # ks-reviewer-jvm

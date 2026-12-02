@@ -1,6 +1,6 @@
 ---
 id: pack-lang-systems
-name: Go, Rust, C++ & .NET Pack
+name: ks-pack-lang-systems
 tier: pack
 description: Systems language idioms, memory/concurrency safety, and verification workflows for Go, Rust, C++, and C#/F#.
 triggers: [golang, go, rust, cargo, cpp, c++, csharp, dotnet, fsharp]

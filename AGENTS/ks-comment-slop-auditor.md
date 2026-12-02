@@ -1,6 +1,7 @@
 ---
 id: ks-comment-slop-auditor
 role: Comment, suppression, dead-code & AI-slop auditor
+description: Comment, suppression, dead-code & AI-slop auditor
 access: read-only
 tier: fast
 capabilities: [read, search]
@@ -9,6 +10,7 @@ skills:
   - SKILLS/ks-writing-explain/SKILL.md
 fresh_context: true
 output_contract: structured-verdict-v1
+mode: subagent
 ---
 
 # ks-comment-slop-auditor

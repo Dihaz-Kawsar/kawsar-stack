@@ -1,6 +1,6 @@
 ---
 id: pack-devops-cloud
-name: Containers, Kubernetes, Terraform & Cloud Pack
+name: ks-pack-devops-cloud
 tier: pack
 description: Production Dockerfiles, Kubernetes manifests, Terraform IaC, CI/CD hygiene, shell safety, and cloud IAM security.
 triggers: [docker, kubernetes, k8s, terraform, deploy, ci, cd, cloud, iam, infra]

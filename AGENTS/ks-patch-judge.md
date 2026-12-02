@@ -1,6 +1,7 @@
 ---
 id: ks-patch-judge
 role: Best-of-N patch chooser & pairwise trajectory judge
+description: Best-of-N patch chooser & pairwise trajectory judge
 access: read-only
 tier: reasoning
 capabilities: [read, search, exec]
@@ -9,6 +10,7 @@ skills:
   - SKILLS/ks-review-loop/SKILL.md
 fresh_context: true
 output_contract: structured-verdict-v1
+mode: subagent
 ---
 
 # ks-patch-judge

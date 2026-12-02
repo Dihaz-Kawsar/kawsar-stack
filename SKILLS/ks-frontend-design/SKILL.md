@@ -1,6 +1,6 @@
 ---
 id: ks-frontend-design
-name: Frontend Design & Visual Audit
+name: ks-frontend-design
 tier: core
 description: Anti-generic-AI UI creation, token-first systems, WCAG 2.2 AA accessibility, responsive breakpoints, and evidence-scored visual audits.
 triggers: [design, ui, ux, frontend, css, landing page, accessibility, a11y, audit]

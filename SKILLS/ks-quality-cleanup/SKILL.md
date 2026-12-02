@@ -1,6 +1,6 @@
 ---
 id: ks-quality-cleanup
-name: Code Quality, DRY & Slop Cleanup
+name: ks-quality-cleanup
 tier: core
 description: Scan touched files for duplicated helpers, strip narration comments/suppressions/dead code, and verify local production readiness.
 triggers: [cleanup, refactor, dry, comments, dead code, audit, simplify]

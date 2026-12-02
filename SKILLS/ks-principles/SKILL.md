@@ -1,6 +1,6 @@
 ---
 id: ks-principles
-name: Engineering Principles & Type Discipline
+name: ks-principles
 tier: core
 description: 21 trigger-based engineering principles, anti-over-engineering smell tests, and language-agnostic type discipline.
 triggers: [principles, architecture, design rules, dry, one-liner, types, clean code]

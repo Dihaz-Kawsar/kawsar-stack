@@ -1,6 +1,6 @@
 ---
 id: pack-security-audit
-name: Deep Security Audit, Dependency Pinning & CLI Reverse Engineering Pack
+name: ks-pack-security-audit
 tier: pack
 description: Web perimeter OWASP audits, external tool-server/plugin pinning, agent boundary hardening, and bounded CLI reverse engineering.
 triggers: [security audit, pentest, dependency security, ssrf, reverse engineering, hardening, binary]
