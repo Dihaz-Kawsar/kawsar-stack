@@ -188,8 +188,8 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 | `SKILLS/ks-unstick/SKILL.md` | Skill | ~389 | Break doom-loops after 2 failed attempts by reverting debris, naming the shared hidden assumption, and probing 1 variable at a time. |
 | `SKILLS/ks-verify-loop/SKILL.md` | Skill | ~441 | Tight edit-verify loop, pre-ship verification ladder, non-git hygiene, and mechanically verified 3-perspective outsider audit. |
 | `SKILLS/ks-writing-explain/SKILL.md` | Skill | ~373 | Citation-grounded codebase walkthroughs, Diataxis technical writing, and strict AI-slop prose cleanup. |
-| `TESTS/test_cli_runner.mjs` | Tests | ~2041 | Cross-platform CLI test suite verifying symlinked ks-run, path traversal blocking, Node fallbacks, Antigravity de-cluttered install, and OpenCode rules wiring. |
-| `TESTS/test_stack_penalizer.py` | Tests | ~5616 | Hard-penalizer adversarial test suite verifying security, multi-language fake-test blocking, overwrite guard, UI audit, doc compression, and hooks. |
-| `bin/kawsar-stack.mjs` | Installer/CI | ~13481 | Zero-dependency Windows/macOS/Linux CLI installer, 24-harness detector/picker, SymLink vs Copy modes, updater, and uninstaller. |
-| `bin/ks-run.mjs` | Runtime Wrapper | ~5019 | Cross-platform zero-dep script runner: auto-resolves stack root, probes Python 3.9+ safely on Windows, sets UTF-8/PYTHONPATH, pure-Node fallback when Python is absent. |
+| `TESTS/test_cli_runner.mjs` | Tests | ~2053 | Cross-platform CLI test suite verifying symlinked ks-run, path traversal blocking, Node fallbacks, Antigravity de-cluttered install, and OpenCode rules wiring. |
+| `TESTS/test_stack_penalizer.py` | Tests | ~5609 | Hard-penalizer adversarial test suite verifying security, multi-language fake-test blocking, overwrite guard, UI audit, doc compression, and hooks. |
+| `bin/kawsar-stack.mjs` | Installer/CI | ~13489 | Zero-dependency Windows/macOS/Linux CLI installer, 24-harness detector/picker, SymLink vs Copy modes, updater, and uninstaller. |
+| `bin/ks-run.mjs` | Runtime Wrapper | ~5021 | Cross-platform zero-dep script runner: auto-resolves stack root, probes Python 3.9+ safely on Windows, sets UTF-8/PYTHONPATH, pure-Node fallback when Python is absent. |
 | `package.json` | Installer/CI | ~394 | npm package metadata, bin shims (kawsar-stack, ks-stack, ks-run), scripts, and tarball file list. |

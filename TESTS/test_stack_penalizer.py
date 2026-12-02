@@ -137,7 +137,7 @@ class TestSecurityAndSubmitGate(unittest.TestCase):
 
             res_fg = run_py(
                 ROOT / "SCRIPTS" / "submit_gate.py",
-                ["--repo", str(repo), "--check-cmd", f'{sys.executable} -c "print(\'0 passed (bun test)\')" && echo bun test >/dev/null'],
+                ["--repo", str(repo), "--check-cmd", f'{sys.executable} -c "print(\'0 passed\')" "bun test"'],
             )
             self.assertEqual(res_fg.returncode, 1)
             self.assertIn("FALSE-GREEN", res_fg.stdout)

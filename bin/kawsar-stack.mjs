@@ -81,7 +81,7 @@ function psSingleQuote(val) {
 
 function xdgConfig(...parts) {
   const base =
-    IS_WIN && process.env.APPDATA
+    !IS_TEST_HOME && IS_WIN && process.env.APPDATA
       ? process.env.APPDATA
       : process.env.XDG_CONFIG_HOME || path.join(HOME, ".config");
   return path.join(base, ...parts);
@@ -1293,7 +1293,8 @@ function runQuickUpdate(prevState, detectedItems, configureEnv, overrideAllSkill
 async function main() {
   const rawArgs = process.argv.slice(2);
   if (rawArgs[0] === "run") {
-    process.exit(runTool(rawArgs.slice(1)));
+    process.exitCode = runTool(rawArgs.slice(1));
+    return;
   }
   const opts = parseArgs(rawArgs);
   if (opts.version) {

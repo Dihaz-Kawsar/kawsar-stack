@@ -562,5 +562,5 @@ function isDirectExecution() {
 }
 
 if (isDirectExecution()) {
-  process.exit(runTool(process.argv.slice(2)));
+  process.exitCode = runTool(process.argv.slice(2));
 }

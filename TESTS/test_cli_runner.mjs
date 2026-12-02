@@ -129,6 +129,7 @@ test("Antigravity 25-skill de-clutter, scoped legacy cleanup, OpenCode rules wir
   const env = {
     KAWSAR_HOME_OVERRIDE: fakeHome,
     XDG_CONFIG_HOME: path.join(fakeHome, ".config"),
+    APPDATA: path.join(fakeHome, ".config"),
   };
 
   try {
