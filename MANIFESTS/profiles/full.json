@@ -1,0 +1,10 @@
+{
+  "id": "full",
+  "description": "Core profile plus universal engineering rules and auto-detected stack rules/packs.",
+  "include": [
+    "CORE/KS-SYSTEM.md",
+    "CORE/KS-MODES.md",
+    "RULES/common.md"
+  ],
+  "auto_detect_stack": true
+}

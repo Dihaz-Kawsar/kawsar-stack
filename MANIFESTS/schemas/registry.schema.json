@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Kawsar-Stack Registry Schema",
+  "type": "object",
+  "required": ["schema_version", "stack", "counts", "total", "entries"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "stack": { "type": "string", "const": "Kawsar-Stack" },
+    "counts": { "type": "object" },
+    "total": { "type": "integer", "minimum": 1 },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "path", "title", "summary", "lines", "tokens_est", "sha256", "tags"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string", "enum": ["core", "skill", "pack", "agent", "command", "rule", "script"] },
+          "path": { "type": "string" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "lines": { "type": "integer", "minimum": 1 },
+          "tokens_est": { "type": "integer", "minimum": 1 },
+          "sha256": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

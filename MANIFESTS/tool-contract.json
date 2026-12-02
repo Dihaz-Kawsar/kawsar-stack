@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "stack": "Kawsar-Stack",
+  "description": "Harness-agnostic abstract tool capability, tier, and structured-verdict-v1 contract.",
+  "capabilities": {
+    "read": "Read targeted line ranges or use SCRIPTS/filemap.py for large files.",
+    "search": "Fast regex/glob codebase search for callers, helpers, and symbols.",
+    "edit": "Exact-match targeted edits with uniqueness checks and minimal diffs.",
+    "exec": "Non-interactive shell execution with PAGER=cat, GIT_PAGER=cat, pipefail, bounded stdout, and explicit exit codes.",
+    "browser": "Localhost-served headless/live browser verification for UI and E2E flows.",
+    "subagent": "Fresh-context isolated agent delegation with read-only or read-write access (single-agent Cold Self-Audit fallback when unavailable)."
+  },
+  "tiers": {
+    "reasoning": "Highest reasoning capability (architecture, cold code review, security audit, patch judging, adversarial eval).",
+    "balanced": "Strong coding & tool-use capability (implementation, refactoring, build/test resolution, stack reviews).",
+    "fast": "Low-latency capability (comment/slop audits, docs syncing, quick lookups)."
+  },
+  "output_contracts": {
+    "structured-verdict-v1": {
+      "required_fields": [
+        "Verdict",
+        "Scope",
+        "Findings",
+        "Checks Run",
+        "Open Risks"
+      ],
+      "verdict_enum": [
+        "PASS",
+        "WARN",
+        "FAIL",
+        "BLOCKED"
+      ],
+      "finding_severity_enum": [
+        "BLOCKER",
+        "SHOULD",
+        "NIT"
+      ],
+      "claim_labels": [
+        "measured",
+        "inferred",
+        "guessed"
+      ]
+    }
+  }
+}

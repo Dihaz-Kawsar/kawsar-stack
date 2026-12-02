@@ -1,0 +1,651 @@
+{
+  "schema_version": "1.1.0",
+  "stack": "Kawsar-Stack",
+  "total": 20,
+  "commands": {
+    "ks-audit": {
+      "id": "ks-audit",
+      "command": "/ks-audit",
+      "description": "Read-only adversarial security, supply-chain, trust-boundary, binary, and 5-level blast-radius audit.",
+      "args": "[--perimeter | --deps | --binary <path> | --diff <base>] [<scope>]",
+      "command_file": "COMMANDS/ks-audit.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-security-review/SKILL.md",
+        "SKILLS/ks-blast-radius/SKILL.md"
+      ],
+      "packs": [
+        "PACKS/security-audit/SKILL.md"
+      ],
+      "agent": "AGENTS/ks-security-auditor.md",
+      "agents": [],
+      "subagents": [],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/codemaps.py",
+        "SCRIPTS/filemap.py"
+      ],
+      "auto_detect_stack": true,
+      "stack_inject": [
+        "rules"
+      ]
+    },
+    "ks-build-fix": {
+      "id": "ks-build-fix",
+      "command": "/ks-build-fix",
+      "description": "Fix build, typecheck, test, or lint failures one root cause at a time with a strict 2-strike unstick breaker.",
+      "args": "[--cmd <build-or-test-command>]",
+      "command_file": "COMMANDS/ks-build-fix.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-unstick/SKILL.md",
+        "SKILLS/ks-verify-loop/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-build-test-resolver.md",
+      "agents": [],
+      "subagents": [],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/ks_lookup.py",
+        "SCRIPTS/lint_edit_check.py",
+        "SCRIPTS/filemap.py",
+        "SCRIPTS/submit_gate.py"
+      ],
+      "auto_detect_stack": true,
+      "stack_inject": [
+        "rules"
+      ]
+    },
+    "ks-cleanup": {
+      "id": "ks-cleanup",
+      "command": "/ks-cleanup",
+      "description": "Strip AI slop, narration comments, lint suppressions, dead code, and duplicated helpers without changing behavior.",
+      "args": "[--files <paths>]",
+      "command_file": "COMMANDS/ks-cleanup.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-quality-cleanup/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-comment-slop-auditor.md",
+      "agents": [],
+      "subagents": [],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/ks_lookup.py",
+        "SCRIPTS/lint_edit_check.py",
+        "SCRIPTS/submit_gate.py"
+      ],
+      "auto_detect_stack": true,
+      "stack_inject": [
+        "rules"
+      ]
+    },
+    "ks-code2vid": {
+      "id": "ks-code2vid",
+      "command": "/ks-code2vid",
+      "description": "Turn any repo, architecture, git diff, PR, or changelog into a storyboarded, caption-verified deterministic explainer video.",
+      "args": "[--source repo|diff|pr|changelog] [--engine auto|html|remotion|manim|ffmpeg] [--duration 45-60] [--render]",
+      "command_file": "COMMANDS/ks-code2vid.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-storyboard-motion/SKILL.md"
+      ],
+      "packs": [
+        "PACKS/video-motion/SKILL.md"
+      ],
+      "agent": "AGENTS/ks-media-producer.md",
+      "agents": [],
+      "subagents": [],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/codemaps.py",
+        "SCRIPTS/media_verify.py"
+      ],
+      "auto_detect_stack": false,
+      "stack_inject": [
+        "rules"
+      ]
+    },
+    "ks-design": {
+      "id": "ks-design",
+      "command": "/ks-design",
+      "description": "Build or visually audit frontend interfaces with intentional typography/layout, WCAG 2.2 AA accessibility, and live browser QA.",
+      "args": "[--audit | --build] <page or component>",
+      "command_file": "COMMANDS/ks-design.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-frontend-design/SKILL.md",
+        "SKILLS/ks-browser-qa/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-autonomous-worker.md",
+      "agents": [],
+      "subagents": [
+        "AGENTS/stack-reviewers/ks-reviewer-web-js.md"
+      ],
+      "rules": [
+        "RULES/common.md",
+        "RULES/web.md",
+        "RULES/react.md",
+        "RULES/typescript.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/ks_lookup.py",
+        "SCRIPTS/lint_edit_check.py",
+        "SCRIPTS/submit_gate.py"
+      ],
+      "auto_detect_stack": false,
+      "stack_inject": [
+        "rules"
+      ]
+    },
+    "ks-docs": {
+      "id": "ks-docs",
+      "command": "/ks-docs",
+      "description": "Explain a subsystem with file:line citations (read-only) or update READMEs, ADRs, and codemaps.",
+      "args": "[--explain <target> | --update | --codemap]",
+      "command_file": "COMMANDS/ks-docs.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-writing-explain/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-docs-maintainer.md",
+      "agents": [],
+      "subagents": [],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/codemaps.py",
+        "SCRIPTS/filemap.py"
+      ],
+      "auto_detect_stack": false,
+      "stack_inject": [
+        "rules"
+      ]
+    },
+    "ks-dual-review": {
+      "id": "ks-dual-review",
+      "command": "/ks-dual-review",
+      "description": "Run 2 independent fresh-context reviewers plus patch-judge reconciliation for high-stakes diffs.",
+      "args": "[--rounds 1-3] [--base <branch>]",
+      "command_file": "COMMANDS/ks-dual-review.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-review-loop/SKILL.md",
+        "SKILLS/ks-swarm-arena/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-code-reviewer.md",
+      "agents": [],
+      "subagents": [
+        "AGENTS/ks-patch-judge.md"
+      ],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/ks_lookup.py",
+        "SCRIPTS/submit_gate.py"
+      ],
+      "auto_detect_stack": true,
+      "stack_inject": [
+        "rules",
+        "packs",
+        "agents"
+      ]
+    },
+    "ks-help": {
+      "id": "ks-help",
+      "command": "/ks-help",
+      "description": "Route any task or stalled run to the exact Kawsar-Stack command, skill, pack, agent, rule, and script.",
+      "args": "[<task or question> | --detect-stack | --list]",
+      "command_file": "COMMANDS/ks-help.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-router/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-architect-planner.md",
+      "agents": [],
+      "subagents": [],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/ks_lookup.py",
+        "SCRIPTS/ks_dispatch.py"
+      ],
+      "auto_detect_stack": true,
+      "stack_inject": [
+        "rules"
+      ]
+    },
+    "ks-implement": {
+      "id": "ks-implement",
+      "command": "/ks-implement",
+      "description": "Execute a scoped feature or fix using repro-first, minimal-diff, verified steps and the anti-fake gate.",
+      "args": "[--tdd] <task or plan step>",
+      "command_file": "COMMANDS/ks-implement.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-core-mode/SKILL.md",
+        "SKILLS/ks-verify-loop/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-autonomous-worker.md",
+      "agents": [],
+      "subagents": [
+        "AGENTS/ks-adversarial-evaluator.md"
+      ],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/ks_lookup.py",
+        "SCRIPTS/filemap.py",
+        "SCRIPTS/lint_edit_check.py",
+        "SCRIPTS/submit_gate.py"
+      ],
+      "auto_detect_stack": true,
+      "stack_inject": [
+        "rules"
+      ]
+    },
+    "ks-learn": {
+      "id": "ks-learn",
+      "command": "/ks-learn",
+      "description": "Convert repeated session mistakes (>=2 occurrences) into durable repo guardrails proved by verification.",
+      "args": "[--reflect | --correct]",
+      "command_file": "COMMANDS/ks-learn.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-lessons/SKILL.md"
+      ],
+      "packs": [
+        "PACKS/agent-engineering/SKILL.md"
+      ],
+      "agent": "AGENTS/ks-architect-planner.md",
+      "agents": [],
+      "subagents": [],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/build_registry.py",
+        "SCRIPTS/validate_stack.py"
+      ],
+      "auto_detect_stack": false,
+      "stack_inject": [
+        "rules"
+      ]
+    },
+    "ks-loop": {
+      "id": "ks-loop",
+      "command": "/ks-loop",
+      "description": "Run parallel disjoint swarm workers, Best-of-N arena with patch judging, or generator-evaluator iteration loop.",
+      "args": "[--mode swarm|arena|eval] [--n 3] <task>",
+      "command_file": "COMMANDS/ks-loop.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-swarm-arena/SKILL.md",
+        "SKILLS/ks-verify-loop/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-autonomous-worker.md",
+      "agents": [],
+      "subagents": [
+        "AGENTS/ks-patch-judge.md",
+        "AGENTS/ks-adversarial-evaluator.md"
+      ],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/ks_lookup.py",
+        "SCRIPTS/lint_edit_check.py",
+        "SCRIPTS/submit_gate.py"
+      ],
+      "auto_detect_stack": true,
+      "stack_inject": [
+        "rules"
+      ]
+    },
+    "ks-mode": {
+      "id": "ks-mode",
+      "command": "/ks-mode",
+      "description": "Default Kawsar-Stack orchestrator mode that automatically discovers rules/packs/skills, executes minimal root-cause edits, and enforces the anti-fake 3-persona gate.",
+      "args": "[<task or request>]",
+      "command_file": "COMMANDS/ks-mode.md",
+      "core": [
+        "CORE/KS-SYSTEM.md",
+        "CORE/KS-MODES.md"
+      ],
+      "skills": [
+        "SKILLS/ks-core-mode/SKILL.md",
+        "SKILLS/ks-verify-loop/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-autonomous-worker.md",
+      "agents": [],
+      "subagents": [
+        "AGENTS/ks-code-reviewer.md",
+        "AGENTS/ks-adversarial-evaluator.md"
+      ],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/ks_lookup.py",
+        "SCRIPTS/ks_dispatch.py",
+        "SCRIPTS/filemap.py",
+        "SCRIPTS/lint_edit_check.py",
+        "SCRIPTS/submit_gate.py"
+      ],
+      "auto_detect_stack": true,
+      "stack_inject": [
+        "rules",
+        "packs",
+        "agents"
+      ]
+    },
+    "ks-perf": {
+      "id": "ks-perf",
+      "command": "/ks-perf",
+      "description": "Profile-first latency, memory, DB query, and repeatable benchmark vetting workflow with identical-condition A/B verification.",
+      "args": "[--profile <cmd> | --memory | --db | --vet-bench <cmd>] [<target>]",
+      "command_file": "COMMANDS/ks-perf.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-perf-bench/SKILL.md"
+      ],
+      "packs": [
+        "PACKS/performance/SKILL.md"
+      ],
+      "agent": "AGENTS/ks-refactor-perf.md",
+      "agents": [],
+      "subagents": [],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/filemap.py",
+        "SCRIPTS/lint_edit_check.py",
+        "SCRIPTS/submit_gate.py"
+      ],
+      "auto_detect_stack": true,
+      "stack_inject": [
+        "rules"
+      ]
+    },
+    "ks-plan": {
+      "id": "ks-plan",
+      "command": "/ks-plan",
+      "description": "Sharpen requirements, design minimal interfaces and boundaries, and write a verified step-by-step plan.",
+      "args": "[--sharpen] [--blueprint] <task>",
+      "command_file": "COMMANDS/ks-plan.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-sharpen/SKILL.md",
+        "SKILLS/ks-blueprint/SKILL.md",
+        "SKILLS/ks-plan-loop/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-architect-planner.md",
+      "agents": [],
+      "subagents": [],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/ks_lookup.py",
+        "SCRIPTS/codemaps.py",
+        "SCRIPTS/filemap.py"
+      ],
+      "auto_detect_stack": true,
+      "stack_inject": [
+        "rules"
+      ]
+    },
+    "ks-research": {
+      "id": "ks-research",
+      "command": "/ks-research",
+      "description": "Multi-source evidence-grounded technical, literature, and codebase research with version grounding, triangulation, and decision brief.",
+      "args": "[--mode decision|eval|literature|codebase] [--out <report.md>] <topic or question>",
+      "command_file": "COMMANDS/ks-research.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-evidence-research/SKILL.md"
+      ],
+      "packs": [
+        "PACKS/research-docs/SKILL.md"
+      ],
+      "agent": "AGENTS/ks-research-analyst.md",
+      "agents": [],
+      "subagents": [],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/codemaps.py",
+        "SCRIPTS/filemap.py"
+      ],
+      "auto_detect_stack": false,
+      "stack_inject": [
+        "rules"
+      ]
+    },
+    "ks-review": {
+      "id": "ks-review",
+      "command": "/ks-review",
+      "description": "Run a cold-outsider code review on uncommitted changes, a branch diff, or a PR using structured-verdict-v1.",
+      "args": "[--base <branch> | --pr <num> | --files <paths>]",
+      "command_file": "COMMANDS/ks-review.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-review-loop/SKILL.md",
+        "SKILLS/ks-blast-radius/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-code-reviewer.md",
+      "agents": [],
+      "subagents": [],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/ks_lookup.py",
+        "SCRIPTS/filemap.py",
+        "SCRIPTS/submit_gate.py"
+      ],
+      "auto_detect_stack": true,
+      "stack_inject": [
+        "rules",
+        "packs",
+        "agents"
+      ]
+    },
+    "ks-session": {
+      "id": "ks-session",
+      "command": "/ks-session",
+      "description": "Save or resume handoff state outside git, append to decision ledger, or deliver a read-only catchup.",
+      "args": "[--save | --resume | --catchup]",
+      "command_file": "COMMANDS/ks-session.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-context-ledger/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-autonomous-worker.md",
+      "agents": [],
+      "subagents": [],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/submit_gate.py"
+      ],
+      "auto_detect_stack": false,
+      "stack_inject": [
+        "rules"
+      ]
+    },
+    "ks-ship": {
+      "id": "ks-ship",
+      "command": "/ks-ship",
+      "description": "Open, monitor, adopt, revive, or ship a PR with clean verification gates and explicit merge authorization.",
+      "args": "[--ready | --merge | --watch <pr> | --revive <pr>]",
+      "command_file": "COMMANDS/ks-ship.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-pr-ship/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-autonomous-worker.md",
+      "agents": [],
+      "subagents": [
+        "AGENTS/ks-code-reviewer.md"
+      ],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/submit_gate.py",
+        "SCRIPTS/lint_edit_check.py",
+        "SCRIPTS/watch_pr.py"
+      ],
+      "auto_detect_stack": false,
+      "stack_inject": [
+        "rules"
+      ]
+    },
+    "ks-test": {
+      "id": "ks-test",
+      "command": "/ks-test",
+      "description": "Write failing behavioral tests first (TDD) or run localhost browser E2E QA verification.",
+      "args": "[--tdd | --e2e | --target <path>]",
+      "command_file": "COMMANDS/ks-test.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-tdd/SKILL.md",
+        "SKILLS/ks-verify-loop/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-build-test-resolver.md",
+      "agents": [],
+      "subagents": [
+        "AGENTS/ks-adversarial-evaluator.md"
+      ],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/ks_lookup.py",
+        "SCRIPTS/lint_edit_check.py",
+        "SCRIPTS/submit_gate.py"
+      ],
+      "auto_detect_stack": true,
+      "stack_inject": [
+        "rules"
+      ]
+    },
+    "ks-verify": {
+      "id": "ks-verify",
+      "command": "/ks-verify",
+      "description": "Run the 6-phase verification ladder and anti-fake 3-perspective completion gate before declaring any task done.",
+      "args": "[--security] [--blast-radius]",
+      "command_file": "COMMANDS/ks-verify.md",
+      "core": [
+        "CORE/KS-SYSTEM.md"
+      ],
+      "skills": [
+        "SKILLS/ks-verify-loop/SKILL.md"
+      ],
+      "packs": [],
+      "agent": "AGENTS/ks-adversarial-evaluator.md",
+      "agents": [],
+      "subagents": [
+        "AGENTS/ks-security-auditor.md"
+      ],
+      "rules": [
+        "RULES/common.md"
+      ],
+      "manifests": [],
+      "scripts": [
+        "SCRIPTS/ks_lookup.py",
+        "SCRIPTS/lint_edit_check.py",
+        "SCRIPTS/submit_gate.py"
+      ],
+      "auto_detect_stack": true,
+      "stack_inject": [
+        "rules"
+      ]
+    }
+  }
+}

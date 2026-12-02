@@ -1,0 +1,71 @@
+#!/bin/sh
+set -eu
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+
+# Prefer cross-platform ks-run shim if installed on PATH
+if command -v ks-run >/dev/null 2>&1; then
+  if [ -f "$REPO_ROOT/SCRIPTS/validate_stack.py" ]; then
+    ks-run build-registry --check
+    ks-run validate
+  fi
+  ks-run gate --repo "$REPO_ROOT" --staged --quick
+  ks-run lint --repo "$REPO_ROOT" --git-diff --staged
+  exit 0
+fi
+
+# Probe working Python 3.9+ (avoids Windows MS Store python3.exe stub)
+PY_BIN=""
+for cand in "${KAWSAR_PYTHON:-}" python3 python; do
+  [ -n "$cand" ] || continue
+  if command -v "$cand" >/dev/null 2>&1; then
+    if "$cand" -c "import sys; raise SystemExit(0 if sys.version_info >= (3,9) else 1)" >/dev/null 2>&1; then
+      PY_BIN="$cand"
+      break
+    fi
+  fi
+done
+
+if [ -z "$PY_BIN" ] && command -v py >/dev/null 2>&1; then
+  if py -3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3,9) else 1)" >/dev/null 2>&1; then
+    PY_BIN="py -3"
+  fi
+fi
+
+if [ -z "$PY_BIN" ]; then
+  echo "Kawsar-Stack pre-commit WARNING: Python 3.9+ and ks-run not found in PATH; staged checks skipped." >&2
+  exit 0
+fi
+
+# Resolve Kawsar-Stack directory: repo-local -> env -> symlink target -> ~/.kawsar-stack
+STACK_DIR=""
+if [ -f "$REPO_ROOT/SCRIPTS/submit_gate.py" ]; then
+  STACK_DIR="$REPO_ROOT"
+elif [ -n "${KAWSAR_STACK_DIR:-}" ] && [ -f "$KAWSAR_STACK_DIR/SCRIPTS/submit_gate.py" ]; then
+  STACK_DIR="$KAWSAR_STACK_DIR"
+elif [ -L "$0" ]; then
+  LINK_TARGET="$(ls -l "$0" 2>/dev/null | sed 's/.* -> //')"
+  case "$LINK_TARGET" in
+    /*) CANDIDATE="$(dirname "$(dirname "$LINK_TARGET")")" ;;
+    *)  CANDIDATE="$(cd "$(dirname "$0")/$(dirname "$LINK_TARGET")/.." 2>/dev/null && pwd || true)" ;;
+  esac
+  if [ -n "$CANDIDATE" ] && [ -f "$CANDIDATE/SCRIPTS/submit_gate.py" ]; then
+    STACK_DIR="$CANDIDATE"
+  fi
+fi
+if [ -z "$STACK_DIR" ] && [ -f "${HOME:-}/.kawsar-stack/SCRIPTS/submit_gate.py" ]; then
+  STACK_DIR="$HOME/.kawsar-stack"
+fi
+
+if [ -z "$STACK_DIR" ]; then
+  echo "Kawsar-Stack pre-commit WARNING: stack directory not found (install via 'npm i -g kawsar-stack' or set KAWSAR_STACK_DIR)." >&2
+  exit 0
+fi
+
+if [ -f "$REPO_ROOT/SCRIPTS/validate_stack.py" ]; then
+  $PY_BIN -B "$REPO_ROOT/SCRIPTS/build_registry.py" --check
+  $PY_BIN -B "$REPO_ROOT/SCRIPTS/validate_stack.py"
+fi
+
+$PY_BIN -B "$STACK_DIR/SCRIPTS/submit_gate.py" --repo "$REPO_ROOT" --staged --quick
+$PY_BIN -B "$STACK_DIR/SCRIPTS/lint_edit_check.py" --repo "$REPO_ROOT" --git-diff --staged

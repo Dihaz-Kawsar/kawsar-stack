@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+node_modules/
+*.tgz
+.DS_Store
+.ks-ledger.tsv
+PROGRESS.md

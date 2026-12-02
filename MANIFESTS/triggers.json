@@ -1,0 +1,688 @@
+{
+  "schema_version": "1.0.0",
+  "stack": "Kawsar-Stack",
+  "routes": [
+    {
+      "keywords": [
+        "constitution",
+        "system prompt",
+        "dev mode",
+        "research mode",
+        "review mode",
+        "help",
+        "router",
+        "which skill",
+        "lookup",
+        "dispatch",
+        "install"
+      ],
+      "core": [
+        "ks-system",
+        "ks-modes"
+      ],
+      "skills": [
+        "ks-core-mode",
+        "ks-router"
+      ],
+      "commands": [
+        "ks-mode",
+        "ks-help"
+      ],
+      "scripts": [
+        "ks_lookup",
+        "ks_dispatch",
+        "ks_install"
+      ]
+    },
+    {
+      "keywords": [
+        "implement",
+        "feature",
+        "endpoint",
+        "api",
+        "build feature",
+        "add feature"
+      ],
+      "skills": [
+        "ks-core-mode",
+        "ks-principles"
+      ],
+      "commands": [
+        "ks-implement"
+      ],
+      "agents": [
+        "ks-autonomous-worker"
+      ],
+      "scripts": [
+        "lint_edit_check",
+        "submit_gate"
+      ]
+    },
+    {
+      "keywords": [
+        "plan",
+        "architecture",
+        "blueprint",
+        "design architecture",
+        "spec",
+        "roadmap",
+        "sharpen",
+        "reframe",
+        "adr"
+      ],
+      "skills": [
+        "ks-sharpen",
+        "ks-blueprint",
+        "ks-plan-loop"
+      ],
+      "commands": [
+        "ks-plan"
+      ],
+      "agents": [
+        "ks-architect-planner"
+      ]
+    },
+    {
+      "keywords": [
+        "bug",
+        "fix bug",
+        "failing test",
+        "tdd",
+        "regression",
+        "unit test",
+        "reproduce"
+      ],
+      "skills": [
+        "ks-tdd",
+        "ks-verify-loop"
+      ],
+      "commands": [
+        "ks-test",
+        "ks-implement"
+      ],
+      "agents": [
+        "ks-build-test-resolver"
+      ],
+      "scripts": [
+        "lint_edit_check",
+        "submit_gate"
+      ]
+    },
+    {
+      "keywords": [
+        "stuck",
+        "doom loop",
+        "failing",
+        "debug",
+        "root cause",
+        "build error",
+        "compile error",
+        "unstick"
+      ],
+      "skills": [
+        "ks-unstick",
+        "ks-verify-loop"
+      ],
+      "commands": [
+        "ks-build-fix"
+      ],
+      "agents": [
+        "ks-build-test-resolver"
+      ],
+      "scripts": [
+        "lint_edit_check"
+      ]
+    },
+    {
+      "keywords": [
+        "review",
+        "code review",
+        "pr review",
+        "outsider",
+        "interrogate",
+        "dual review",
+        "jury"
+      ],
+      "skills": [
+        "ks-review-loop",
+        "ks-blast-radius"
+      ],
+      "commands": [
+        "ks-review",
+        "ks-dual-review"
+      ],
+      "agents": [
+        "ks-code-reviewer",
+        "ks-patch-judge"
+      ]
+    },
+    {
+      "keywords": [
+        "cleanup",
+        "refactor",
+        "dry",
+        "duplicate",
+        "comments",
+        "slop",
+        "dead code",
+        "one-liner",
+        "simplify"
+      ],
+      "skills": [
+        "ks-quality-cleanup",
+        "ks-principles"
+      ],
+      "commands": [
+        "ks-cleanup"
+      ],
+      "agents": [
+        "ks-comment-slop-auditor",
+        "ks-refactor-perf"
+      ]
+    },
+    {
+      "keywords": [
+        "verify",
+        "done",
+        "complete",
+        "submit",
+        "blast radius",
+        "impact",
+        "risk"
+      ],
+      "skills": [
+        "ks-verify-loop",
+        "ks-blast-radius"
+      ],
+      "commands": [
+        "ks-verify"
+      ],
+      "agents": [
+        "ks-adversarial-evaluator"
+      ],
+      "scripts": [
+        "submit_gate",
+        "lint_edit_check"
+      ]
+    },
+    {
+      "keywords": [
+        "security",
+        "owasp",
+        "auth",
+        "secret",
+        "injection",
+        "xss",
+        "ssrf",
+        "vulnerability",
+        "pentest",
+        "reverse engineering"
+      ],
+      "skills": [
+        "ks-security-review"
+      ],
+      "packs": [
+        "pack-security-audit"
+      ],
+      "commands": [
+        "ks-verify"
+      ],
+      "agents": [
+        "ks-security-auditor"
+      ],
+      "rules": [
+        "common"
+      ],
+      "scripts": [
+        "submit_gate"
+      ]
+    },
+    {
+      "keywords": [
+        "ui",
+        "ux",
+        "frontend",
+        "landing page",
+        "css",
+        "accessibility",
+        "a11y",
+        "visual audit"
+      ],
+      "skills": [
+        "ks-frontend-design",
+        "ks-browser-qa"
+      ],
+      "packs": [
+        "pack-lang-js-ts"
+      ],
+      "commands": [
+        "ks-design",
+        "ks-implement"
+      ],
+      "agents": [
+        "ks-reviewer-web-js"
+      ],
+      "rules": [
+        "rule-web",
+        "rule-react",
+        "rule-typescript"
+      ]
+    },
+    {
+      "keywords": [
+        "browser",
+        "playwright",
+        "e2e",
+        "click path",
+        "screenshot",
+        "qa"
+      ],
+      "skills": [
+        "ks-browser-qa"
+      ],
+      "commands": [
+        "ks-test"
+      ]
+    },
+    {
+      "keywords": [
+        "pr",
+        "pull request",
+        "ship",
+        "ready",
+        "watch pr",
+        "git",
+        "commit",
+        "merge",
+        "revive"
+      ],
+      "skills": [
+        "ks-pr-ship"
+      ],
+      "commands": [
+        "ks-ship"
+      ],
+      "scripts": [
+        "watch_pr",
+        "submit_gate"
+      ]
+    },
+    {
+      "keywords": [
+        "swarm",
+        "parallel",
+        "arena",
+        "best of n",
+        "worktree",
+        "candidates",
+        "eval loop"
+      ],
+      "skills": [
+        "ks-swarm-arena"
+      ],
+      "commands": [
+        "ks-loop"
+      ],
+      "agents": [
+        "ks-patch-judge",
+        "ks-autonomous-worker"
+      ]
+    },
+    {
+      "keywords": [
+        "context",
+        "reset",
+        "ledger",
+        "progress",
+        "catchup",
+        "handoff",
+        "compact"
+      ],
+      "skills": [
+        "ks-context-ledger"
+      ],
+      "commands": [
+        "ks-session"
+      ]
+    },
+    {
+      "keywords": [
+        "learn",
+        "lessons",
+        "reflect",
+        "mistake",
+        "guardrail",
+        "postmortem"
+      ],
+      "skills": [
+        "ks-lessons"
+      ],
+      "commands": [
+        "ks-learn"
+      ]
+    },
+    {
+      "keywords": [
+        "explain",
+        "walkthrough",
+        "docs",
+        "readme",
+        "unslop",
+        "codemap",
+        "writing"
+      ],
+      "skills": [
+        "ks-writing-explain"
+      ],
+      "commands": [
+        "ks-docs"
+      ],
+      "agents": [
+        "ks-docs-maintainer"
+      ],
+      "scripts": [
+        "codemaps",
+        "filemap"
+      ]
+    },
+    {
+      "keywords": [
+        "typescript",
+        "javascript",
+        "react",
+        "vue",
+        "nuxt",
+        "nextjs",
+        "nestjs",
+        "node",
+        "bun",
+        "vite"
+      ],
+      "packs": [
+        "pack-lang-js-ts"
+      ],
+      "agents": [
+        "ks-reviewer-web-js"
+      ],
+      "rules": [
+        "rule-typescript",
+        "rule-react",
+        "rule-web"
+      ]
+    },
+    {
+      "keywords": [
+        "python",
+        "django",
+        "fastapi",
+        "pytest",
+        "pydantic",
+        "ruff",
+        "mypy"
+      ],
+      "packs": [
+        "pack-lang-python"
+      ],
+      "agents": [
+        "ks-reviewer-python"
+      ],
+      "rules": [
+        "rule-python"
+      ]
+    },
+    {
+      "keywords": [
+        "golang",
+        "go",
+        "rust",
+        "cargo",
+        "cpp",
+        "c++",
+        "csharp",
+        "dotnet",
+        "fsharp"
+      ],
+      "packs": [
+        "pack-lang-systems"
+      ],
+      "agents": [
+        "ks-reviewer-systems",
+        "ks-reviewer-mobile-dotnet"
+      ],
+      "rules": [
+        "rule-golang",
+        "rule-rust",
+        "rule-cpp",
+        "rule-csharp"
+      ]
+    },
+    {
+      "keywords": [
+        "java",
+        "spring",
+        "quarkus",
+        "kotlin",
+        "android",
+        "swift",
+        "swiftui",
+        "flutter",
+        "dart"
+      ],
+      "packs": [
+        "pack-lang-jvm-mobile"
+      ],
+      "agents": [
+        "ks-reviewer-jvm",
+        "ks-reviewer-mobile-dotnet"
+      ],
+      "rules": [
+        "rule-java",
+        "rule-kotlin",
+        "rule-swift",
+        "rule-dart"
+      ]
+    },
+    {
+      "keywords": [
+        "php",
+        "laravel",
+        "ruby",
+        "rails",
+        "godot",
+        "gdscript"
+      ],
+      "packs": [
+        "pack-lang-web-other"
+      ],
+      "rules": [
+        "rule-php",
+        "rule-ruby"
+      ]
+    },
+    {
+      "keywords": [
+        "database",
+        "sql",
+        "postgres",
+        "mysql",
+        "migration",
+        "prisma",
+        "redis",
+        "clickhouse",
+        "cache"
+      ],
+      "packs": [
+        "pack-databases"
+      ],
+      "agents": [
+        "ks-reviewer-data-ai"
+      ]
+    },
+    {
+      "keywords": [
+        "docker",
+        "kubernetes",
+        "k8s",
+        "terraform",
+        "deploy",
+        "cloud",
+        "infra"
+      ],
+      "packs": [
+        "pack-devops-cloud"
+      ]
+    },
+    {
+      "keywords": [
+        "video",
+        "motion",
+        "animation",
+        "remotion",
+        "manim",
+        "ffmpeg",
+        "gsap",
+        "captions",
+        "code2vid",
+        "changelog video",
+        "explainer video",
+        "storyboard"
+      ],
+      "skills": [
+        "ks-storyboard-motion"
+      ],
+      "packs": [
+        "pack-video-motion"
+      ],
+      "commands": [
+        "ks-code2vid"
+      ],
+      "agents": [
+        "ks-media-producer"
+      ],
+      "scripts": [
+        "codemaps",
+        "media_verify"
+      ]
+    },
+    {
+      "keywords": [
+        "performance",
+        "perf",
+        "benchmark",
+        "latency",
+        "profile",
+        "slow",
+        "optimize",
+        "memory leak",
+        "flamegraph"
+      ],
+      "skills": [
+        "ks-perf-bench"
+      ],
+      "packs": [
+        "pack-performance"
+      ],
+      "commands": [
+        "ks-perf"
+      ],
+      "agents": [
+        "ks-refactor-perf"
+      ]
+    },
+    {
+      "keywords": [
+        "security audit",
+        "red team",
+        "owasp",
+        "perimeter",
+        "supply chain",
+        "binary audit",
+        "trust boundary"
+      ],
+      "skills": [
+        "ks-security-review",
+        "ks-blast-radius"
+      ],
+      "packs": [
+        "pack-security-audit"
+      ],
+      "commands": [
+        "ks-audit"
+      ],
+      "agents": [
+        "ks-security-auditor"
+      ]
+    },
+    {
+      "keywords": [
+        "formal",
+        "tla",
+        "lean",
+        "model check",
+        "state machine"
+      ],
+      "packs": [
+        "pack-formal-verification"
+      ]
+    },
+    {
+      "keywords": [
+        "ml",
+        "machine learning",
+        "pytorch",
+        "dataset",
+        "training",
+        "recsys"
+      ],
+      "packs": [
+        "pack-ml-data"
+      ],
+      "agents": [
+        "ks-reviewer-data-ai"
+      ]
+    },
+    {
+      "keywords": [
+        "agent harness",
+        "eval",
+        "pass@k",
+        "create skill",
+        "skill author",
+        "validate stack",
+        "registry"
+      ],
+      "packs": [
+        "pack-agent-engineering"
+      ],
+      "scripts": [
+        "build_registry",
+        "validate_stack",
+        "ks_lookup"
+      ]
+    },
+    {
+      "keywords": [
+        "research",
+        "osint",
+        "literature",
+        "scientific",
+        "citation",
+        "living docs",
+        "decision brief",
+        "investigate"
+      ],
+      "skills": [
+        "ks-evidence-research"
+      ],
+      "packs": [
+        "pack-research-docs"
+      ],
+      "commands": [
+        "ks-research"
+      ],
+      "agents": [
+        "ks-research-analyst"
+      ]
+    }
+  ]
+}

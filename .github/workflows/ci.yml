@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check CLI syntax
+        run: |
+          node --check bin/kawsar-stack.mjs
+          node --check bin/ks-run.mjs
+
+      - name: Validate manifests, inventory, and stack
+        run: |
+          python -B SCRIPTS/build_registry.py --check
+          python -B SCRIPTS/validate_stack.py
+
+      - name: Smoke test installer and ks-run
+        shell: bash
+        run: |
+          TMP_HOME="$(mktemp -d)"
+          export KAWSAR_HOME_OVERRIDE="$TMP_HOME"
+          node bin/kawsar-stack.mjs --harnesses universal-agents --mode symlink
+          node bin/kawsar-stack.mjs --status
+          node bin/kawsar-stack.mjs --update
+          node bin/ks-run.mjs dispatch --list
+          node bin/kawsar-stack.mjs --harnesses universal-agents --mode copy
+          node bin/kawsar-stack.mjs --uninstall
+          rm -rf "$TMP_HOME"
+
+      - name: Check npm tarball
+        run: npm pack --dry-run

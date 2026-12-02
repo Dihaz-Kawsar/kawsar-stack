@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Kawsar-Stack Profile Schema",
+  "type": "object",
+  "required": ["id", "description", "include"],
+  "properties": {
+    "id": { "type": "string" },
+    "description": { "type": "string" },
+    "include": { "type": "array", "items": { "type": "string" } },
+    "auto_detect_stack": { "type": "boolean" }
+  }
+}

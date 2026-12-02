@@ -1,0 +1,1694 @@
+{
+  "schema_version": "1.1.0",
+  "stack": "Kawsar-Stack",
+  "counts": {
+    "core": 2,
+    "skill": 23,
+    "pack": 14,
+    "agent": 18,
+    "command": 20,
+    "rule": 15,
+    "script": 11
+  },
+  "total": 103,
+  "entries": [
+    {
+      "id": "ks-modes",
+      "kind": "core",
+      "path": "CORE/KS-MODES.md",
+      "title": "Kawsar-Stack Operating Modes",
+      "summary": "Lean behavioral overlays for dev, research, and review modes.",
+      "lines": 22,
+      "tokens_est": 319,
+      "sha256": "802a6a5718dffb7f",
+      "tags": [
+        "modes"
+      ]
+    },
+    {
+      "id": "ks-system",
+      "kind": "core",
+      "path": "CORE/KS-SYSTEM.md",
+      "title": "Kawsar-Stack Core System Constitution",
+      "summary": "Always-on operating constitution for Kawsar-Stack across any AI harness.",
+      "lines": 53,
+      "tokens_est": 1617,
+      "sha256": "251e2d34faaf67e7",
+      "tags": [
+        "system"
+      ]
+    },
+    {
+      "id": "ks-blast-radius",
+      "kind": "skill",
+      "path": "SKILLS/ks-blast-radius/SKILL.md",
+      "title": "Blast Radius & Impact Analysis",
+      "summary": "Trace callers, shared state, and external boundaries beyond grep using a 5-level proof ladder.",
+      "lines": 30,
+      "tokens_est": 362,
+      "sha256": "ce4c25442463657c",
+      "tags": [
+        "blast radius",
+        "breaking change",
+        "callers",
+        "impact",
+        "legacy",
+        "regression",
+        "risk"
+      ]
+    },
+    {
+      "id": "ks-blueprint",
+      "kind": "skill",
+      "path": "SKILLS/ks-blueprint/SKILL.md",
+      "title": "Architecture & Blueprint First",
+      "summary": "Design types, interfaces, and module boundaries before writing code while avoiding speculative over-engineering.",
+      "lines": 26,
+      "tokens_est": 380,
+      "sha256": "a0626ca3adc6a3c0",
+      "tags": [
+        "adr",
+        "architect",
+        "blueprint",
+        "design",
+        "interfaces",
+        "module",
+        "types"
+      ]
+    },
+    {
+      "id": "ks-browser-qa",
+      "kind": "skill",
+      "path": "SKILLS/ks-browser-qa/SKILL.md",
+      "title": "Browser E2E & Click-Path QA",
+      "summary": "Localhost-served browser verification, readiness polling, full click-path state audits, persistence checks, and zero-console-error verification.",
+      "lines": 23,
+      "tokens_est": 358,
+      "sha256": "c55f6e5330c866ce",
+      "tags": [
+        "browser",
+        "click path",
+        "e2e",
+        "playwright",
+        "qa",
+        "screenshot",
+        "ui test"
+      ]
+    },
+    {
+      "id": "ks-context-ledger",
+      "kind": "skill",
+      "path": "SKILLS/ks-context-ledger/SKILL.md",
+      "title": "Context Reset, Decision Ledger & Catchup",
+      "summary": "Externalize long-run state cleanly outside git (avoiding submit_gate collisions), compact at phase boundaries, and give live-verified read-only catchups.",
+      "lines": 23,
+      "tokens_est": 418,
+      "sha256": "1cd4ed9f3762f01c",
+      "tags": [
+        "catchup",
+        "compact",
+        "context",
+        "handoff",
+        "ledger",
+        "memory",
+        "progress",
+        "recall",
+        "reset"
+      ]
+    },
+    {
+      "id": "ks-core-mode",
+      "kind": "skill",
+      "path": "SKILLS/ks-core-mode/SKILL.md",
+      "title": "Core Execution Mode",
+      "summary": "End-to-end disciplined execution playbook covering discovery, localization, non-git benchmarks, tool-failure recovery, and anti-fake verification.",
+      "lines": 23,
+      "tokens_est": 443,
+      "sha256": "4584ff22a46f5ef7",
+      "tags": [
+        "core",
+        "discipline",
+        "execute",
+        "feature",
+        "implement",
+        "mode",
+        "start",
+        "workflow"
+      ]
+    },
+    {
+      "id": "ks-evidence-research",
+      "kind": "skill",
+      "path": "SKILLS/ks-evidence-research/SKILL.md",
+      "title": "Evidence-Grounded Multi-Source Research",
+      "summary": "Version-grounded technical, literature, and codebase research with >=2 source triangulation, injection defense, and structured decision briefs.",
+      "lines": 34,
+      "tokens_est": 665,
+      "sha256": "4fce90924fad64c3",
+      "tags": [
+        "benchmark study",
+        "compare",
+        "decision brief",
+        "evaluate",
+        "investigate",
+        "literature",
+        "research",
+        "rfc"
+      ]
+    },
+    {
+      "id": "ks-frontend-design",
+      "kind": "skill",
+      "path": "SKILLS/ks-frontend-design/SKILL.md",
+      "title": "Frontend Design & Visual Audit",
+      "summary": "Anti-generic-AI UI creation, token-first systems, WCAG 2.2 AA accessibility, responsive breakpoints, and evidence-scored visual audits.",
+      "lines": 25,
+      "tokens_est": 458,
+      "sha256": "ba0aa4c918e2aa76",
+      "tags": [
+        "a11y",
+        "accessibility",
+        "audit",
+        "css",
+        "design",
+        "frontend",
+        "landing page",
+        "ui",
+        "ux"
+      ]
+    },
+    {
+      "id": "ks-lessons",
+      "kind": "skill",
+      "path": "SKILLS/ks-lessons/SKILL.md",
+      "title": "Lessons to Structural Guardrails",
+      "summary": "Convert repeated mistakes (>=2) into durable repo-level enforcement (Structure -> Types -> Lint -> Test -> Docs) with mutation proof.",
+      "lines": 29,
+      "tokens_est": 348,
+      "sha256": "f0d3a60bc71942f1",
+      "tags": [
+        "correct",
+        "guardrail",
+        "learn",
+        "lessons",
+        "mistake",
+        "postmortem",
+        "reflect"
+      ]
+    },
+    {
+      "id": "ks-perf-bench",
+      "kind": "skill",
+      "path": "SKILLS/ks-perf-bench/SKILL.md",
+      "title": "Profile-First Performance & Benchmark Vetting",
+      "summary": "Profiler-backed bottleneck isolation, anti-DCE repeatable benchmarking (p50/p95/p99), and identical-condition A/B verification.",
+      "lines": 29,
+      "tokens_est": 511,
+      "sha256": "9b94bcd46fb7ad9e",
+      "tags": [
+        "benchmark",
+        "flamegraph",
+        "latency",
+        "memory",
+        "optimize",
+        "perf",
+        "performance",
+        "profile",
+        "slow",
+        "throughput"
+      ]
+    },
+    {
+      "id": "ks-plan-loop",
+      "kind": "skill",
+      "path": "SKILLS/ks-plan-loop/SKILL.md",
+      "title": "Structured Plan & Critique Loop",
+      "summary": "Write a 3-10 step dependency-ordered plan with per-step runnable checks, critique once in fresh context, then execute.",
+      "lines": 28,
+      "tokens_est": 375,
+      "sha256": "105094943a647b23",
+      "tags": [
+        "accept",
+        "breakdown",
+        "criteria",
+        "multi-step",
+        "plan",
+        "roadmap"
+      ]
+    },
+    {
+      "id": "ks-pr-ship",
+      "kind": "skill",
+      "path": "SKILLS/ks-pr-ship/SKILL.md",
+      "title": "Git, PR Lifecycle & Shipping",
+      "summary": "Open concise PRs, poll CI via watch_pr.py, adopt/revive stale PRs, guard against untrusted issue injection, and enforce ready vs merge boundaries.",
+      "lines": 26,
+      "tokens_est": 467,
+      "sha256": "49109328b8f9bda6",
+      "tags": [
+        "adopt",
+        "commit",
+        "git",
+        "issue",
+        "pr",
+        "pull request",
+        "ready",
+        "revive",
+        "ship",
+        "watch pr"
+      ]
+    },
+    {
+      "id": "ks-principles",
+      "kind": "skill",
+      "path": "SKILLS/ks-principles/SKILL.md",
+      "title": "Engineering Principles & Type Discipline",
+      "summary": "21 trigger-based engineering principles, anti-over-engineering smell tests, and language-agnostic type discipline.",
+      "lines": 42,
+      "tokens_est": 778,
+      "sha256": "84545cf7947b3768",
+      "tags": [
+        "architecture",
+        "clean code",
+        "design rules",
+        "dry",
+        "one-liner",
+        "principles",
+        "types"
+      ]
+    },
+    {
+      "id": "ks-quality-cleanup",
+      "kind": "skill",
+      "path": "SKILLS/ks-quality-cleanup/SKILL.md",
+      "title": "Code Quality, DRY & Slop Cleanup",
+      "summary": "Scan touched files for duplicated helpers, strip narration comments/suppressions/dead code, and verify local production readiness.",
+      "lines": 23,
+      "tokens_est": 377,
+      "sha256": "b7e2cb419e3bc045",
+      "tags": [
+        "audit",
+        "cleanup",
+        "comments",
+        "dead code",
+        "dry",
+        "refactor",
+        "simplify"
+      ]
+    },
+    {
+      "id": "ks-review-loop",
+      "kind": "skill",
+      "path": "SKILLS/ks-review-loop/SKILL.md",
+      "title": "Adversarial Code Review & Dual-Judge Loop",
+      "summary": "Fresh-context (or single-agent cold) review loop with proof-only findings, structured-verdict-v1, and dual-reviewer anti-sycophancy.",
+      "lines": 26,
+      "tokens_est": 460,
+      "sha256": "74f11b1b95f71994",
+      "tags": [
+        "code review",
+        "dual review",
+        "interrogate",
+        "jury",
+        "pr review",
+        "review"
+      ]
+    },
+    {
+      "id": "ks-router",
+      "kind": "skill",
+      "path": "SKILLS/ks-router/SKILL.md",
+      "title": "Kawsar-Stack Complete Asset Router",
+      "summary": "Maps any task, domain, or stalled run to the exact Kawsar-Stack skill, pack, command, agent, or script (works with or without shell).",
+      "lines": 53,
+      "tokens_est": 893,
+      "sha256": "77ffa6c23351a1f3",
+      "tags": [
+        "find skill",
+        "help",
+        "index",
+        "lookup",
+        "router",
+        "stuck",
+        "which skill"
+      ]
+    },
+    {
+      "id": "ks-security-review",
+      "kind": "skill",
+      "path": "SKILLS/ks-security-review/SKILL.md",
+      "title": "Security Review & Boundary Hardening",
+      "summary": "Practical OWASP, auth, secrets, injection, SSRF, deserialization, race-condition, and supply-chain security checklist.",
+      "lines": 26,
+      "tokens_est": 428,
+      "sha256": "67758ade4f7564fc",
+      "tags": [
+        "auth",
+        "injection",
+        "owasp",
+        "secrets",
+        "security",
+        "ssrf",
+        "vulnerability",
+        "xss"
+      ]
+    },
+    {
+      "id": "ks-sharpen",
+      "kind": "skill",
+      "path": "SKILLS/ks-sharpen/SKILL.md",
+      "title": "Prompt Sharpen & Reframe",
+      "summary": "Deepen ambiguous tasks with domain-standard framing, obvious-feature checks, and verifiable acceptance criteria.",
+      "lines": 31,
+      "tokens_est": 370,
+      "sha256": "242905bc5ad9c33e",
+      "tags": [
+        "ambiguous",
+        "clarify",
+        "reframe",
+        "requirements",
+        "scope",
+        "sharpen"
+      ]
+    },
+    {
+      "id": "ks-storyboard-motion",
+      "kind": "skill",
+      "path": "SKILLS/ks-storyboard-motion/SKILL.md",
+      "title": "Code-to-Video Storyboard & Deterministic Motion",
+      "summary": "Turns repos, diffs, PRs, or changelogs into storyboarded, caption-verified deterministic explainer videos.",
+      "lines": 36,
+      "tokens_est": 760,
+      "sha256": "5ec64d0d3b4dff06",
+      "tags": [
+        "captions",
+        "changelog video",
+        "code2vid",
+        "demo video",
+        "explainer video",
+        "keyframes",
+        "storyboard"
+      ]
+    },
+    {
+      "id": "ks-swarm-arena",
+      "kind": "skill",
+      "path": "SKILLS/ks-swarm-arena/SKILL.md",
+      "title": "Parallel Swarm, Best-of-N Arena & Eval Loop",
+      "summary": "Disjoint parallel fan-out (swarm), Best-of-N isolated candidates + grafting (arena), and generator-evaluator loop (eval), with single-agent fallbacks.",
+      "lines": 32,
+      "tokens_est": 491,
+      "sha256": "f7d11a9267ec3279",
+      "tags": [
+        "arena",
+        "best of n",
+        "candidates",
+        "eval loop",
+        "fan out",
+        "parallel",
+        "swarm",
+        "worktree"
+      ]
+    },
+    {
+      "id": "ks-tdd",
+      "kind": "skill",
+      "path": "SKILLS/ks-tdd/SKILL.md",
+      "title": "Behavioral Bug-Fix TDD",
+      "summary": "Prove a true-red behavioral test fails for the exact bug, apply the minimal root-cause fix, and check sibling paths.",
+      "lines": 28,
+      "tokens_est": 431,
+      "sha256": "a0d94366e54580da",
+      "tags": [
+        "bug fix",
+        "failing test",
+        "regression test",
+        "tdd",
+        "unit test"
+      ]
+    },
+    {
+      "id": "ks-unstick",
+      "kind": "skill",
+      "path": "SKILLS/ks-unstick/SKILL.md",
+      "title": "2-Strike Unstick Circuit Breaker",
+      "summary": "Break doom-loops after 2 failed attempts by reverting debris, naming the shared hidden assumption, and probing 1 variable at a time.",
+      "lines": 30,
+      "tokens_est": 394,
+      "sha256": "09c312d854f2a017",
+      "tags": [
+        "debug",
+        "failing",
+        "loop",
+        "retry",
+        "root cause",
+        "stuck",
+        "unstick"
+      ]
+    },
+    {
+      "id": "ks-verify-loop",
+      "kind": "skill",
+      "path": "SKILLS/ks-verify-loop/SKILL.md",
+      "title": "Verification Loop & Anti-Fake 3-Perspective Gate",
+      "summary": "Tight edit-verify loop, 6-phase pre-ship ladder, non-git hygiene, and mechanically verified 3-perspective outsider audit.",
+      "lines": 31,
+      "tokens_est": 458,
+      "sha256": "242995a6f22142c7",
+      "tags": [
+        "build",
+        "check",
+        "complete",
+        "done",
+        "lint",
+        "submit",
+        "test",
+        "verify"
+      ]
+    },
+    {
+      "id": "ks-writing-explain",
+      "kind": "skill",
+      "path": "SKILLS/ks-writing-explain/SKILL.md",
+      "title": "Technical Writing, Unslop & Codebase Explanation",
+      "summary": "Citation-grounded codebase walkthroughs, Diataxis technical writing, and strict AI-slop prose cleanup.",
+      "lines": 29,
+      "tokens_est": 381,
+      "sha256": "3e0c475f0dd07666",
+      "tags": [
+        "docs",
+        "explain",
+        "prose",
+        "readme",
+        "technical writing",
+        "unslop",
+        "walkthrough"
+      ]
+    },
+    {
+      "id": "pack-agent-engineering",
+      "kind": "pack",
+      "path": "PACKS/agent-engineering/SKILL.md",
+      "title": "Agent Harness, Eval & Skill Authoring Pack",
+      "summary": "Designing reliable agent loops, tool schemas, generator-evaluator separation, pass@k evals, and crisp operational skills.",
+      "lines": 24,
+      "tokens_est": 377,
+      "sha256": "6261c36cc87eabb0",
+      "tags": [
+        "agent harness",
+        "create skill",
+        "eval",
+        "loop design",
+        "pass@k",
+        "skill author",
+        "tool schema"
+      ]
+    },
+    {
+      "id": "pack-databases",
+      "kind": "pack",
+      "path": "PACKS/databases/SKILL.md",
+      "title": "Databases, Migrations & Caching Pack",
+      "summary": "Zero-downtime SQL migrations, Postgres/MySQL indexing, Prisma/ORM hygiene, Redis caching, and ClickHouse analytics.",
+      "lines": 25,
+      "tokens_est": 457,
+      "sha256": "91bd70c113ea6872",
+      "tags": [
+        "cache",
+        "clickhouse",
+        "database",
+        "migration",
+        "mysql",
+        "postgres",
+        "prisma",
+        "redis",
+        "sql"
+      ]
+    },
+    {
+      "id": "pack-devops-cloud",
+      "kind": "pack",
+      "path": "PACKS/devops-cloud/SKILL.md",
+      "title": "Containers, Kubernetes, Terraform & Cloud Pack",
+      "summary": "Production Dockerfiles, Kubernetes manifests, Terraform IaC, CI/CD hygiene, shell safety, and cloud IAM security.",
+      "lines": 24,
+      "tokens_est": 364,
+      "sha256": "f52d14b1eb093370",
+      "tags": [
+        "cd",
+        "ci",
+        "cloud",
+        "deploy",
+        "docker",
+        "iam",
+        "infra",
+        "k8s",
+        "kubernetes",
+        "terraform"
+      ]
+    },
+    {
+      "id": "pack-formal-verification",
+      "kind": "pack",
+      "path": "PACKS/formal-verification/SKILL.md",
+      "title": "Formal Verification (TLA+ & Lean 4) Pack",
+      "summary": "Model-checking concurrency, retries, state machines, and protocol invariants with TLA+/TLC or Lean 4.",
+      "lines": 24,
+      "tokens_est": 358,
+      "sha256": "5e623895f754e299",
+      "tags": [
+        "concurrency proof",
+        "formal verification",
+        "lean",
+        "model check",
+        "state machine",
+        "tla"
+      ]
+    },
+    {
+      "id": "pack-lang-js-ts",
+      "kind": "pack",
+      "path": "PACKS/lang-js-ts/SKILL.md",
+      "title": "JS/TS, React, Vue, NestJS & Node Pack",
+      "summary": "Idiomatic TypeScript, React, Vue/Nuxt, Next/Vite, NestJS, and Node/Bun engineering patterns.",
+      "lines": 25,
+      "tokens_est": 405,
+      "sha256": "bda2a5fdf54540df",
+      "tags": [
+        "bun",
+        "javascript",
+        "nestjs",
+        "nextjs",
+        "node",
+        "nuxt",
+        "react",
+        "typescript",
+        "vite",
+        "vue"
+      ]
+    },
+    {
+      "id": "pack-lang-jvm-mobile",
+      "kind": "pack",
+      "path": "PACKS/lang-jvm-mobile/SKILL.md",
+      "title": "Java, Kotlin, Swift & Flutter Pack",
+      "summary": "JVM (Spring Boot, Quarkus, Kotlin) and mobile (Android, Swift/SwiftUI, Flutter/Dart) engineering patterns.",
+      "lines": 24,
+      "tokens_est": 374,
+      "sha256": "06a2005aa7777bcc",
+      "tags": [
+        "android",
+        "dart",
+        "flutter",
+        "java",
+        "kotlin",
+        "quarkus",
+        "spring",
+        "swift",
+        "swiftui"
+      ]
+    },
+    {
+      "id": "pack-lang-python",
+      "kind": "pack",
+      "path": "PACKS/lang-python/SKILL.md",
+      "title": "Python, Django & FastAPI Pack",
+      "summary": "Modern Python 3.10+, venv/uv detection, pytest, Django, and FastAPI patterns and verification.",
+      "lines": 25,
+      "tokens_est": 379,
+      "sha256": "198cc1e5a51ea5a9",
+      "tags": [
+        "django",
+        "fastapi",
+        "mypy",
+        "poetry",
+        "pydantic",
+        "pytest",
+        "python",
+        "ruff",
+        "uv"
+      ]
+    },
+    {
+      "id": "pack-lang-systems",
+      "kind": "pack",
+      "path": "PACKS/lang-systems/SKILL.md",
+      "title": "Go, Rust, C++ & .NET Pack",
+      "summary": "Systems language idioms, memory/concurrency safety, and verification workflows for Go, Rust, C++, and C#/F#.",
+      "lines": 24,
+      "tokens_est": 390,
+      "sha256": "6eab2cb70a091815",
+      "tags": [
+        "c++",
+        "cargo",
+        "cpp",
+        "csharp",
+        "dotnet",
+        "fsharp",
+        "go",
+        "golang",
+        "rust"
+      ]
+    },
+    {
+      "id": "pack-lang-web-other",
+      "kind": "pack",
+      "path": "PACKS/lang-web-other/SKILL.md",
+      "title": "Laravel/PHP, Rails/Ruby & Godot Pack",
+      "summary": "Practical patterns and verification workflows for PHP/Laravel, Ruby/Rails, and Godot/GDScript.",
+      "lines": 23,
+      "tokens_est": 317,
+      "sha256": "ebf6fe9a81e6a369",
+      "tags": [
+        "gdscript",
+        "godot",
+        "laravel",
+        "php",
+        "rails",
+        "ruby"
+      ]
+    },
+    {
+      "id": "pack-ml-data",
+      "kind": "pack",
+      "path": "PACKS/ml-data/SKILL.md",
+      "title": "ML Engineering, PyTorch, RecSys & Data Pipelines Pack",
+      "summary": "Reproducible PyTorch training, RecSys leakage defense, data pipeline schemas, and hybrid regex-vs-LLM structured extraction.",
+      "lines": 24,
+      "tokens_est": 418,
+      "sha256": "fe618987988a66f9",
+      "tags": [
+        "data",
+        "dataset",
+        "ml",
+        "pipeline",
+        "pytorch",
+        "recsys",
+        "structured extraction",
+        "training"
+      ]
+    },
+    {
+      "id": "pack-performance",
+      "kind": "pack",
+      "path": "PACKS/performance/SKILL.md",
+      "title": "Performance Profiling & Benchmark Vetting Pack",
+      "summary": "Scientific latency profiling (p50/p95/p99), stack profilers, memory-leak checks, and strict benchmark vetting checklists.",
+      "lines": 28,
+      "tokens_est": 396,
+      "sha256": "58dec747fb0274b0",
+      "tags": [
+        "benchmark",
+        "latency",
+        "memory leak",
+        "optimize",
+        "performance",
+        "profiling",
+        "slow"
+      ]
+    },
+    {
+      "id": "pack-research-docs",
+      "kind": "pack",
+      "path": "PACKS/research-docs/SKILL.md",
+      "title": "Evidence Research, OSINT & Living Docs Pack",
+      "summary": "Tool-agnostic deep research, sparse-clue OSINT triangulation, version-grounded docs, and living-docs governance.",
+      "lines": 25,
+      "tokens_est": 397,
+      "sha256": "9a971b5d96d1e98d",
+      "tags": [
+        "citation",
+        "literature review",
+        "living docs",
+        "osint",
+        "research",
+        "scientific"
+      ]
+    },
+    {
+      "id": "pack-security-audit",
+      "kind": "pack",
+      "path": "PACKS/security-audit/SKILL.md",
+      "title": "Deep Security Audit, Dependency Pinning & CLI Reverse Engineering Pack",
+      "summary": "Web perimeter OWASP audits, external tool-server/plugin pinning, agent boundary hardening, and bounded CLI reverse engineering.",
+      "lines": 24,
+      "tokens_est": 456,
+      "sha256": "f1bb8733addb8425",
+      "tags": [
+        "binary",
+        "dependency security",
+        "hardening",
+        "pentest",
+        "reverse engineering",
+        "security audit",
+        "ssrf"
+      ]
+    },
+    {
+      "id": "pack-video-motion",
+      "kind": "pack",
+      "path": "PACKS/video-motion/SKILL.md",
+      "title": "Programmatic Video & Motion Design Craft Pack",
+      "summary": "Framework-agnostic motion doctrine (easing curves, match-cuts, seams, captions) plus Remotion, Manim, and FFmpeg workflows.",
+      "lines": 28,
+      "tokens_est": 470,
+      "sha256": "326f991e67f66738",
+      "tags": [
+        "animation",
+        "captions",
+        "ffmpeg",
+        "gsap",
+        "manim",
+        "motion",
+        "remotion",
+        "transitions",
+        "video"
+      ]
+    },
+    {
+      "id": "ks-adversarial-evaluator",
+      "kind": "agent",
+      "path": "AGENTS/ks-adversarial-evaluator.md",
+      "title": "ks-adversarial-evaluator",
+      "summary": "Generator-separated 3-perspective runtime & spec verifier",
+      "lines": 32,
+      "tokens_est": 391,
+      "sha256": "9b91834d159dfa33",
+      "tags": [
+        "adversarial",
+        "evaluator",
+        "reasoning"
+      ]
+    },
+    {
+      "id": "ks-architect-planner",
+      "kind": "agent",
+      "path": "AGENTS/ks-architect-planner.md",
+      "title": "ks-architect-planner",
+      "summary": "Grounded architecture, interface & step-plan specialist",
+      "lines": 33,
+      "tokens_est": 346,
+      "sha256": "1f6b271c23123719",
+      "tags": [
+        "architect",
+        "planner",
+        "reasoning"
+      ]
+    },
+    {
+      "id": "ks-autonomous-worker",
+      "kind": "agent",
+      "path": "AGENTS/ks-autonomous-worker.md",
+      "title": "ks-autonomous-worker",
+      "summary": "Isolated end-to-end implementation worker",
+      "lines": 35,
+      "tokens_est": 359,
+      "sha256": "1bf723823c110d43",
+      "tags": [
+        "autonomous",
+        "balanced",
+        "worker"
+      ]
+    },
+    {
+      "id": "ks-build-test-resolver",
+      "kind": "agent",
+      "path": "AGENTS/ks-build-test-resolver.md",
+      "title": "ks-build-test-resolver",
+      "summary": "Build, typecheck, lint & test failure resolver",
+      "lines": 34,
+      "tokens_est": 327,
+      "sha256": "fec723a94571dc26",
+      "tags": [
+        "balanced",
+        "build",
+        "resolver",
+        "test"
+      ]
+    },
+    {
+      "id": "ks-code-reviewer",
+      "kind": "agent",
+      "path": "AGENTS/ks-code-reviewer.md",
+      "title": "ks-code-reviewer",
+      "summary": "Adversarial cold-outsider code reviewer",
+      "lines": 33,
+      "tokens_est": 371,
+      "sha256": "6c631bfb542c8729",
+      "tags": [
+        "code",
+        "reasoning",
+        "reviewer"
+      ]
+    },
+    {
+      "id": "ks-comment-slop-auditor",
+      "kind": "agent",
+      "path": "AGENTS/ks-comment-slop-auditor.md",
+      "title": "ks-comment-slop-auditor",
+      "summary": "Comment, suppression, dead-code & AI-slop auditor",
+      "lines": 33,
+      "tokens_est": 331,
+      "sha256": "f33fd221a25eff13",
+      "tags": [
+        "auditor",
+        "comment",
+        "fast",
+        "slop"
+      ]
+    },
+    {
+      "id": "ks-docs-maintainer",
+      "kind": "agent",
+      "path": "AGENTS/ks-docs-maintainer.md",
+      "title": "ks-docs-maintainer",
+      "summary": "Documentation, ADR & codemap maintainer",
+      "lines": 32,
+      "tokens_est": 285,
+      "sha256": "f16c93da81857292",
+      "tags": [
+        "docs",
+        "fast",
+        "maintainer"
+      ]
+    },
+    {
+      "id": "ks-media-producer",
+      "kind": "agent",
+      "path": "AGENTS/ks-media-producer.md",
+      "title": "ks-media-producer",
+      "summary": "Deterministic code-to-video storyboard, motion & media verification producer",
+      "lines": 32,
+      "tokens_est": 362,
+      "sha256": "728a0909b8848388",
+      "tags": [
+        "balanced",
+        "media",
+        "producer"
+      ]
+    },
+    {
+      "id": "ks-patch-judge",
+      "kind": "agent",
+      "path": "AGENTS/ks-patch-judge.md",
+      "title": "ks-patch-judge",
+      "summary": "Best-of-N patch chooser & pairwise trajectory judge",
+      "lines": 32,
+      "tokens_est": 364,
+      "sha256": "799aad4aa4f8818b",
+      "tags": [
+        "judge",
+        "patch",
+        "reasoning"
+      ]
+    },
+    {
+      "id": "ks-refactor-perf",
+      "kind": "agent",
+      "path": "AGENTS/ks-refactor-perf.md",
+      "title": "ks-refactor-perf",
+      "summary": "DRY simplifier, dead-code cleaner & profiled perf optimizer",
+      "lines": 32,
+      "tokens_est": 315,
+      "sha256": "c66a21254e1bb6b8",
+      "tags": [
+        "balanced",
+        "perf",
+        "refactor"
+      ]
+    },
+    {
+      "id": "ks-research-analyst",
+      "kind": "agent",
+      "path": "AGENTS/ks-research-analyst.md",
+      "title": "ks-research-analyst",
+      "summary": "Multi-source evidence-grounded technical & literature research analyst",
+      "lines": 32,
+      "tokens_est": 332,
+      "sha256": "b7e441899607248d",
+      "tags": [
+        "analyst",
+        "reasoning",
+        "research"
+      ]
+    },
+    {
+      "id": "ks-security-auditor",
+      "kind": "agent",
+      "path": "AGENTS/ks-security-auditor.md",
+      "title": "ks-security-auditor",
+      "summary": "Security & trust-boundary auditor",
+      "lines": 32,
+      "tokens_est": 291,
+      "sha256": "7bccc8406c20a7b9",
+      "tags": [
+        "auditor",
+        "reasoning",
+        "security"
+      ]
+    },
+    {
+      "id": "ks-reviewer-data-ai",
+      "kind": "agent",
+      "path": "AGENTS/stack-reviewers/ks-reviewer-data-ai.md",
+      "title": "ks-reviewer-data-ai",
+      "summary": "SQL, migrations, caching & ML/data pipeline reviewer",
+      "lines": 26,
+      "tokens_est": 230,
+      "sha256": "1aa4dc2da7fafb54",
+      "tags": [
+        "ai",
+        "balanced",
+        "data",
+        "reviewer"
+      ]
+    },
+    {
+      "id": "ks-reviewer-jvm",
+      "kind": "agent",
+      "path": "AGENTS/stack-reviewers/ks-reviewer-jvm.md",
+      "title": "ks-reviewer-jvm",
+      "summary": "Java, Spring, Quarkus & Kotlin reviewer",
+      "lines": 26,
+      "tokens_est": 203,
+      "sha256": "8b2772d0192500d4",
+      "tags": [
+        "balanced",
+        "jvm",
+        "reviewer"
+      ]
+    },
+    {
+      "id": "ks-reviewer-mobile-dotnet",
+      "kind": "agent",
+      "path": "AGENTS/stack-reviewers/ks-reviewer-mobile-dotnet.md",
+      "title": "ks-reviewer-mobile-dotnet",
+      "summary": "Swift, Flutter/Dart & .NET (C#/F#) reviewer",
+      "lines": 29,
+      "tokens_est": 259,
+      "sha256": "847d91c9b1528a7b",
+      "tags": [
+        "balanced",
+        "dotnet",
+        "mobile",
+        "reviewer"
+      ]
+    },
+    {
+      "id": "ks-reviewer-python",
+      "kind": "agent",
+      "path": "AGENTS/stack-reviewers/ks-reviewer-python.md",
+      "title": "ks-reviewer-python",
+      "summary": "Python, Django & FastAPI reviewer",
+      "lines": 26,
+      "tokens_est": 224,
+      "sha256": "2f78a346fe65187f",
+      "tags": [
+        "balanced",
+        "python",
+        "reviewer"
+      ]
+    },
+    {
+      "id": "ks-reviewer-systems",
+      "kind": "agent",
+      "path": "AGENTS/stack-reviewers/ks-reviewer-systems.md",
+      "title": "ks-reviewer-systems",
+      "summary": "Go, Rust & C/C++ systems reviewer",
+      "lines": 28,
+      "tokens_est": 241,
+      "sha256": "d8fb7fff7f79ddc9",
+      "tags": [
+        "balanced",
+        "reviewer",
+        "systems"
+      ]
+    },
+    {
+      "id": "ks-reviewer-web-js",
+      "kind": "agent",
+      "path": "AGENTS/stack-reviewers/ks-reviewer-web-js.md",
+      "title": "ks-reviewer-web-js",
+      "summary": "TypeScript, React, Vue, NestJS & WCAG 2.2 accessibility reviewer",
+      "lines": 30,
+      "tokens_est": 273,
+      "sha256": "e89c6b40af09ee53",
+      "tags": [
+        "balanced",
+        "js",
+        "reviewer",
+        "web"
+      ]
+    },
+    {
+      "id": "ks-audit",
+      "kind": "command",
+      "path": "COMMANDS/ks-audit.md",
+      "title": "/ks-audit",
+      "summary": "Read-only adversarial security, supply-chain, trust-boundary, binary, and 5-level blast-radius audit.",
+      "lines": 45,
+      "tokens_est": 575,
+      "sha256": "5153599581e33da9",
+      "tags": [
+        "audit",
+        "ks-audit"
+      ]
+    },
+    {
+      "id": "ks-build-fix",
+      "kind": "command",
+      "path": "COMMANDS/ks-build-fix.md",
+      "title": "/ks-build-fix",
+      "summary": "Fix build, typecheck, test, or lint failures one root cause at a time with a strict 2-strike unstick breaker.",
+      "lines": 41,
+      "tokens_est": 439,
+      "sha256": "82f6c2b0ebe73669",
+      "tags": [
+        "build",
+        "fix",
+        "ks-build-fix"
+      ]
+    },
+    {
+      "id": "ks-cleanup",
+      "kind": "command",
+      "path": "COMMANDS/ks-cleanup.md",
+      "title": "/ks-cleanup",
+      "summary": "Strip AI slop, narration comments, lint suppressions, dead code, and duplicated helpers without changing behavior.",
+      "lines": 38,
+      "tokens_est": 383,
+      "sha256": "5b203b712a2aad51",
+      "tags": [
+        "cleanup",
+        "ks-cleanup"
+      ]
+    },
+    {
+      "id": "ks-code2vid",
+      "kind": "command",
+      "path": "COMMANDS/ks-code2vid.md",
+      "title": "/ks-code2vid",
+      "summary": "Turn any repo, architecture, git diff, PR, or changelog into a storyboarded, caption-verified deterministic explainer video.",
+      "lines": 43,
+      "tokens_est": 700,
+      "sha256": "67b7a2199097116f",
+      "tags": [
+        "code2vid",
+        "ks-code2vid"
+      ]
+    },
+    {
+      "id": "ks-design",
+      "kind": "command",
+      "path": "COMMANDS/ks-design.md",
+      "title": "/ks-design",
+      "summary": "Build or visually audit frontend interfaces with intentional typography/layout, WCAG 2.2 AA accessibility, and live browser QA.",
+      "lines": 41,
+      "tokens_est": 456,
+      "sha256": "f108ee8ae50d881a",
+      "tags": [
+        "design",
+        "ks-design"
+      ]
+    },
+    {
+      "id": "ks-docs",
+      "kind": "command",
+      "path": "COMMANDS/ks-docs.md",
+      "title": "/ks-docs",
+      "summary": "Explain a subsystem with file:line citations (read-only) or update READMEs, ADRs, and codemaps.",
+      "lines": 33,
+      "tokens_est": 323,
+      "sha256": "a4c0f3fa32e2e4d4",
+      "tags": [
+        "docs",
+        "ks-docs"
+      ]
+    },
+    {
+      "id": "ks-dual-review",
+      "kind": "command",
+      "path": "COMMANDS/ks-dual-review.md",
+      "title": "/ks-dual-review",
+      "summary": "Run 2 independent fresh-context reviewers plus patch-judge reconciliation for high-stakes diffs.",
+      "lines": 43,
+      "tokens_est": 455,
+      "sha256": "9f4d29442a609855",
+      "tags": [
+        "dual",
+        "ks-dual-review",
+        "review"
+      ]
+    },
+    {
+      "id": "ks-help",
+      "kind": "command",
+      "path": "COMMANDS/ks-help.md",
+      "title": "/ks-help",
+      "summary": "Route any task or stalled run to the exact Kawsar-Stack command, skill, pack, agent, rule, and script.",
+      "lines": 35,
+      "tokens_est": 337,
+      "sha256": "53ece3670d81c5b7",
+      "tags": [
+        "help",
+        "ks-help"
+      ]
+    },
+    {
+      "id": "ks-implement",
+      "kind": "command",
+      "path": "COMMANDS/ks-implement.md",
+      "title": "/ks-implement",
+      "summary": "Execute a scoped feature or fix using repro-first, minimal-diff, verified steps and the anti-fake gate.",
+      "lines": 44,
+      "tokens_est": 499,
+      "sha256": "9ce5ec08f836aca6",
+      "tags": [
+        "implement",
+        "ks-implement"
+      ]
+    },
+    {
+      "id": "ks-learn",
+      "kind": "command",
+      "path": "COMMANDS/ks-learn.md",
+      "title": "/ks-learn",
+      "summary": "Convert repeated session mistakes (>=2 occurrences) into durable repo guardrails proved by verification.",
+      "lines": 36,
+      "tokens_est": 336,
+      "sha256": "6b96e4e3b0083da6",
+      "tags": [
+        "ks-learn",
+        "learn"
+      ]
+    },
+    {
+      "id": "ks-loop",
+      "kind": "command",
+      "path": "COMMANDS/ks-loop.md",
+      "title": "/ks-loop",
+      "summary": "Run parallel disjoint swarm workers, Best-of-N arena with patch judging, or generator-evaluator iteration loop.",
+      "lines": 40,
+      "tokens_est": 464,
+      "sha256": "9252909bafa97244",
+      "tags": [
+        "ks-loop",
+        "loop"
+      ]
+    },
+    {
+      "id": "ks-mode",
+      "kind": "command",
+      "path": "COMMANDS/ks-mode.md",
+      "title": "/ks-mode",
+      "summary": "Default Kawsar-Stack orchestrator mode that automatically discovers rules/packs/skills, executes minimal root-cause edits, and enforces the anti-fake 3-persona gate.",
+      "lines": 51,
+      "tokens_est": 806,
+      "sha256": "757680f5dde7c4e8",
+      "tags": [
+        "ks-mode",
+        "mode"
+      ]
+    },
+    {
+      "id": "ks-perf",
+      "kind": "command",
+      "path": "COMMANDS/ks-perf.md",
+      "title": "/ks-perf",
+      "summary": "Profile-first latency, memory, DB query, and repeatable benchmark vetting workflow with identical-condition A/B verification.",
+      "lines": 43,
+      "tokens_est": 533,
+      "sha256": "2d839cfcaecfb418",
+      "tags": [
+        "ks-perf",
+        "perf"
+      ]
+    },
+    {
+      "id": "ks-plan",
+      "kind": "command",
+      "path": "COMMANDS/ks-plan.md",
+      "title": "/ks-plan",
+      "summary": "Sharpen requirements, design minimal interfaces and boundaries, and write a verified step-by-step plan.",
+      "lines": 40,
+      "tokens_est": 428,
+      "sha256": "5c3437b39fea4d94",
+      "tags": [
+        "ks-plan",
+        "plan"
+      ]
+    },
+    {
+      "id": "ks-research",
+      "kind": "command",
+      "path": "COMMANDS/ks-research.md",
+      "title": "/ks-research",
+      "summary": "Multi-source evidence-grounded technical, literature, and codebase research with version grounding, triangulation, and decision brief.",
+      "lines": 41,
+      "tokens_est": 588,
+      "sha256": "36323cc7b58a054e",
+      "tags": [
+        "ks-research",
+        "research"
+      ]
+    },
+    {
+      "id": "ks-review",
+      "kind": "command",
+      "path": "COMMANDS/ks-review.md",
+      "title": "/ks-review",
+      "summary": "Run a cold-outsider code review on uncommitted changes, a branch diff, or a PR using structured-verdict-v1.",
+      "lines": 44,
+      "tokens_est": 515,
+      "sha256": "86760eb3c1816013",
+      "tags": [
+        "ks-review",
+        "review"
+      ]
+    },
+    {
+      "id": "ks-session",
+      "kind": "command",
+      "path": "COMMANDS/ks-session.md",
+      "title": "/ks-session",
+      "summary": "Save or resume handoff state outside git, append to decision ledger, or deliver a read-only catchup.",
+      "lines": 30,
+      "tokens_est": 308,
+      "sha256": "1a5e0e5ac69f7dc0",
+      "tags": [
+        "ks-session",
+        "session"
+      ]
+    },
+    {
+      "id": "ks-ship",
+      "kind": "command",
+      "path": "COMMANDS/ks-ship.md",
+      "title": "/ks-ship",
+      "summary": "Open, monitor, adopt, revive, or ship a PR with clean verification gates and explicit merge authorization.",
+      "lines": 36,
+      "tokens_est": 402,
+      "sha256": "74131880c415d2a2",
+      "tags": [
+        "ks-ship",
+        "ship"
+      ]
+    },
+    {
+      "id": "ks-test",
+      "kind": "command",
+      "path": "COMMANDS/ks-test.md",
+      "title": "/ks-test",
+      "summary": "Write failing behavioral tests first (TDD) or run localhost browser E2E QA verification.",
+      "lines": 40,
+      "tokens_est": 390,
+      "sha256": "c7583807c6c772b4",
+      "tags": [
+        "ks-test",
+        "test"
+      ]
+    },
+    {
+      "id": "ks-verify",
+      "kind": "command",
+      "path": "COMMANDS/ks-verify.md",
+      "title": "/ks-verify",
+      "summary": "Run the 6-phase verification ladder and anti-fake 3-perspective completion gate before declaring any task done.",
+      "lines": 45,
+      "tokens_est": 499,
+      "sha256": "fec45a92b0887479",
+      "tags": [
+        "ks-verify",
+        "verify"
+      ]
+    },
+    {
+      "id": "common",
+      "kind": "rule",
+      "path": "RULES/common.md",
+      "title": "Universal Security, Testing & Verdict Rules",
+      "summary": "Prompt-defense baseline, security hygiene, testing discipline, and canonical structured-verdict-v1 schema.",
+      "lines": 37,
+      "tokens_est": 555,
+      "sha256": "46d1d43848fd04be",
+      "tags": [
+        "common"
+      ]
+    },
+    {
+      "id": "rule-cpp",
+      "kind": "rule",
+      "path": "RULES/cpp.md",
+      "title": "C++ Rules",
+      "summary": "Non-negotiable engineering footguns and verification rules for C++.",
+      "lines": 17,
+      "tokens_est": 135,
+      "sha256": "c39fa976678bbaf4",
+      "tags": [
+        "cpp"
+      ]
+    },
+    {
+      "id": "rule-csharp",
+      "kind": "rule",
+      "path": "RULES/csharp.md",
+      "title": "C# / .NET Rules",
+      "summary": "Non-negotiable engineering footguns and verification rules for C# / .NET.",
+      "lines": 17,
+      "tokens_est": 125,
+      "sha256": "80bdc28fdd48403b",
+      "tags": [
+        "csharp"
+      ]
+    },
+    {
+      "id": "rule-dart",
+      "kind": "rule",
+      "path": "RULES/dart.md",
+      "title": "Dart & Flutter Rules",
+      "summary": "Non-negotiable engineering footguns and verification rules for Dart & Flutter.",
+      "lines": 17,
+      "tokens_est": 126,
+      "sha256": "6c2046afbee1ce4c",
+      "tags": [
+        "dart"
+      ]
+    },
+    {
+      "id": "rule-golang",
+      "kind": "rule",
+      "path": "RULES/golang.md",
+      "title": "Go Rules",
+      "summary": "Non-negotiable engineering footguns and verification rules for Go.",
+      "lines": 17,
+      "tokens_est": 132,
+      "sha256": "b0696d267cca76ef",
+      "tags": [
+        "golang"
+      ]
+    },
+    {
+      "id": "rule-java",
+      "kind": "rule",
+      "path": "RULES/java.md",
+      "title": "Java Rules",
+      "summary": "Non-negotiable engineering footguns and verification rules for Java.",
+      "lines": 17,
+      "tokens_est": 118,
+      "sha256": "fd2590d5e94d8249",
+      "tags": [
+        "java"
+      ]
+    },
+    {
+      "id": "rule-kotlin",
+      "kind": "rule",
+      "path": "RULES/kotlin.md",
+      "title": "Kotlin Rules",
+      "summary": "Non-negotiable engineering footguns and verification rules for Kotlin.",
+      "lines": 17,
+      "tokens_est": 115,
+      "sha256": "8b6526d12291596d",
+      "tags": [
+        "kotlin"
+      ]
+    },
+    {
+      "id": "rule-php",
+      "kind": "rule",
+      "path": "RULES/php.md",
+      "title": "PHP & Laravel Rules",
+      "summary": "Non-negotiable engineering footguns and verification rules for PHP & Laravel.",
+      "lines": 17,
+      "tokens_est": 129,
+      "sha256": "ea2cb03aa7515dbf",
+      "tags": [
+        "php"
+      ]
+    },
+    {
+      "id": "rule-python",
+      "kind": "rule",
+      "path": "RULES/python.md",
+      "title": "Python Rules",
+      "summary": "Non-negotiable engineering footguns and verification rules for Python.",
+      "lines": 18,
+      "tokens_est": 181,
+      "sha256": "c4a0bb8b9dbb66e1",
+      "tags": [
+        "python"
+      ]
+    },
+    {
+      "id": "rule-react",
+      "kind": "rule",
+      "path": "RULES/react.md",
+      "title": "React Rules",
+      "summary": "Non-negotiable engineering footguns and verification rules for React.",
+      "lines": 17,
+      "tokens_est": 133,
+      "sha256": "01aa6372e69e2e77",
+      "tags": [
+        "react"
+      ]
+    },
+    {
+      "id": "rule-ruby",
+      "kind": "rule",
+      "path": "RULES/ruby.md",
+      "title": "Ruby & Rails Rules",
+      "summary": "Non-negotiable engineering footguns and verification rules for Ruby & Rails.",
+      "lines": 17,
+      "tokens_est": 132,
+      "sha256": "f07ab22026257227",
+      "tags": [
+        "ruby"
+      ]
+    },
+    {
+      "id": "rule-rust",
+      "kind": "rule",
+      "path": "RULES/rust.md",
+      "title": "Rust Rules",
+      "summary": "Non-negotiable engineering footguns and verification rules for Rust.",
+      "lines": 17,
+      "tokens_est": 130,
+      "sha256": "403c4a2b038fd810",
+      "tags": [
+        "rust"
+      ]
+    },
+    {
+      "id": "rule-swift",
+      "kind": "rule",
+      "path": "RULES/swift.md",
+      "title": "Swift Rules",
+      "summary": "Non-negotiable engineering footguns and verification rules for Swift.",
+      "lines": 17,
+      "tokens_est": 116,
+      "sha256": "508a66857bd30441",
+      "tags": [
+        "swift"
+      ]
+    },
+    {
+      "id": "rule-typescript",
+      "kind": "rule",
+      "path": "RULES/typescript.md",
+      "title": "TypeScript Rules",
+      "summary": "Non-negotiable engineering footguns and verification rules for TypeScript.",
+      "lines": 18,
+      "tokens_est": 156,
+      "sha256": "3109418627fa2f89",
+      "tags": [
+        "typescript"
+      ]
+    },
+    {
+      "id": "rule-web",
+      "kind": "rule",
+      "path": "RULES/web.md",
+      "title": "Web & Accessibility Rules",
+      "summary": "Non-negotiable engineering footguns and verification rules for Web & Accessibility.",
+      "lines": 17,
+      "tokens_est": 157,
+      "sha256": "b5caaa17c4f83562",
+      "tags": [
+        "web"
+      ]
+    },
+    {
+      "id": "build_registry",
+      "kind": "script",
+      "path": "SCRIPTS/build_registry.py",
+      "title": "build_registry.py",
+      "summary": "Generate MANIFESTS/registry.json, MANIFESTS/commands.json, and DOCS/INVENTORY.md from disk and validate cross-references.",
+      "lines": 413,
+      "tokens_est": 5055,
+      "sha256": "7c1e3b7f8d11a899",
+      "tags": [
+        "build",
+        "build_registry",
+        "registry",
+        "script"
+      ]
+    },
+    {
+      "id": "codemaps",
+      "kind": "script",
+      "path": "SCRIPTS/codemaps.py",
+      "title": "codemaps.py",
+      "summary": "Generate a compact symbol-aware repository codemap (stdlib Python 3).",
+      "lines": 96,
+      "tokens_est": 880,
+      "sha256": "41e8326709b3c647",
+      "tags": [
+        "codemaps",
+        "script"
+      ]
+    },
+    {
+      "id": "filemap",
+      "kind": "script",
+      "path": "SCRIPTS/filemap.py",
+      "title": "filemap.py",
+      "summary": "Structure-preserving filemap viewer: preserves signatures, docstrings, and class methods while eliding long bodies.",
+      "lines": 192,
+      "tokens_est": 1627,
+      "sha256": "96b23bea48a5396d",
+      "tags": [
+        "filemap",
+        "script"
+      ]
+    },
+    {
+      "id": "ks_dispatch",
+      "kind": "script",
+      "path": "SCRIPTS/ks_dispatch.py",
+      "title": "ks_dispatch.py",
+      "summary": "Resolve, measure tokens, or bundle exact files dispatched by any /ks-* slash command for any AI harness.",
+      "lines": 241,
+      "tokens_est": 2651,
+      "sha256": "b7e86c29a9cfe602",
+      "tags": [
+        "dispatch",
+        "ks",
+        "ks_dispatch",
+        "script"
+      ]
+    },
+    {
+      "id": "ks_install",
+      "kind": "script",
+      "path": "SCRIPTS/ks_install.py",
+      "title": "ks_install.py",
+      "summary": "Universal harness-agnostic installer and prompt exporter for Kawsar-Stack.",
+      "lines": 138,
+      "tokens_est": 1405,
+      "sha256": "0402c1d01420e24b",
+      "tags": [
+        "install",
+        "ks",
+        "ks_install",
+        "script"
+      ]
+    },
+    {
+      "id": "ks_lookup",
+      "kind": "script",
+      "path": "SCRIPTS/ks_lookup.py",
+      "title": "ks_lookup.py",
+      "summary": "Deterministic lookup over Kawsar-Stack registry, triggers, and stack mappings.",
+      "lines": 198,
+      "tokens_est": 1998,
+      "sha256": "d08f6811aff4d58e",
+      "tags": [
+        "ks",
+        "ks_lookup",
+        "lookup",
+        "script"
+      ]
+    },
+    {
+      "id": "lint_edit_check",
+      "kind": "script",
+      "path": "SCRIPTS/lint_edit_check.py",
+      "title": "lint_edit_check.py",
+      "summary": "Diff-filtered syntax, conflict-marker, and lint checker (zero __pycache__ pollution; cross-OS).",
+      "lines": 213,
+      "tokens_est": 2127,
+      "sha256": "1a13568efe7a1a9f",
+      "tags": [
+        "check",
+        "edit",
+        "lint",
+        "lint_edit_check",
+        "script"
+      ]
+    },
+    {
+      "id": "media_verify",
+      "kind": "script",
+      "path": "SCRIPTS/media_verify.py",
+      "title": "media_verify.py",
+      "summary": "Deterministic media verification for /ks-code2vid: caption timing, ffprobe codec/AV sync, and keyframe extraction.",
+      "lines": 168,
+      "tokens_est": 1673,
+      "sha256": "ab576384c75f3ee5",
+      "tags": [
+        "media",
+        "media_verify",
+        "script",
+        "verify"
+      ]
+    },
+    {
+      "id": "submit_gate",
+      "kind": "script",
+      "path": "SCRIPTS/submit_gate.py",
+      "title": "submit_gate.py",
+      "summary": "Anti-fake pre-completion verification gate with diff-computed risk tiers, nonce lock, check execution, and 3-persona audit verification.",
+      "lines": 720,
+      "tokens_est": 8053,
+      "sha256": "692667878f133ddf",
+      "tags": [
+        "gate",
+        "script",
+        "submit",
+        "submit_gate"
+      ]
+    },
+    {
+      "id": "validate_stack",
+      "kind": "script",
+      "path": "SCRIPTS/validate_stack.py",
+      "title": "validate_stack.py",
+      "summary": "Validate Kawsar-Stack: zero upstream traces, strict frontmatter, valid JSON, no manifest bloat, valid paths & syntax.",
+      "lines": 148,
+      "tokens_est": 1652,
+      "sha256": "1e2eca8134c8dbc6",
+      "tags": [
+        "script",
+        "stack",
+        "validate",
+        "validate_stack"
+      ]
+    },
+    {
+      "id": "watch_pr",
+      "kind": "script",
+      "path": "SCRIPTS/watch_pr.py",
+      "title": "watch_pr.py",
+      "summary": "Bounded GitHub PR/CI/review poller (handles CheckRun + StatusContext + null reviewDecision + first-poll baseline).",
+      "lines": 152,
+      "tokens_est": 1455,
+      "sha256": "5fbd77750c7250db",
+      "tags": [
+        "pr",
+        "script",
+        "watch",
+        "watch_pr"
+      ]
+    }
+  ]
+}

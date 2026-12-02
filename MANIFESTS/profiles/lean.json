@@ -1,0 +1,8 @@
+{
+  "id": "lean",
+  "description": "Default always-on core profile for Kawsar-Stack.",
+  "include": [
+    "CORE/KS-SYSTEM.md",
+    "CORE/KS-MODES.md"
+  ]
+}

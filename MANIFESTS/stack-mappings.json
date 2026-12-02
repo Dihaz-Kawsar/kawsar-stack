@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.0.0",
+  "stack": "Kawsar-Stack",
+  "stacks": {
+    "typescript-js": {
+      "files": [
+        "package.json",
+        "tsconfig.json",
+        "pnpm-lock.yaml",
+        "yarn.lock",
+        "bun.lockb",
+        "deno.json"
+      ],
+      "extensions": [
+        ".ts",
+        ".mts",
+        ".cts",
+        ".js",
+        ".mjs",
+        ".cjs"
+      ],
+      "rules": [
+        "rule-typescript"
+      ],
+      "packs": [
+        "pack-lang-js-ts"
+      ],
+      "agents": [
+        "ks-reviewer-web-js"
+      ]
+    },
+    "react-web": {
+      "files": [
+        "vite.config.ts",
+        "vite.config.js",
+        "next.config.js",
+        "next.config.mjs",
+        "next.config.ts",
+        "nuxt.config.ts",
+        "svelte.config.js"
+      ],
+      "extensions": [
+        ".tsx",
+        ".jsx",
+        ".vue",
+        ".svelte"
+      ],
+      "rules": [
+        "rule-react",
+        "rule-web"
+      ],
+      "packs": [
+        "pack-lang-js-ts"
+      ],
+      "agents": [
+        "ks-reviewer-web-js"
+      ]
+    },
+    "python": {
+      "files": [
+        "pyproject.toml",
+        "requirements.txt",
+        "setup.py",
+        "setup.cfg",
+        "Pipfile",
+        "poetry.lock",
+        "uv.lock",
+        "manage.py"
+      ],
+      "extensions": [
+        ".py",
+        ".pyi"
+      ],
+      "rules": [
+        "rule-python"
+      ],
+      "packs": [
+        "pack-lang-python"
+      ],
+      "agents": [
+        "ks-reviewer-python"
+      ]
+    },
+    "golang": {
+      "files": [
+        "go.mod",
+        "go.sum"
+      ],
+      "extensions": [
+        ".go"
+      ],
+      "rules": [
+        "rule-golang"
+      ],
+      "packs": [
+        "pack-lang-systems"
+      ],
+      "agents": [
+        "ks-reviewer-systems"
+      ]
+    },
+    "rust": {
+      "files": [
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "extensions": [
+        ".rs"
+      ],
+      "rules": [
+        "rule-rust"
+      ],
+      "packs": [
+        "pack-lang-systems"
+      ],
+      "agents": [
+        "ks-reviewer-systems"
+      ]
+    },
+    "cpp": {
+      "files": [
+        "CMakeLists.txt",
+        "meson.build",
+        "compile_commands.json"
+      ],
+      "extensions": [
+        ".c",
+        ".cc",
+        ".cpp",
+        ".cxx",
+        ".h",
+        ".hh",
+        ".hpp"
+      ],
+      "rules": [
+        "rule-cpp"
+      ],
+      "packs": [
+        "pack-lang-systems"
+      ],
+      "agents": [
+        "ks-reviewer-systems"
+      ]
+    },
+    "dotnet": {
+      "files": [
+        "global.json",
+        "Directory.Build.props"
+      ],
+      "extensions": [
+        ".cs",
+        ".fs",
+        ".csproj",
+        ".fsproj",
+        ".sln"
+      ],
+      "rules": [
+        "rule-csharp"
+      ],
+      "packs": [
+        "pack-lang-systems"
+      ],
+      "agents": [
+        "ks-reviewer-mobile-dotnet"
+      ]
+    },
+    "java-kotlin": {
+      "files": [
+        "pom.xml",
+        "build.gradle",
+        "build.gradle.kts"
+      ],
+      "extensions": [
+        ".java",
+        ".kt",
+        ".kts"
+      ],
+      "rules": [
+        "rule-java",
+        "rule-kotlin"
+      ],
+      "packs": [
+        "pack-lang-jvm-mobile"
+      ],
+      "agents": [
+        "ks-reviewer-jvm"
+      ]
+    },
+    "swift": {
+      "files": [
+        "Package.swift"
+      ],
+      "extensions": [
+        ".swift"
+      ],
+      "rules": [
+        "rule-swift"
+      ],
+      "packs": [
+        "pack-lang-jvm-mobile"
+      ],
+      "agents": [
+        "ks-reviewer-mobile-dotnet"
+      ]
+    },
+    "flutter-dart": {
+      "files": [
+        "pubspec.yaml"
+      ],
+      "extensions": [
+        ".dart"
+      ],
+      "rules": [
+        "rule-dart"
+      ],
+      "packs": [
+        "pack-lang-jvm-mobile"
+      ],
+      "agents": [
+        "ks-reviewer-mobile-dotnet"
+      ]
+    },
+    "php": {
+      "files": [
+        "composer.json",
+        "artisan"
+      ],
+      "extensions": [
+        ".php"
+      ],
+      "rules": [
+        "rule-php"
+      ],
+      "packs": [
+        "pack-lang-web-other"
+      ],
+      "agents": []
+    },
+    "ruby": {
+      "files": [
+        "Gemfile",
+        "Rakefile"
+      ],
+      "extensions": [
+        ".rb"
+      ],
+      "rules": [
+        "rule-ruby"
+      ],
+      "packs": [
+        "pack-lang-web-other"
+      ],
+      "agents": []
+    },
+    "godot": {
+      "files": [
+        "project.godot"
+      ],
+      "extensions": [
+        ".gd"
+      ],
+      "rules": [],
+      "packs": [
+        "pack-lang-web-other"
+      ],
+      "agents": []
+    },
+    "databases": {
+      "files": [
+        "schema.prisma",
+        "alembic.ini",
+        "drizzle.config.ts",
+        "drizzle.config.js"
+      ],
+      "extensions": [
+        ".sql",
+        ".prisma"
+      ],
+      "rules": [],
+      "packs": [
+        "pack-databases"
+      ],
+      "agents": [
+        "ks-reviewer-data-ai"
+      ]
+    },
+    "ml-data": {
+      "files": [
+        "dvc.yaml"
+      ],
+      "extensions": [
+        ".ipynb"
+      ],
+      "rules": [],
+      "packs": [
+        "pack-ml-data"
+      ],
+      "agents": [
+        "ks-reviewer-data-ai"
+      ]
+    },
+    "formal-verification": {
+      "files": [
+        "lakefile.lean",
+        "lakefile.toml"
+      ],
+      "extensions": [
+        ".tla",
+        ".lean"
+      ],
+      "rules": [],
+      "packs": [
+        "pack-formal-verification"
+      ],
+      "agents": []
+    },
+    "devops": {
+      "files": [
+        "Dockerfile",
+        "docker-compose.yml",
+        "docker-compose.yaml",
+        "compose.yml",
+        "compose.yaml",
+        "Chart.yaml",
+        "kustomization.yaml",
+        "main.tf"
+      ],
+      "extensions": [
+        ".tf",
+        ".tfvars",
+        ".hcl"
+      ],
+      "rules": [],
+      "packs": [
+        "pack-devops-cloud"
+      ],
+      "agents": []
+    }
+  }
+}
