@@ -1,0 +1,57 @@
+{
+  "name": "kawsar-stack",
+  "version": "0.1.0",
+  "description": "Harness-agnostic coding agent stack with slash commands, skills, rules, verification scripts, and a cross-platform installer.",
+  "author": "Dihaz Kawsar",
+  "license": "MIT",
+  "homepage": "https://github.com/Dihaz-Kawsar/kawsar-stack#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dihaz-Kawsar/kawsar-stack.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Dihaz-Kawsar/kawsar-stack/issues"
+  },
+  "type": "module",
+  "bin": {
+    "kawsar-stack": "./bin/kawsar-stack.mjs",
+    "ks-stack": "./bin/kawsar-stack.mjs",
+    "ks-run": "./bin/ks-run.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build:registry": "python3 -B SCRIPTS/build_registry.py",
+    "validate": "python3 -B SCRIPTS/validate_stack.py",
+    "check:cli": "node --check bin/kawsar-stack.mjs && node --check bin/ks-run.mjs",
+    "test": "node --check bin/kawsar-stack.mjs && node --check bin/ks-run.mjs && python3 -B SCRIPTS/build_registry.py --check && python3 -B SCRIPTS/validate_stack.py"
+  },
+  "files": [
+    "AGENTS.md",
+    "README.md",
+    "INSTALL.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "bin/",
+    "CORE/",
+    "SKILLS/",
+    "PACKS/",
+    "AGENTS/",
+    "COMMANDS/",
+    "RULES/",
+    "MANIFESTS/",
+    "SCRIPTS/*.py",
+    "HOOKS/",
+    "DOCS/"
+  ],
+  "keywords": [
+    "ai",
+    "agent",
+    "skills",
+    "coding-agent",
+    "slash-commands",
+    "workflow",
+    "kawsar-stack"
+  ]
+}
