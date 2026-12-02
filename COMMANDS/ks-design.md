@@ -2,7 +2,7 @@
 id: ks-design
 name: ks-design
 command: /ks-design
-description: Build or visually audit frontend interfaces with intentional typography/layout, WCAG 2.2 AA accessibility, and live browser QA.
+description: Build or visually audit frontend interfaces with studio-grade art direction, expressive typography, motion choreography, WCAG 2.2 AA accessibility, and live browser QA.
 args: "[--audit | --build] <page or component>"
 core:
   - CORE/KS-SYSTEM.md
@@ -19,6 +19,7 @@ rules:
   - RULES/typescript.md
 scripts:
   - SCRIPTS/ks_lookup.py
+  - SCRIPTS/ui_audit.py
   - SCRIPTS/lint_edit_check.py
   - SCRIPTS/submit_gate.py
 auto_detect_stack: false
@@ -26,20 +27,24 @@ auto_detect_stack: false
 
 # /ks-design
 
-Build or visually audit frontend UI with real visual craft, WCAG 2.2 AA accessibility, responsive states, and live browser verification.
+Build or visually audit frontend UI that feels studio-crafted, responsive, animated, and alive — never a generic AI template and never a flat timid developer prototype.
 
 ## Steps
-1. **Inspect existing design system & tokens:**
-   - Read existing CSS/Tailwind tokens, layout primitives, typography, and sibling components before inventing new styles.
-2. **Design & implement (`--build`, default) or audit (`--audit`, read-only):**
-   - Ensure intentional hierarchy, responsive layout (desktop + mobile), keyboard navigation, visible focus rings, semantic landmarks, >=4.5:1 text contrast, and explicit empty/loading/error states.
-   - Avoid generic AI templates, unrequested neon gradients, or placeholder copy.
-3. **Live browser QA & syntax check:**
-   - Start dev server if needed, verify rendered UI in a real browser (console errors = 0, failed network requests = 0, responsive viewport checks), and stop temporary servers afterward.
-   - Run `ks-run lint --git-diff`, build/typecheck, and `ks-run gate --double-confirm` (if files were edited).
+1. **5-Line Art Direction Brief & Scope Calibration:**
+   - Inspect existing design tokens/components if editing an existing app.
+   - State purpose, mood, ONE unforgettable focal centerpiece, display/body font pairing, and color energy.
+   - **Effort Split:** Invest 60% of effort in focal visual impact, lighting/depth, typography, and motion feel, and 40% in clean lean logic (do NOT write 1,900 lines of repetitive CSS or speculative side modes at the expense of visuals).
+2. **Build (`--build`, default) or Audit (`--audit`, read-only):**
+   - **Expressive Typography & Depth:** Load a distinct display font (not bare `system-ui`/`Helvetica Neue`/`Inter`/`Roboto` for display headings), directional lighting/rim highlights, sharp hierarchy, and crisp inline SVG icons (zero emoji-as-icons, zero lorem ipsum).
+   - **Rich Motion & Juice:** Add orchestrated entrance stagger, `cubic-bezier(0.22, 1, 0.36, 1)` transitions, tactile hover/press states, and — for interactive stages/arenas/demos — telegraphing wind-ups, impact hit-stop, shockwaves/trails, and dramatic callout banners (all respecting `prefers-reduced-motion`).
+   - **WCAG 2.2 AA Floor:** Semantic landmarks, >=4.5:1 text contrast, visible `:focus-visible`, >=44px touch targets, and explicit empty/loading/error/disabled states.
+3. **Static Craft Audit + Live Browser Visual Critique:**
+   - Run `ks-run ui-audit .` to verify typography, `@keyframes` motion richness, easing curves, a11y, and lean CSS.
+   - Serve over `localhost`, open in a real browser (`agent-browser` / Playwright / host browser), verify 0 console/page/network errors, inspect desktop (1440px) + mobile (390px) screenshots cold as a Creative Director, execute 1 high-impact visual polish pass if anything looks flat or static, and stop temporary servers afterward.
+   - If files were edited, pass `ks-run gate --double-confirm`.
 
 ## Output
-- Changed paths (or read-only audit findings in `structured-verdict-v1`), live browser QA checks observed, and `KS-GATE-PASS` stamp for edits.
+- Changed paths (or read-only audit findings in `structured-verdict-v1`), `ks-run ui-audit` score, live browser checks at 1440px + 390px, and `KS-GATE-PASS` stamp for edits.
 
 ## Input
 $ARGUMENTS

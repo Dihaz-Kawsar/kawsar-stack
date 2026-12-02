@@ -2,27 +2,25 @@
 id: ks-tdd
 name: ks-tdd
 tier: core
-description: Prove a true-red behavioral test fails for the exact bug, apply the minimal root-cause fix, and check sibling paths.
-triggers: [tdd, failing test, unit test, regression test, bug fix]
+description: Prove a true-red behavioral test fails for the exact bug, ban tautological/mock-heavy fake tests, apply minimal root-cause fix, and check sibling paths.
+triggers: [tdd, test first, regression test, unit test, failing test, red green]
 ---
 
-# Behavioral Bug-Fix TDD
+# Behavioral TDD & Anti-Fake-Test Discipline
 
 ## When to Use
-Bug fixes with a local test runner, or whenever behavioral regression coverage is needed.
+Fixing bugs, building new logic, or hardening critical invariants against regressions and edge-case holes.
 
 ## Steps
-1. **Pin down repro & detect test runner:** Confirm exact inputs, expected behavior, and actual failure using the repo's real test runner.
-2. **Match local test style:** Inspect the nearest existing test file and reuse its fixtures/helpers.
-3. **Write the smallest behavioral test:** Test observable behavior through the public entrypoint (plus boundary/negative case), not private internals.
-4. **Prove TRUE red:** Run the test and confirm it fails *specifically on the target assertion/behavior*—not an import, syntax, or fixture error.
-5. **Apply minimal root-cause fix + sibling scan:** Fix the upstream cause and check sibling code paths for the exact same bug class.
-6. **Verify green + surrounding suite:** Run `python3 "${KAWSAR_STACK_DIR:-.}/SCRIPTS/lint_edit_check.py" --git-diff`, the new test (`> 0` executed), and the surrounding suite.
+1. **Write a true-red behavioral test first:**
+   - Test observable behavior through the **real public entrypoint** (CLI, API handler, simulation step, parser, UI state) using Arrange-Act-Assert.
+   - Pair the happy path with real **hole/edge/vulnerability probes**: empty/null input, malformed data, boundary limits, duplicate/idempotent calls, corrupted storage, or injection/path-escape attempts.
+2. **Banned Fake Unit Tests (Strictly Forbidden):**
+   - Never write tautological assertions (`assert True`, `expect(true).toBe(true)`, `assertEqual(1, 1)`).
+   - Never write zero-assertion smoke tests that merely call a function and swallow errors (`except: pass` / `catch {}`).
+   - Never mock the very function/module under test so the test only asserts your own mock's return value.
+3. **Prove True Red:** Run the new test before modifying production code and verify it FAILS for the exact missing behavior or bug (not an import/syntax typo).
+4. **Minimal Root-Cause Fix & Sibling Check:** Implement the smallest root-cause fix, check sibling callers/code paths for the same hole, and re-run (`exit 0` AND observed test count `> 0`).
 
 ## Stop When
-The test proves true red before the fix, green (`> 0` executed) after the fix, and the surrounding suite passes.
-- **2-Strike Circuit Breaker:** After **2** failed fix attempts on the same check, STOP and run `SKILLS/ks-unstick/SKILL.md`.
-
-## Rules
-- If a formal unit test is impractical, use the closest runnable repro script and **delete it before running `submit_gate.py`**.
-- Never weaken assertions, hardcode test inputs, or mock away the system under test.
+Every new behavioral + edge-case test failed before the fix, passes after the fix (`> 0` executed tests), zero fake/tautological tests exist, and `ks-run gate --double-confirm` passes.

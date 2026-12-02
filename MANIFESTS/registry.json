@@ -8,9 +8,9 @@
     "agent": 18,
     "command": 20,
     "rule": 15,
-    "script": 11
+    "script": 12
   },
-  "total": 103,
+  "total": 104,
   "entries": [
     {
       "id": "ks-modes",
@@ -31,9 +31,9 @@
       "path": "CORE/KS-SYSTEM.md",
       "title": "Kawsar-Stack Core System Constitution",
       "summary": "Always-on operating constitution for Kawsar-Stack across any AI harness.",
-      "lines": 53,
-      "tokens_est": 1617,
-      "sha256": "251e2d34faaf67e7",
+      "lines": 54,
+      "tokens_est": 1784,
+      "sha256": "c2308bc91dc6c9ca",
       "tags": [
         "system"
       ]
@@ -161,18 +161,23 @@
       "kind": "skill",
       "path": "SKILLS/ks-frontend-design/SKILL.md",
       "title": "ks-frontend-design",
-      "summary": "Anti-generic-AI UI creation, token-first systems, WCAG 2.2 AA accessibility, responsive breakpoints, and evidence-scored visual audits.",
-      "lines": 25,
-      "tokens_est": 455,
-      "sha256": "ab43498f9f8f3615",
+      "summary": "Studio-grade anti-AI-slop UI creation with bold art direction, expressive typography, motion choreography, WCAG 2.2 AA accessibility, and live browser visual critique.",
+      "lines": 34,
+      "tokens_est": 932,
+      "sha256": "87736b29c6da4177",
       "tags": [
         "a11y",
         "accessibility",
+        "animation",
+        "arena",
         "audit",
         "css",
+        "dashboard",
         "design",
         "frontend",
+        "game",
         "landing page",
+        "motion",
         "ui",
         "ux"
       ]
@@ -415,15 +420,16 @@
       "kind": "skill",
       "path": "SKILLS/ks-tdd/SKILL.md",
       "title": "ks-tdd",
-      "summary": "Prove a true-red behavioral test fails for the exact bug, apply the minimal root-cause fix, and check sibling paths.",
-      "lines": 28,
-      "tokens_est": 427,
-      "sha256": "8d17f4b39e912b5d",
+      "summary": "Prove a true-red behavioral test fails for the exact bug, ban tautological/mock-heavy fake tests, apply minimal root-cause fix, and check sibling paths.",
+      "lines": 26,
+      "tokens_est": 451,
+      "sha256": "6eacaa4487eb77da",
       "tags": [
-        "bug fix",
         "failing test",
+        "red green",
         "regression test",
         "tdd",
+        "test first",
         "unit test"
       ]
     },
@@ -1102,10 +1108,10 @@
       "kind": "command",
       "path": "COMMANDS/ks-design.md",
       "title": "ks-design",
-      "summary": "Build or visually audit frontend interfaces with intentional typography/layout, WCAG 2.2 AA accessibility, and live browser QA.",
-      "lines": 45,
-      "tokens_est": 466,
-      "sha256": "4f62ae0e024f8ab6",
+      "summary": "Build or visually audit frontend interfaces with studio-grade art direction, expressive typography, motion choreography, WCAG 2.2 AA accessibility, and live browser QA.",
+      "lines": 50,
+      "tokens_est": 748,
+      "sha256": "05c83b4eb8bd3ffa",
       "tags": [
         "design",
         "ks-design"
@@ -1202,9 +1208,9 @@
       "path": "COMMANDS/ks-mode.md",
       "title": "ks-mode",
       "summary": "Default Kawsar-Stack orchestrator mode that automatically discovers rules/packs/skills, executes minimal root-cause edits, and enforces the anti-fake 3-persona gate.",
-      "lines": 55,
-      "tokens_est": 815,
-      "sha256": "ed2e003862e1d2bb",
+      "lines": 56,
+      "tokens_est": 864,
+      "sha256": "9cfa10018e7c7912",
       "tags": [
         "ks-mode",
         "mode"
@@ -1599,9 +1605,9 @@
       "path": "SCRIPTS/ks_lookup.py",
       "title": "ks_lookup.py",
       "summary": "Deterministic lookup over Kawsar-Stack registry, triggers, and stack mappings.",
-      "lines": 198,
-      "tokens_est": 1998,
-      "sha256": "d08f6811aff4d58e",
+      "lines": 223,
+      "tokens_est": 2313,
+      "sha256": "0c1629666c48e188",
       "tags": [
         "ks",
         "ks_lookup",
@@ -1648,14 +1654,30 @@
       "path": "SCRIPTS/submit_gate.py",
       "title": "submit_gate.py",
       "summary": "Anti-fake pre-completion verification gate with diff-computed risk tiers, nonce lock, check execution, and 3-persona audit verification.",
-      "lines": 720,
-      "tokens_est": 8053,
-      "sha256": "692667878f133ddf",
+      "lines": 771,
+      "tokens_est": 8776,
+      "sha256": "23540cb6bf03a771",
       "tags": [
         "gate",
         "script",
         "submit",
         "submit_gate"
+      ]
+    },
+    {
+      "id": "ui_audit",
+      "kind": "script",
+      "path": "SCRIPTS/ui_audit.py",
+      "title": "ui_audit.py",
+      "summary": "Static visual craft, typography, motion, accessibility, and CSS bloat auditor for /ks-design.",
+      "lines": 161,
+      "tokens_est": 1828,
+      "sha256": "6546955f6ebc0b46",
+      "tags": [
+        "audit",
+        "script",
+        "ui",
+        "ui_audit"
       ]
     },
     {

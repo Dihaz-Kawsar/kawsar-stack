@@ -195,6 +195,7 @@
         "ks-blast-radius"
       ],
       "commands": [
+        "ks-audit",
         "ks-verify"
       ],
       "agents": [
@@ -225,6 +226,7 @@
         "pack-security-audit"
       ],
       "commands": [
+        "ks-audit",
         "ks-verify"
       ],
       "agents": [
@@ -246,7 +248,9 @@
         "css",
         "accessibility",
         "a11y",
-        "visual audit"
+        "visual audit",
+        "animation",
+        "arena"
       ],
       "skills": [
         "ks-frontend-design",
@@ -258,6 +262,9 @@
       "commands": [
         "ks-design",
         "ks-implement"
+      ],
+      "scripts": [
+        "ui_audit"
       ],
       "agents": [
         "ks-reviewer-web-js"

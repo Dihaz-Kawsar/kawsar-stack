@@ -48,6 +48,17 @@ DEBUG_RE = re.compile(
 SYMPTOM_PATCH_RE = re.compile(
     r"(?:#\s*noqa\b|@ts-ignore\b|@ts-nocheck\b|\bas\s+any\b|except\s*:\s*pass\b|except\s+Exception\s*:\s*pass\b)"
 )
+TAUTOLOGY_TEST_RE = re.compile(
+    r"(?:^\s*assert\s+True\b|^\s*assert\s+1\s*==\s*1\b|expect\s*\(\s*true\s*\)\s*\.toBe\s*\(\s*true\s*\)|"
+    r"assert\.ok\s*\(\s*true\s*\)|assert\.equal\s*\(\s*1\s*,\s*1\s*\)|assertTrue\s*\(\s*True\s*\))"
+)
+VULN_PATTERNS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\b(?:eval|exec)\s*\(|new\s+Function\s*\("), "dynamic code execution (eval/exec/Function)"),
+    (re.compile(r"subprocess\.[^#\n]*shell\s*=\s*True|\bos\.system\s*\("), "shell injection sink (shell=True / os.system)"),
+    (re.compile(r"\bpickle\.loads?\s*\(|\byaml\.load\s*\((?![^)]*SafeLoader)"), "unsafe deserialization (pickle/yaml.load)"),
+    (re.compile(r"\bverify\s*=\s*False\b|rejectUnauthorized\s*:\s*false\b"), "disabled TLS certificate verification"),
+    (re.compile(r"\.innerHTML\s*=\s*[^'\"]*[\+`]|\bdangerouslySetInnerHTML\b"), "DOM XSS sink (dynamic innerHTML)"),
+]
 JS_GO_RS_FUNC_RE = re.compile(r"^\s*(?:export\s+)?(?:async\s+)?(?:function|func|fn)\s+([A-Za-z_][A-Za-z0-9_]{3,})\s*\(")
 IGNORED_FUNC_NAMES = {"main", "init", "setup", "teardown", "parse", "render", "handler", "index", "default"}
 
@@ -60,6 +71,8 @@ CITATION_RE = re.compile(r"^(.+?):(\d+)$")
 
 
 def scan_text_for_issues(rel: str, lines: list[tuple[int, str]], blockers: list[str], warnings: list[str]) -> None:
+    is_test = bool(TEST_PATH_RE.search(rel))
+    is_doc = Path(rel).suffix.lower() in DOC_EXTS
     for ln, text in lines:
         if SECRET_RE.search(text):
             blockers.append(f"Potential hardcoded secret/key at {rel}:{ln}")
@@ -69,6 +82,43 @@ def scan_text_for_issues(rel: str, lines: list[tuple[int, str]], blockers: list[
             warnings.append(f"Debug statement at {rel}:{ln}: {text.strip()[:72]}")
         if SYMPTOM_PATCH_RE.search(text):
             warnings.append(f"Potential symptom patch / lint suppression at {rel}:{ln}: {text.strip()[:72]}")
+        if is_test and TAUTOLOGY_TEST_RE.search(text):
+            blockers.append(f"Fake/tautological test assertion at {rel}:{ln}: {text.strip()[:72]}")
+        if not is_test and not is_doc:
+            for vpat, vdesc in VULN_PATTERNS:
+                if vpat.search(text):
+                    warnings.append(f"Security sink ({vdesc}) at {rel}:{ln} - verify input safety")
+
+
+def check_fake_tests(paths: list[Path], toplevel: Path) -> list[str]:
+    """Detect Python test functions with zero assertions/verification calls (fake unit tests)."""
+    issues: list[str] = []
+    for p in paths:
+        if not p.is_file() or p.suffix.lower() != ".py" or p.stat().st_size > 500_000:
+            continue
+        rel = safe_relpath(p, toplevel)
+        if not TEST_PATH_RE.search(rel):
+            continue
+        try:
+            tree = ast.parse(p.read_text(encoding="utf-8", errors="replace"))
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test_"):
+                has_assert = False
+                for sub in ast.walk(node):
+                    if isinstance(sub, ast.Assert):
+                        has_assert = True
+                        break
+                    if isinstance(sub, ast.Call):
+                        fn = sub.func
+                        fname = fn.attr if isinstance(fn, ast.Attribute) else (fn.id if isinstance(fn, ast.Name) else "")
+                        if re.search(r"^(assert|check|verify|expect|fail|raises)", fname, re.I):
+                            has_assert = True
+                            break
+                if not has_assert:
+                    issues.append(f"Zero-assertion fake test '{node.name}' at {rel}:{node.lineno}")
+    return issues
 
 
 def check_duplicate_helpers(paths: list[Path], toplevel: Path) -> list[str]:
@@ -505,6 +555,7 @@ def main() -> int:
                 changed_lines_by_file[rel].update(ln for ln, _ in added_lines)
 
     warnings.extend(check_duplicate_helpers(sorted(touched_files), toplevel))
+    blockers.extend(check_fake_tests(sorted(touched_files), toplevel))
 
     # Internal syntax & conflict-marker check on touched files
     for p in sorted(touched_files):

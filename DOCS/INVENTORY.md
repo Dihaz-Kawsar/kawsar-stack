@@ -15,26 +15,26 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 
 | Command | Command-Only | Standalone Bundle (with Core) | Bundle (`--no-core`) | Inline Files | Fresh Subagents | Scripts |
 |---|---:|---:|---:|---:|---:|---:|
-| `/ks-audit` | ~585 | ~4290 | ~2673 | 7 | 0 | 2 |
-| `/ks-build-fix` | ~450 | ~3806 | ~2189 | 6 | 0 | 4 |
-| `/ks-cleanup` | ~393 | ~3288 | ~1671 | 5 | 0 | 3 |
-| `/ks-code2vid` | ~711 | ~4488 | ~2871 | 6 | 0 | 2 |
-| `/ks-design` | ~466 | ~4271 | ~2654 | 9 | 1 | 3 |
-| `/ks-docs` | ~333 | ~3180 | ~1563 | 5 | 0 | 2 |
-| `/ks-dual-review` | ~466 | ~3963 | ~2346 | 6 | 1 | 2 |
-| `/ks-help` | ~346 | ~3772 | ~2155 | 5 | 0 | 2 |
-| `/ks-implement` | ~509 | ~3948 | ~2331 | 6 | 1 | 4 |
-| `/ks-learn` | ~346 | ~3601 | ~1984 | 6 | 0 | 2 |
-| `/ks-loop` | ~473 | ~3955 | ~2338 | 6 | 2 | 3 |
-| `/ks-mode` | ~815 | ~4573 | ~2637 | 7 | 2 | 5 |
-| `/ks-perf` | ~542 | ~3944 | ~2327 | 6 | 0 | 3 |
-| `/ks-plan` | ~437 | ~4088 | ~2471 | 7 | 0 | 3 |
-| `/ks-research` | ~598 | ~4177 | ~2560 | 6 | 0 | 2 |
-| `/ks-review` | ~525 | ~3897 | ~2280 | 6 | 0 | 3 |
-| `/ks-session` | ~319 | ~3280 | ~1663 | 5 | 0 | 1 |
-| `/ks-ship` | ~412 | ~3423 | ~1806 | 5 | 1 | 3 |
-| `/ks-test` | ~399 | ~3793 | ~2176 | 6 | 1 | 3 |
-| `/ks-verify` | ~509 | ~3542 | ~1925 | 5 | 1 | 3 |
+| `/ks-audit` | ~585 | ~4457 | ~2673 | 7 | 0 | 2 |
+| `/ks-build-fix` | ~450 | ~3973 | ~2189 | 6 | 0 | 4 |
+| `/ks-cleanup` | ~393 | ~3455 | ~1671 | 5 | 0 | 3 |
+| `/ks-code2vid` | ~711 | ~4655 | ~2871 | 6 | 0 | 2 |
+| `/ks-design` | ~748 | ~5197 | ~3413 | 9 | 1 | 4 |
+| `/ks-docs` | ~333 | ~3347 | ~1563 | 5 | 0 | 2 |
+| `/ks-dual-review` | ~466 | ~4130 | ~2346 | 6 | 1 | 2 |
+| `/ks-help` | ~346 | ~3939 | ~2155 | 5 | 0 | 2 |
+| `/ks-implement` | ~509 | ~4115 | ~2331 | 6 | 1 | 4 |
+| `/ks-learn` | ~346 | ~3768 | ~1984 | 6 | 0 | 2 |
+| `/ks-loop` | ~473 | ~4122 | ~2338 | 6 | 2 | 3 |
+| `/ks-mode` | ~864 | ~4789 | ~2686 | 7 | 2 | 5 |
+| `/ks-perf` | ~542 | ~4111 | ~2327 | 6 | 0 | 3 |
+| `/ks-plan` | ~437 | ~4255 | ~2471 | 7 | 0 | 3 |
+| `/ks-research` | ~598 | ~4344 | ~2560 | 6 | 0 | 2 |
+| `/ks-review` | ~525 | ~4064 | ~2280 | 6 | 0 | 3 |
+| `/ks-session` | ~319 | ~3447 | ~1663 | 5 | 0 | 1 |
+| `/ks-ship` | ~412 | ~3590 | ~1806 | 5 | 1 | 3 |
+| `/ks-test` | ~399 | ~3984 | ~2200 | 6 | 1 | 3 |
+| `/ks-verify` | ~509 | ~3709 | ~1925 | 5 | 1 | 3 |
 
 ## Every File in Kawsar-Stack
 
@@ -69,14 +69,14 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 | `COMMANDS/ks-build-fix.md` | Command | ~450 | Fix build, typecheck, test, or lint failures one root cause at a time with a strict 2-strike unstick breaker. |
 | `COMMANDS/ks-cleanup.md` | Command | ~393 | Strip AI slop, narration comments, lint suppressions, dead code, and duplicated helpers without changing behavior. |
 | `COMMANDS/ks-code2vid.md` | Command | ~711 | Turn any repo, architecture, git diff, PR, or changelog into a storyboarded, caption-verified deterministic explainer video. |
-| `COMMANDS/ks-design.md` | Command | ~466 | Build or visually audit frontend interfaces with intentional typography/layout, WCAG 2.2 AA accessibility, and live browser QA. |
+| `COMMANDS/ks-design.md` | Command | ~748 | Build or visually audit frontend interfaces with studio-grade art direction, expressive typography, motion choreography, WCAG 2.2 AA accessibility, and live browser QA. |
 | `COMMANDS/ks-docs.md` | Command | ~333 | Explain a subsystem with file:line citations (read-only) or update READMEs, ADRs, and codemaps. |
 | `COMMANDS/ks-dual-review.md` | Command | ~466 | Run 2 independent fresh-context reviewers plus patch-judge reconciliation for high-stakes diffs. |
 | `COMMANDS/ks-help.md` | Command | ~346 | Route any task or stalled run to the exact Kawsar-Stack command, skill, pack, agent, rule, and script. |
 | `COMMANDS/ks-implement.md` | Command | ~509 | Execute a scoped feature or fix using repro-first, minimal-diff, verified steps and the anti-fake gate. |
 | `COMMANDS/ks-learn.md` | Command | ~346 | Convert repeated session mistakes (>=2 occurrences) into durable repo guardrails proved by verification. |
 | `COMMANDS/ks-loop.md` | Command | ~473 | Run parallel disjoint swarm workers, Best-of-N arena with patch judging, or generator-evaluator iteration loop. |
-| `COMMANDS/ks-mode.md` | Command | ~815 | Default Kawsar-Stack orchestrator mode that automatically discovers rules/packs/skills, executes minimal root-cause edits, and enforces the anti-fake 3-persona gate. |
+| `COMMANDS/ks-mode.md` | Command | ~864 | Default Kawsar-Stack orchestrator mode that automatically discovers rules/packs/skills, executes minimal root-cause edits, and enforces the anti-fake 3-persona gate. |
 | `COMMANDS/ks-perf.md` | Command | ~542 | Profile-first latency, memory, DB query, and repeatable benchmark vetting workflow with identical-condition A/B verification. |
 | `COMMANDS/ks-plan.md` | Command | ~437 | Sharpen requirements, design minimal interfaces and boundaries, and write a verified step-by-step plan. |
 | `COMMANDS/ks-research.md` | Command | ~598 | Multi-source evidence-grounded technical, literature, and codebase research with version grounding, triangulation, and decision brief. |
@@ -87,7 +87,7 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 | `COMMANDS/ks-verify.md` | Command | ~509 | Run the 6-phase verification ladder and anti-fake 3-perspective completion gate before declaring any task done. |
 | `CONTRIBUTING.md` | Docs | ~209 | Contribution ground rules and required pre-PR validation commands. |
 | `CORE/KS-MODES.md` | Core | ~319 | Lean behavioral overlays for dev, research, and review modes. |
-| `CORE/KS-SYSTEM.md` | Core | ~1617 | Always-on operating constitution for Kawsar-Stack across any AI harness. |
+| `CORE/KS-SYSTEM.md` | Core | ~1784 | Always-on operating constitution for Kawsar-Stack across any AI harness. |
 | `DOCS/ARCHITECTURE.md` | Docs | ~713 | Design overview of loading lifecycle, verification tiers, and harness compatibility. |
 | `DOCS/GUIDE.md` | Docs | ~3250 | User handbook explaining commands, workflows, verification gates, and troubleshooting. |
 | `DOCS/INVENTORY.md` | Docs | auto | Auto-generated complete file-by-file inventory and exact per-command context token breakdown. |
@@ -96,15 +96,15 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 | `HOOKS/pre-commit` | Hooks | ~619 | Portable POSIX sh git pre-commit hook using ks-run or safe Python probing for staged hygiene and syntax checks. |
 | `INSTALL.md` | Docs | ~1033 | Cross-platform installation, update, flags, environment setup, and custom harness guide. |
 | `LICENSE` | Meta | ~267 | MIT License. |
-| `MANIFESTS/commands.json` | Manifests | ~4533 | Auto-generated command dispatch map used by ks_dispatch.py and external harnesses. |
+| `MANIFESTS/commands.json` | Manifests | ~4551 | Auto-generated command dispatch map used by ks_dispatch.py and external harnesses. |
 | `MANIFESTS/profiles/full.json` | Manifests | ~60 | Full stack file list profile. |
 | `MANIFESTS/profiles/lean.json` | Manifests | ~39 | Minimal core-only file list profile. |
-| `MANIFESTS/registry.json` | Manifests | ~11532 | Auto-generated machine index of all managed stack entries (queried by ks_lookup.py; never loaded raw into prompts). |
+| `MANIFESTS/registry.json` | Manifests | ~11693 | Auto-generated machine index of all managed stack entries (queried by ks_lookup.py; never loaded raw into prompts). |
 | `MANIFESTS/schemas/profile.schema.json` | Manifests | ~94 | JSON Schema describing profile manifest structure. |
 | `MANIFESTS/schemas/registry.schema.json` | Manifests | ~286 | JSON Schema describing registry.json structure. |
 | `MANIFESTS/stack-mappings.json` | Manifests | ~1459 | File/extension markers mapping detected repo stacks to language rules, packs, and stack reviewers. |
 | `MANIFESTS/tool-contract.json` | Manifests | ~415 | Abstract agent capability and model-tier vocabulary validated by build_registry.py. |
-| `MANIFESTS/triggers.json` | Manifests | ~2953 | Keyword-to-asset routing rules consumed by ks_lookup.py. |
+| `MANIFESTS/triggers.json` | Manifests | ~2984 | Keyword-to-asset routing rules consumed by ks_lookup.py. |
 | `PACKS/agent-engineering/SKILL.md` | Pack | ~373 | Designing reliable agent loops, tool schemas, generator-evaluator separation, pass@k evals, and crisp operational skills. |
 | `PACKS/databases/SKILL.md` | Pack | ~452 | Zero-downtime SQL migrations, Postgres/MySQL indexing, Prisma/ORM hygiene, Redis caching, and ClickHouse analytics. |
 | `PACKS/devops-cloud/SKILL.md` | Pack | ~357 | Production Dockerfiles, Kubernetes manifests, Terraform IaC, CI/CD hygiene, shell safety, and cloud IAM security. |
@@ -142,10 +142,11 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 | `SCRIPTS/filemap.py` | Script | ~1627 | Structure-preserving filemap viewer: preserves signatures, docstrings, and class methods while eliding long bodies. |
 | `SCRIPTS/ks_dispatch.py` | Script | ~2656 | Resolve, measure tokens, or bundle exact files dispatched by any /ks-* slash command for any AI harness. |
 | `SCRIPTS/ks_install.py` | Script | ~1405 | Universal harness-agnostic installer and prompt exporter for Kawsar-Stack. |
-| `SCRIPTS/ks_lookup.py` | Script | ~1998 | Deterministic lookup over Kawsar-Stack registry, triggers, and stack mappings. |
+| `SCRIPTS/ks_lookup.py` | Script | ~2313 | Deterministic lookup over Kawsar-Stack registry, triggers, and stack mappings. |
 | `SCRIPTS/lint_edit_check.py` | Script | ~2127 | Diff-filtered syntax, conflict-marker, and lint checker (zero __pycache__ pollution; cross-OS). |
 | `SCRIPTS/media_verify.py` | Script | ~1673 | Deterministic media verification for /ks-code2vid: caption timing, ffprobe codec/AV sync, and keyframe extraction. |
-| `SCRIPTS/submit_gate.py` | Script | ~8053 | Anti-fake pre-completion verification gate with diff-computed risk tiers, nonce lock, check execution, and 3-persona audit verification. |
+| `SCRIPTS/submit_gate.py` | Script | ~8776 | Anti-fake pre-completion verification gate with diff-computed risk tiers, nonce lock, check execution, and 3-persona audit verification. |
+| `SCRIPTS/ui_audit.py` | Script | ~1828 | Static visual craft, typography, motion, accessibility, and CSS bloat auditor for /ks-design. |
 | `SCRIPTS/validate_stack.py` | Script | ~1696 | Validate Kawsar-Stack: zero upstream traces, strict frontmatter, valid JSON, no manifest bloat, valid paths & syntax. |
 | `SCRIPTS/watch_pr.py` | Script | ~1455 | Bounded GitHub PR/CI/review poller (handles CheckRun + StatusContext + null reviewDecision + first-poll baseline). |
 | `SKILLS/ks-blast-radius/SKILL.md` | Skill | ~359 | Trace callers, shared state, and external boundaries beyond grep using a 5-level proof ladder. |
@@ -154,7 +155,7 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 | `SKILLS/ks-context-ledger/SKILL.md` | Skill | ~412 | Externalize long-run state cleanly outside git (avoiding submit_gate collisions), compact at phase boundaries, and give live-verified read-only catchups. |
 | `SKILLS/ks-core-mode/SKILL.md` | Skill | ~441 | End-to-end disciplined execution playbook covering discovery, localization, non-git benchmarks, tool-failure recovery, and anti-fake verification. |
 | `SKILLS/ks-evidence-research/SKILL.md` | Skill | ~660 | Version-grounded technical, literature, and codebase research with >=2 source triangulation, injection defense, and structured decision briefs. |
-| `SKILLS/ks-frontend-design/SKILL.md` | Skill | ~455 | Anti-generic-AI UI creation, token-first systems, WCAG 2.2 AA accessibility, responsive breakpoints, and evidence-scored visual audits. |
+| `SKILLS/ks-frontend-design/SKILL.md` | Skill | ~932 | Studio-grade anti-AI-slop UI creation with bold art direction, expressive typography, motion choreography, WCAG 2.2 AA accessibility, and live browser visual critique. |
 | `SKILLS/ks-lessons/SKILL.md` | Skill | ~343 | Convert repeated mistakes (>=2) into durable repo-level enforcement (Structure -> Types -> Lint -> Test -> Docs) with mutation proof. |
 | `SKILLS/ks-perf-bench/SKILL.md` | Skill | ~503 | Profiler-backed bottleneck isolation, anti-DCE repeatable benchmarking (p50/p95/p99), and identical-condition A/B verification. |
 | `SKILLS/ks-plan-loop/SKILL.md` | Skill | ~370 | Write a 3-10 step dependency-ordered plan with per-step runnable checks, critique once in fresh context, then execute. |
@@ -167,10 +168,10 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 | `SKILLS/ks-sharpen/SKILL.md` | Skill | ~367 | Deepen ambiguous tasks with domain-standard framing, obvious-feature checks, and verifiable acceptance criteria. |
 | `SKILLS/ks-storyboard-motion/SKILL.md` | Skill | ~753 | Turns repos, diffs, PRs, or changelogs into storyboarded, caption-verified deterministic explainer videos. |
 | `SKILLS/ks-swarm-arena/SKILL.md` | Skill | ~484 | Disjoint parallel fan-out (swarm), Best-of-N isolated candidates + grafting (arena), and generator-evaluator loop (eval), with single-agent fallbacks. |
-| `SKILLS/ks-tdd/SKILL.md` | Skill | ~427 | Prove a true-red behavioral test fails for the exact bug, apply the minimal root-cause fix, and check sibling paths. |
+| `SKILLS/ks-tdd/SKILL.md` | Skill | ~451 | Prove a true-red behavioral test fails for the exact bug, ban tautological/mock-heavy fake tests, apply minimal root-cause fix, and check sibling paths. |
 | `SKILLS/ks-unstick/SKILL.md` | Skill | ~389 | Break doom-loops after 2 failed attempts by reverting debris, naming the shared hidden assumption, and probing 1 variable at a time. |
 | `SKILLS/ks-verify-loop/SKILL.md` | Skill | ~449 | Tight edit-verify loop, 6-phase pre-ship ladder, non-git hygiene, and mechanically verified 3-perspective outsider audit. |
 | `SKILLS/ks-writing-explain/SKILL.md` | Skill | ~373 | Citation-grounded codebase walkthroughs, Diataxis technical writing, and strict AI-slop prose cleanup. |
 | `bin/kawsar-stack.mjs` | Installer/CI | ~11964 | Zero-dependency Windows/macOS/Linux CLI installer, 24-harness detector/picker, SymLink vs Copy modes, updater, and uninstaller. |
-| `bin/ks-run.mjs` | Runtime Wrapper | ~2739 | Cross-platform zero-dep script runner: auto-resolves stack root, probes Python 3.9+ safely on Windows, sets UTF-8/PYTHONPATH, pure-Node fallback when Python is absent. |
+| `bin/ks-run.mjs` | Runtime Wrapper | ~2770 | Cross-platform zero-dep script runner: auto-resolves stack root, probes Python 3.9+ safely on Windows, sets UTF-8/PYTHONPATH, pure-Node fallback when Python is absent. |
 | `package.json` | Installer/CI | ~374 | npm package metadata, bin shims (kawsar-stack, ks-stack, ks-run), scripts, and tarball file list. |

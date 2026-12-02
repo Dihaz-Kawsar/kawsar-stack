@@ -32,6 +32,7 @@ export const TOOL_ALIASES = {
   validate: "SCRIPTS/validate_stack.py",
   "build-registry": "SCRIPTS/build_registry.py",
   "media-verify": "SCRIPTS/media_verify.py",
+  "ui-audit": "SCRIPTS/ui_audit.py",
   "stop-hook": "HOOKS/ks-stop-hook.py",
 };
 
@@ -227,6 +228,7 @@ Tools:
   codemaps        Repository symbol and structure map
   watch-pr        Poll GitHub PR checks and review comments
   media-verify    Verify video/audio/caption outputs via ffprobe/ffmpeg
+  ui-audit        Static visual craft, typography, motion, a11y, and CSS bloat auditor
   stop-hook       Portable pre-completion hook checking verified gate receipt
   install         Low-level custom-directory installer and system-prompt exporter
   validate        Validate Kawsar-Stack integrity and manifests

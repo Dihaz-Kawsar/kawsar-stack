@@ -186,6 +186,31 @@ def main() -> int:
 
     if args.list is not None:
         return cmd_list(None if args.list == "ALL" else args.list, args.path_mode, args.json)
+    if args.detect_stack and args.query:
+        if args.json:
+            # Combined single-turn JSON payload
+            reg = load_json(REGISTRY_PATH)
+            smap = load_json(STACK_MAP_PATH)
+            by_id = {e["id"]: e for e in reg.get("entries", [])}
+            repo_dir = Path(args.detect_stack).resolve()
+            marker_files: set[str] = set()
+            exts: set[str] = set()
+            if repo_dir.is_dir():
+                for p in walk_repo(repo_dir):
+                    if len(p.relative_to(repo_dir).parts) <= 2:
+                        marker_files.add(p.name)
+                    if p.suffix:
+                        exts.add(p.suffix.lower())
+            stacks = [
+                sn for sn, cfg in smap.get("stacks", {}).items()
+                if any(f in marker_files for f in cfg.get("files", [])) or any(e in exts for e in cfg.get("extensions", []))
+            ]
+            print(json.dumps({"root": ROOT.as_posix(), "detected_stacks": stacks, "query": " ".join(args.query)}, indent=2))
+            return 0
+        rc1 = cmd_detect_stack(Path(args.detect_stack).resolve(), args.path_mode, False)
+        print()
+        rc2 = cmd_query(" ".join(args.query), args.top, args.path_mode, False)
+        return rc1 or rc2
     if args.detect_stack:
         return cmd_detect_stack(Path(args.detect_stack).resolve(), args.path_mode, args.json)
     if args.query:

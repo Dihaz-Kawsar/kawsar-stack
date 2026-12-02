@@ -131,7 +131,7 @@
     "ks-design": {
       "id": "ks-design",
       "command": "/ks-design",
-      "description": "Build or visually audit frontend interfaces with intentional typography/layout, WCAG 2.2 AA accessibility, and live browser QA.",
+      "description": "Build or visually audit frontend interfaces with studio-grade art direction, expressive typography, motion choreography, WCAG 2.2 AA accessibility, and live browser QA.",
       "args": "[--audit | --build] <page or component>",
       "command_file": "COMMANDS/ks-design.md",
       "core": [
@@ -156,6 +156,7 @@
       "manifests": [],
       "scripts": [
         "SCRIPTS/ks_lookup.py",
+        "SCRIPTS/ui_audit.py",
         "SCRIPTS/lint_edit_check.py",
         "SCRIPTS/submit_gate.py"
       ],

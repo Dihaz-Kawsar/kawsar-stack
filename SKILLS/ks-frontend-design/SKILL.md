@@ -2,24 +2,33 @@
 id: ks-frontend-design
 name: ks-frontend-design
 tier: core
-description: Anti-generic-AI UI creation, token-first systems, WCAG 2.2 AA accessibility, responsive breakpoints, and evidence-scored visual audits.
-triggers: [design, ui, ux, frontend, css, landing page, accessibility, a11y, audit]
+description: Studio-grade anti-AI-slop UI creation with bold art direction, expressive typography, motion choreography, WCAG 2.2 AA accessibility, and live browser visual critique.
+triggers: [design, ui, ux, frontend, css, landing page, animation, motion, arena, game, dashboard, accessibility, a11y, audit]
 ---
 
-# Frontend Design & Visual Audit
+# Frontend Design, Motion Craft & Visual Critique
 
 ## When to Use
-Building or auditing web interfaces, dashboards, landing pages, or component libraries.
+Building, upgrading, or auditing web interfaces, interactive apps, arenas/games, dashboards, or landing pages.
+
+## Effort Budget (Anti-Over-Engineering Rule)
+- Spend **60% of effort on focal visual impact, typography, lighting/depth, and motion feel** and **40% on clean lean logic**.
+- Never burn 2,000 lines on repetitive CSS or speculative side-modes while shipping flat gray boxes with 2 tiny animations.
 
 ## Steps
-1. **5-Line Direction Note:** Purpose, audience, tone, one memorable focal point, and mode (`persuade | operate | read`).
-2. **Tokens First:** Distinct display/body typography, 5–7 step type scale, 4–6 intentional hex colors, 4/8px spacing tokens scoped cleanly to root/container.
-3. **Banned AI Defaults:** No generic purple-blue gradients, default Inter/Roboto display headings, emoji icons, centered hero + 3 identical cards, gratuitous glassmorphism, or lorem ipsum placeholder copy.
-4. **WCAG 2.2 AA & States Floor:** Semantic HTML landmarks, ≥4.5:1 text contrast, visible keyboard focus, ≥44px touch targets, `prefers-reduced-motion`, plus loading, empty, error, disabled, and focus states.
-5. **Responsive & Visual Verification (max 2 audit passes):**
-   - Inspect rendered views at **390px (mobile), 768px (tablet), and 1440px (desktop)**; check horizontal overflow, text clipping, and broken images.
-   - Score Hierarchy, Typography, Color, Spacing, States, Accessibility, and Copy (1–5); fix top 3–5 highest-impact issues in shared tokens/components and re-verify.
-   - **No-browser fallback:** If no browser/renderer is available, inspect DOM/CSS/contrast statically and explicitly label visual rendering as `unverified` (never fake screenshots).
+1. **5-Line Art Direction Brief:** Purpose, audience, mood, ONE unforgettable visual focal point, and interaction mode (`showcase | interactive-stage | operate | read`). Ask: *"Would I produce this exact look for any generic prompt?"* If yes, push the concept further into the subject's world.
+2. **Expressive Typography & Palette Tokens First:**
+   - Pair a characterful display face (e.g., `Syne`, `Chakra Petch`, `Space Grotesk`, `Instrument Serif`, `Archivo Black`, `Fraunces` via Google Fonts/`@font-face` with crisp fallbacks) with a clean body face and tabular monospace HUD (`font-variant-numeric: tabular-nums`). Never use bare `system-ui`/`Helvetica Neue`/`Inter`/`Roboto` for display headings.
+   - Build layered depth: deep recessed canvas, elevated focal stage with directional key lighting/rim highlights, crisp borders, and high-energy domain-authentic accent colors (ban BOTH generic purple-blue AI gradients AND timid lifeless flat gray-on-gray).
+3. **Mandatory Motion & Tactile Choreography:**
+   - **Page & UI choreography:** Orchestrated entrance stagger (`animation-delay` cascade), custom easing curves (`cubic-bezier(0.22, 1, 0.36, 1)` ease-out, snappy press recoil), smooth meter/tab/card state transitions, animated active indicators.
+   - **Interactive stages / canvases / arenas:** Telegraphing wind-ups, impact hit-stop (30-60ms freeze-frame), directional shockwaves, motion trails, knockback/screen-shake, dramatic callout/KO banners, and subtle ambient atmosphere (particles/grid/lighting) — all gated cleanly by `@media (prefers-reduced-motion: reduce)`.
+4. **WCAG 2.2 AA & Complete States Floor:**
+   - Semantic landmarks (`<main>`, `<header>`, `<nav>`), >=4.5:1 contrast, visible `:focus-visible`, >=44px touch targets, alt text, plus hover, active, loading, empty, error, and disabled states. Zero emoji-as-icons (use crisp inline SVG) and zero placeholder copy.
+5. **Mechanical Craft Audit + Live Browser Visual Critique (max 2 passes):**
+   - Run `ks-run ui-audit .` immediately after styling to catch system display fonts, weak `@keyframes` counts, missing easing curves, a11y gaps, or CSS bloat.
+   - Render over `localhost` in a real browser at **1440px (desktop)** and **390px (mobile)** and inspect screenshots as a harsh Creative Director (Visual Impact 35%, Motion/Feel 25%, Typography/Hierarchy 25%, A11y/Responsive 15%).
+   - Ask cold: *"Does this look like a custom studio build that feels alive, or a flat developer prototype?"* Fix the top 3 highest-impact visual/motion gaps in one clean batch and re-capture. (If no browser is available, state `visual rendering: unverified` honestly.)
 
 ## Stop When
-All breakpoints and states pass WCAG 2.2 AA with zero banned defaults and zero broken layout/overflow.
+`ks-run ui-audit .` reports zero blockers and strong motion/typography, real browser screenshots at 1440px + 390px show zero overflow/console errors, and the focal visual centerpiece feels genuinely alive and distinct.
