@@ -15,4 +15,4 @@ Extends `RULES/common.md`.
 - Never pollute target repos with `__pycache__` or temp repro files.
 
 ## Verification
-- `python3 "${KAWSAR_STACK_DIR:-.}/SCRIPTS/lint_edit_check.py" --git-diff` + `ruff`/`mypy` (if installed) + `pytest -q` (`> 0` executed).
+- `ks-run lint --git-diff` + `ruff`/`mypy` (if installed) + `pytest -q` (`> 0` executed).

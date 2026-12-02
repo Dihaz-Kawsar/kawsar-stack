@@ -20,7 +20,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PKG_ROOT = path.resolve(__dirname, "..");
 const PKG_JSON = JSON.parse(fs.readFileSync(path.join(PKG_ROOT, "package.json"), "utf8"));
-const VERSION = PKG_JSON.version || "0.1.0";
+const VERSION = PKG_JSON.version || "0.1.1";
 
 const IS_TEST_HOME = Boolean(process.env.KAWSAR_HOME_OVERRIDE);
 const HOME = IS_TEST_HOME ? path.resolve(process.env.KAWSAR_HOME_OVERRIDE) : os.homedir();

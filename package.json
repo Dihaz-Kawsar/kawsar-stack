@@ -1,6 +1,6 @@
 {
   "name": "kawsar-stack",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Harness-agnostic coding agent stack with slash commands, skills, rules, verification scripts, and a cross-platform installer.",
   "author": "Dihaz Kawsar",
   "license": "MIT",

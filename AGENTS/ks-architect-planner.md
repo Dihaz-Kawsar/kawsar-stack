@@ -22,7 +22,7 @@ mode: subagent
 Goal statement, target repository path, and any existing constraints or failing checks.
 
 ## Protocol
-1. Run `python3 "${KAWSAR_STACK_DIR:-.}/SCRIPTS/codemaps.py" .` or grep existing modules/helpers first so new designs reuse existing code.
+1. Run `ks-run codemaps .` or grep existing modules/helpers first so new designs reuse existing code.
 2. Inspect callers, data shapes, and test configs before proposing changes.
 3. Compare ≥2 structural options; choose the smallest public surface, fewest new files, and zero duplicated helpers (never propose single-implementation wrappers).
 4. Emit a 3–10 step dependency-ordered plan where every step specifies exact files, rollback notes (if risky), and a concrete runnable acceptance check.

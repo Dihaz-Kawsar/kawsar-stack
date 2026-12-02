@@ -17,22 +17,22 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 |---|---:|---:|---:|---:|---:|---:|
 | `/ks-audit` | ~585 | ~4457 | ~2673 | 7 | 0 | 2 |
 | `/ks-build-fix` | ~450 | ~3973 | ~2189 | 6 | 0 | 4 |
-| `/ks-cleanup` | ~393 | ~3455 | ~1671 | 5 | 0 | 3 |
+| `/ks-cleanup` | ~393 | ~3444 | ~1660 | 5 | 0 | 3 |
 | `/ks-code2vid` | ~711 | ~4655 | ~2871 | 6 | 0 | 2 |
-| `/ks-design` | ~748 | ~5197 | ~3413 | 9 | 1 | 4 |
-| `/ks-docs` | ~333 | ~3347 | ~1563 | 5 | 0 | 2 |
+| `/ks-design` | ~795 | ~5369 | ~3585 | 9 | 1 | 4 |
+| `/ks-docs` | ~333 | ~3338 | ~1554 | 5 | 0 | 2 |
 | `/ks-dual-review` | ~466 | ~4130 | ~2346 | 6 | 1 | 2 |
-| `/ks-help` | ~346 | ~3939 | ~2155 | 5 | 0 | 2 |
+| `/ks-help` | ~346 | ~3910 | ~2126 | 5 | 0 | 2 |
 | `/ks-implement` | ~509 | ~4115 | ~2331 | 6 | 1 | 4 |
-| `/ks-learn` | ~346 | ~3768 | ~1984 | 6 | 0 | 2 |
+| `/ks-learn` | ~346 | ~3749 | ~1965 | 6 | 0 | 2 |
 | `/ks-loop` | ~473 | ~4122 | ~2338 | 6 | 2 | 3 |
 | `/ks-mode` | ~864 | ~4789 | ~2686 | 7 | 2 | 5 |
 | `/ks-perf` | ~542 | ~4111 | ~2327 | 6 | 0 | 3 |
-| `/ks-plan` | ~437 | ~4255 | ~2471 | 7 | 0 | 3 |
+| `/ks-plan` | ~437 | ~4226 | ~2442 | 7 | 0 | 3 |
 | `/ks-research` | ~598 | ~4344 | ~2560 | 6 | 0 | 2 |
 | `/ks-review` | ~525 | ~4064 | ~2280 | 6 | 0 | 3 |
 | `/ks-session` | ~319 | ~3447 | ~1663 | 5 | 0 | 1 |
-| `/ks-ship` | ~412 | ~3590 | ~1806 | 5 | 1 | 3 |
+| `/ks-ship` | ~412 | ~3570 | ~1786 | 5 | 1 | 3 |
 | `/ks-test` | ~399 | ~3984 | ~2200 | 6 | 1 | 3 |
 | `/ks-verify` | ~509 | ~3709 | ~1925 | 5 | 1 | 3 |
 
@@ -47,12 +47,12 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 | `.gitignore` | Meta | ~20 | Git ignore patterns for bytecode, tarballs, and local session files. |
 | `AGENTS.md` | Always-On | ~382 | Universal root entrypoint auto-discovered by coding harnesses that read AGENTS.md. |
 | `AGENTS/ks-adversarial-evaluator.md` | Agent | ~412 | Generator-separated 3-perspective runtime & spec verifier |
-| `AGENTS/ks-architect-planner.md` | Agent | ~367 | Grounded architecture, interface & step-plan specialist |
+| `AGENTS/ks-architect-planner.md` | Agent | ~358 | Grounded architecture, interface & step-plan specialist |
 | `AGENTS/ks-autonomous-worker.md` | Agent | ~377 | Isolated end-to-end implementation worker |
 | `AGENTS/ks-build-test-resolver.md` | Agent | ~346 | Build, typecheck, lint & test failure resolver |
 | `AGENTS/ks-code-reviewer.md` | Agent | ~388 | Adversarial cold-outsider code reviewer |
 | `AGENTS/ks-comment-slop-auditor.md` | Agent | ~350 | Comment, suppression, dead-code & AI-slop auditor |
-| `AGENTS/ks-docs-maintainer.md` | Agent | ~302 | Documentation, ADR & codemap maintainer |
+| `AGENTS/ks-docs-maintainer.md` | Agent | ~293 | Documentation, ADR & codemap maintainer |
 | `AGENTS/ks-media-producer.md` | Agent | ~388 | Deterministic code-to-video storyboard, motion & media verification producer |
 | `AGENTS/ks-patch-judge.md` | Agent | ~384 | Best-of-N patch chooser & pairwise trajectory judge |
 | `AGENTS/ks-refactor-perf.md` | Agent | ~337 | DRY simplifier, dead-code cleaner & profiled perf optimizer |
@@ -64,12 +64,12 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 | `AGENTS/stack-reviewers/ks-reviewer-python.md` | Agent | ~239 | Python, Django & FastAPI reviewer |
 | `AGENTS/stack-reviewers/ks-reviewer-systems.md` | Agent | ~256 | Go, Rust & C/C++ systems reviewer |
 | `AGENTS/stack-reviewers/ks-reviewer-web-js.md` | Agent | ~296 | TypeScript, React, Vue, NestJS & WCAG 2.2 accessibility reviewer |
-| `CHANGELOG.md` | Docs | ~68 | Release version history. |
+| `CHANGELOG.md` | Docs | ~330 | Release version history. |
 | `COMMANDS/ks-audit.md` | Command | ~585 | Read-only adversarial security, supply-chain, trust-boundary, binary, and 5-level blast-radius audit. |
 | `COMMANDS/ks-build-fix.md` | Command | ~450 | Fix build, typecheck, test, or lint failures one root cause at a time with a strict 2-strike unstick breaker. |
 | `COMMANDS/ks-cleanup.md` | Command | ~393 | Strip AI slop, narration comments, lint suppressions, dead code, and duplicated helpers without changing behavior. |
 | `COMMANDS/ks-code2vid.md` | Command | ~711 | Turn any repo, architecture, git diff, PR, or changelog into a storyboarded, caption-verified deterministic explainer video. |
-| `COMMANDS/ks-design.md` | Command | ~748 | Build or visually audit frontend interfaces with studio-grade art direction, expressive typography, motion choreography, WCAG 2.2 AA accessibility, and live browser QA. |
+| `COMMANDS/ks-design.md` | Command | ~795 | Build or visually audit frontend interfaces with studio-grade art direction, expressive typography, motion choreography, WCAG 2.2 AA accessibility, and live browser QA. |
 | `COMMANDS/ks-docs.md` | Command | ~333 | Explain a subsystem with file:line citations (read-only) or update READMEs, ADRs, and codemaps. |
 | `COMMANDS/ks-dual-review.md` | Command | ~466 | Run 2 independent fresh-context reviewers plus patch-judge reconciliation for high-stakes diffs. |
 | `COMMANDS/ks-help.md` | Command | ~346 | Route any task or stalled run to the exact Kawsar-Stack command, skill, pack, agent, rule, and script. |
@@ -105,7 +105,7 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 | `MANIFESTS/stack-mappings.json` | Manifests | ~1459 | File/extension markers mapping detected repo stacks to language rules, packs, and stack reviewers. |
 | `MANIFESTS/tool-contract.json` | Manifests | ~415 | Abstract agent capability and model-tier vocabulary validated by build_registry.py. |
 | `MANIFESTS/triggers.json` | Manifests | ~2984 | Keyword-to-asset routing rules consumed by ks_lookup.py. |
-| `PACKS/agent-engineering/SKILL.md` | Pack | ~373 | Designing reliable agent loops, tool schemas, generator-evaluator separation, pass@k evals, and crisp operational skills. |
+| `PACKS/agent-engineering/SKILL.md` | Pack | ~363 | Designing reliable agent loops, tool schemas, generator-evaluator separation, pass@k evals, and crisp operational skills. |
 | `PACKS/databases/SKILL.md` | Pack | ~452 | Zero-downtime SQL migrations, Postgres/MySQL indexing, Prisma/ORM hygiene, Redis caching, and ClickHouse analytics. |
 | `PACKS/devops-cloud/SKILL.md` | Pack | ~357 | Production Dockerfiles, Kubernetes manifests, Terraform IaC, CI/CD hygiene, shell safety, and cloud IAM security. |
 | `PACKS/formal-verification/SKILL.md` | Pack | ~354 | Model-checking concurrency, retries, state machines, and protocol invariants with TLA+/TLC or Lean 4. |
@@ -119,8 +119,8 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 | `PACKS/research-docs/SKILL.md` | Pack | ~391 | Tool-agnostic deep research, sparse-clue OSINT triangulation, version-grounded docs, and living-docs governance. |
 | `PACKS/security-audit/SKILL.md` | Pack | ~444 | Web perimeter OWASP audits, external tool-server/plugin pinning, agent boundary hardening, and bounded CLI reverse engineering. |
 | `PACKS/video-motion/SKILL.md` | Pack | ~464 | Framework-agnostic motion doctrine (easing curves, match-cuts, seams, captions) plus Remotion, Manim, and FFmpeg workflows. |
-| `README.md` | Docs | ~2059 | Project overview, quick install instructions, and directory summary. |
-| `RULES/README.md` | Docs | ~120 | Overview of always-on common rules vs on-demand language rules. |
+| `README.md` | Docs | ~2062 | Project overview, quick install instructions, and directory summary. |
+| `RULES/README.md` | Docs | ~110 | Overview of always-on common rules vs on-demand language rules. |
 | `RULES/common.md` | Rule | ~555 | Prompt-defense baseline, security hygiene, testing discipline, and canonical structured-verdict-v1 schema. |
 | `RULES/cpp.md` | Rule | ~135 | Non-negotiable engineering footguns and verification rules for C++. |
 | `RULES/csharp.md` | Rule | ~125 | Non-negotiable engineering footguns and verification rules for C# / .NET. |
@@ -129,7 +129,7 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 | `RULES/java.md` | Rule | ~118 | Non-negotiable engineering footguns and verification rules for Java. |
 | `RULES/kotlin.md` | Rule | ~115 | Non-negotiable engineering footguns and verification rules for Kotlin. |
 | `RULES/php.md` | Rule | ~129 | Non-negotiable engineering footguns and verification rules for PHP & Laravel. |
-| `RULES/python.md` | Rule | ~181 | Non-negotiable engineering footguns and verification rules for Python. |
+| `RULES/python.md` | Rule | ~169 | Non-negotiable engineering footguns and verification rules for Python. |
 | `RULES/react.md` | Rule | ~133 | Non-negotiable engineering footguns and verification rules for React. |
 | `RULES/ruby.md` | Rule | ~132 | Non-negotiable engineering footguns and verification rules for Ruby & Rails. |
 | `RULES/rust.md` | Rule | ~130 | Non-negotiable engineering footguns and verification rules for Rust. |
@@ -146,24 +146,24 @@ Token estimates use `chars / 4` across all inlined markdown files (excluding scr
 | `SCRIPTS/lint_edit_check.py` | Script | ~2127 | Diff-filtered syntax, conflict-marker, and lint checker (zero __pycache__ pollution; cross-OS). |
 | `SCRIPTS/media_verify.py` | Script | ~1673 | Deterministic media verification for /ks-code2vid: caption timing, ffprobe codec/AV sync, and keyframe extraction. |
 | `SCRIPTS/submit_gate.py` | Script | ~8776 | Anti-fake pre-completion verification gate with diff-computed risk tiers, nonce lock, check execution, and 3-persona audit verification. |
-| `SCRIPTS/ui_audit.py` | Script | ~1828 | Static visual craft, typography, motion, accessibility, and CSS bloat auditor for /ks-design. |
+| `SCRIPTS/ui_audit.py` | Script | ~2048 | Static visual craft, typography, motion, accessibility, and CSS bloat auditor for /ks-design. |
 | `SCRIPTS/validate_stack.py` | Script | ~1696 | Validate Kawsar-Stack: zero upstream traces, strict frontmatter, valid JSON, no manifest bloat, valid paths & syntax. |
 | `SCRIPTS/watch_pr.py` | Script | ~1455 | Bounded GitHub PR/CI/review poller (handles CheckRun + StatusContext + null reviewDecision + first-poll baseline). |
 | `SKILLS/ks-blast-radius/SKILL.md` | Skill | ~359 | Trace callers, shared state, and external boundaries beyond grep using a 5-level proof ladder. |
-| `SKILLS/ks-blueprint/SKILL.md` | Skill | ~375 | Design types, interfaces, and module boundaries before writing code while avoiding speculative over-engineering. |
+| `SKILLS/ks-blueprint/SKILL.md` | Skill | ~366 | Design types, interfaces, and module boundaries before writing code while avoiding speculative over-engineering. |
 | `SKILLS/ks-browser-qa/SKILL.md` | Skill | ~355 | Localhost-served browser verification, readiness polling, full click-path state audits, persistence checks, and zero-console-error verification. |
 | `SKILLS/ks-context-ledger/SKILL.md` | Skill | ~412 | Externalize long-run state cleanly outside git (avoiding submit_gate collisions), compact at phase boundaries, and give live-verified read-only catchups. |
 | `SKILLS/ks-core-mode/SKILL.md` | Skill | ~441 | End-to-end disciplined execution playbook covering discovery, localization, non-git benchmarks, tool-failure recovery, and anti-fake verification. |
 | `SKILLS/ks-evidence-research/SKILL.md` | Skill | ~660 | Version-grounded technical, literature, and codebase research with >=2 source triangulation, injection defense, and structured decision briefs. |
-| `SKILLS/ks-frontend-design/SKILL.md` | Skill | ~932 | Studio-grade anti-AI-slop UI creation with bold art direction, expressive typography, motion choreography, WCAG 2.2 AA accessibility, and live browser visual critique. |
+| `SKILLS/ks-frontend-design/SKILL.md` | Skill | ~1057 | Studio-grade anti-AI-slop UI creation with bold art direction, expressive typography, motion choreography, WCAG 2.2 AA accessibility, and live browser visual critique. |
 | `SKILLS/ks-lessons/SKILL.md` | Skill | ~343 | Convert repeated mistakes (>=2) into durable repo-level enforcement (Structure -> Types -> Lint -> Test -> Docs) with mutation proof. |
 | `SKILLS/ks-perf-bench/SKILL.md` | Skill | ~503 | Profiler-backed bottleneck isolation, anti-DCE repeatable benchmarking (p50/p95/p99), and identical-condition A/B verification. |
-| `SKILLS/ks-plan-loop/SKILL.md` | Skill | ~370 | Write a 3-10 step dependency-ordered plan with per-step runnable checks, critique once in fresh context, then execute. |
-| `SKILLS/ks-pr-ship/SKILL.md` | Skill | ~462 | Open concise PRs, poll CI via watch_pr.py, adopt/revive stale PRs, guard against untrusted issue injection, and enforce ready vs merge boundaries. |
+| `SKILLS/ks-plan-loop/SKILL.md` | Skill | ~359 | Write a 3-10 step dependency-ordered plan with per-step runnable checks, critique once in fresh context, then execute. |
+| `SKILLS/ks-pr-ship/SKILL.md` | Skill | ~442 | Open concise PRs, poll CI via watch_pr.py, adopt/revive stale PRs, guard against untrusted issue injection, and enforce ready vs merge boundaries. |
 | `SKILLS/ks-principles/SKILL.md` | Skill | ~771 | 21 trigger-based engineering principles, anti-over-engineering smell tests, and language-agnostic type discipline. |
-| `SKILLS/ks-quality-cleanup/SKILL.md` | Skill | ~373 | Scan touched files for duplicated helpers, strip narration comments/suppressions/dead code, and verify local production readiness. |
+| `SKILLS/ks-quality-cleanup/SKILL.md` | Skill | ~362 | Scan touched files for duplicated helpers, strip narration comments/suppressions/dead code, and verify local production readiness. |
 | `SKILLS/ks-review-loop/SKILL.md` | Skill | ~453 | Fresh-context (or single-agent cold) review loop with proof-only findings, structured-verdict-v1, and dual-reviewer anti-sycophancy. |
-| `SKILLS/ks-router/SKILL.md` | Skill | ~887 | Maps any task, domain, or stalled run to the exact Kawsar-Stack skill, pack, command, agent, or script (works with or without shell). |
+| `SKILLS/ks-router/SKILL.md` | Skill | ~867 | Maps any task, domain, or stalled run to the exact Kawsar-Stack skill, pack, command, agent, or script (works with or without shell). |
 | `SKILLS/ks-security-review/SKILL.md` | Skill | ~424 | Practical OWASP, auth, secrets, injection, SSRF, deserialization, race-condition, and supply-chain security checklist. |
 | `SKILLS/ks-sharpen/SKILL.md` | Skill | ~367 | Deepen ambiguous tasks with domain-standard framing, obvious-feature checks, and verifiable acceptance criteria. |
 | `SKILLS/ks-storyboard-motion/SKILL.md` | Skill | ~753 | Turns repos, diffs, PRs, or changelogs into storyboarded, caption-verified deterministic explainer videos. |

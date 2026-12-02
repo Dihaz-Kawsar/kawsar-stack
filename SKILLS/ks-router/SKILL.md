@@ -13,8 +13,8 @@ At task start, before entering a new phase, or when a shell-less agent needs to 
 
 ## Fast CLI Lookup (Preferred)
 ```bash
-python3 "${KAWSAR_STACK_DIR:-.}/SCRIPTS/ks_lookup.py" "<your task or phase>"
-python3 "${KAWSAR_STACK_DIR:-.}/SCRIPTS/ks_lookup.py" --detect-stack .
+ks-run lookup "<your task or phase>"
+ks-run lookup --detect-stack .
 ```
 
 ## Core Skills (`SKILLS/`) & Commands (`COMMANDS/`)

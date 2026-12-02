@@ -12,7 +12,7 @@ triggers: [cleanup, refactor, dry, comments, dead code, audit, simplify]
 After implementing a feature/fix, or when running `/ks-cleanup`.
 
 ## Steps
-1. **Cross-file DRY & duplication scan:** Run `python3 "${KAWSAR_STACK_DIR:-.}/SCRIPTS/submit_gate.py"` and inspect all touched files for helpers/parsers/validators repeated in ≥2 places. Collapse ≥2 uses into 1 clean shared helper; replace trivial 1-off wrappers with stdlib calls or idiomatic one-liners.
+1. **Cross-file DRY & duplication scan:** Run `ks-run gate` and inspect all touched files for helpers/parsers/validators repeated in ≥2 places. Collapse ≥2 uses into 1 clean shared helper; replace trivial 1-off wrappers with stdlib calls or idiomatic one-liners.
 2. **Comment, dead-code & suppression audit:** Spawn `AGENTS/ks-comment-slop-auditor.md` (or run a Cold Self-Audit pass in single-agent harnesses) to flag:
    - Narration comments (*what* instead of *why*), banner separators, dead imports/vars, commented-out code
    - Debug prints and lint/type suppressions (`@ts-ignore`, `noqa`, `eslint-disable`, `as any`) hiding workarounds (`MUST REFACTOR`)

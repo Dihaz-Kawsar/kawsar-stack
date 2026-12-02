@@ -21,4 +21,4 @@ Building AI agent harnesses, tool schemas, evaluation suites, or authoring new K
 - Self-grading loops (generator grading itself), bloated unfocused system prompts, unverified relative script paths.
 
 ## Verification & Stop When
-For Kawsar-Stack edits, `python3 "${KAWSAR_STACK_DIR:-.}/SCRIPTS/build_registry.py"` and `validate_stack.py` exit `0`.
+For Kawsar-Stack edits, `ks-run build-registry` and `validate_stack.py` exit `0`.

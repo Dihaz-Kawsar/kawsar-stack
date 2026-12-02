@@ -49,9 +49,11 @@ def audit_target(target: Path) -> dict[str, object]:
 
     all_html = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in html_files)
     all_css = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in css_files)
-    # Include inline <style> blocks inside HTML
+    all_js = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in js_files)
     inline_styles = re.findall(r"<style[^>]*>([\s\S]*?)</style>", all_html, re.I)
+    inline_scripts = re.findall(r"<script[^>]*>([\s\S]*?)</script>", all_html, re.I)
     combined_css = all_css + "\n" + "\n".join(inline_styles)
+    combined_js = all_js + "\n" + "\n".join(inline_scripts)
     css_lines = sum(len(p.read_text(encoding="utf-8", errors="replace").splitlines()) for p in css_files) + sum(
         len(s.splitlines()) for s in inline_styles
     )
@@ -63,9 +65,15 @@ def audit_target(target: Path) -> dict[str, object]:
     has_reduced_motion = bool(REDUCED_MOTION_RE.search(combined_css))
     has_focus_visible = bool(FOCUS_VISIBLE_RE.search(combined_css))
     has_media = bool(MEDIA_RE.search(combined_css))
-    has_canvas_or_svg = bool(re.search(r"<(?:canvas|svg)\b", all_html, re.I))
+    has_canvas = bool(re.search(r"<canvas\b", all_html, re.I))
+    has_canvas_or_svg = has_canvas or bool(re.search(r"<svg\b", all_html, re.I))
     has_viewport = bool(re.search(r'name=["\']viewport["\']', all_html, re.I))
     has_main = bool(re.search(r"<main\b", all_html, re.I))
+    squeezed_3col = bool(
+        has_canvas
+        and re.search(r"grid-template-columns\s*:\s*\d+px\s+minmax\([^)]*1fr\)\s+\d+px", combined_css, re.I)
+    )
+    has_additive_glow = bool(re.search(r"globalCompositeOperation\s*=\s*['\"](?:lighter|screen)['\"]", combined_js))
 
     warnings: list[str] = []
     blockers: list[str] = []
@@ -94,6 +102,10 @@ def audit_target(target: Path) -> dict[str, object]:
         warnings.append("Missing semantic <main> landmark in HTML")
     if css_lines > 1200:
         warnings.append(f"CSS size is {css_lines} lines (>1200); tighten shared tokens/utilities to avoid bloated styles")
+    if squeezed_3col:
+        warnings.append("Canvas stage is squeezed between two fixed sidebars (3-column grid); use >=65% viewport stage + at most 1 sidebar")
+    if has_canvas and not has_additive_glow:
+        warnings.append("Canvas renderer uses no additive glow blending (globalCompositeOperation = 'lighter'/'screen') for energy/impact VFX")
 
     score = 10
     score -= min(4, len(blockers) * 2)

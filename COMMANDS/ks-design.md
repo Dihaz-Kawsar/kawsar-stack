@@ -33,10 +33,10 @@ Build or visually audit frontend UI that feels studio-crafted, responsive, anima
 1. **5-Line Art Direction Brief & Scope Calibration:**
    - Inspect existing design tokens/components if editing an existing app.
    - State purpose, mood, ONE unforgettable focal centerpiece, display/body font pairing, and color energy.
-   - **Effort Split:** Invest 60% of effort in focal visual impact, lighting/depth, typography, and motion feel, and 40% in clean lean logic (do NOT write 1,900 lines of repetitive CSS or speculative side modes at the expense of visuals).
+   - **Effort Split & Layout Dominance:** Invest 60% of effort in focal visual impact, lighting/depth, typography, and motion feel, and 40% in clean lean logic. Give the primary hero/canvas/stage **>=65% of desktop viewport width** (at most 1 compact sidebar or floating HUD — NEVER squeeze a canvas/stage between two sidebars).
 2. **Build (`--build`, default) or Audit (`--audit`, read-only):**
    - **Expressive Typography & Depth:** Load a distinct display font (not bare `system-ui`/`Helvetica Neue`/`Inter`/`Roboto` for display headings), directional lighting/rim highlights, sharp hierarchy, and crisp inline SVG icons (zero emoji-as-icons, zero lorem ipsum).
-   - **Rich Motion & Juice:** Add orchestrated entrance stagger, `cubic-bezier(0.22, 1, 0.36, 1)` transitions, tactile hover/press states, and — for interactive stages/arenas/demos — telegraphing wind-ups, impact hit-stop, shockwaves/trails, and dramatic callout banners (all respecting `prefers-reduced-motion`).
+   - **Rich Motion & Canvas VFX:** Add orchestrated entrance stagger, `cubic-bezier(0.22, 1, 0.36, 1)` transitions, tactile hover/press states, and — for interactive stages/arenas/demos — additive glow blending (`globalCompositeOperation = 'lighter'`), layered gradients, kinetic trails, telegraphing wind-ups, impact hit-stop, shockwaves, and dramatic callout banners (all respecting `prefers-reduced-motion`).
    - **WCAG 2.2 AA Floor:** Semantic landmarks, >=4.5:1 text contrast, visible `:focus-visible`, >=44px touch targets, and explicit empty/loading/error/disabled states.
 3. **Static Craft Audit + Live Browser Visual Critique:**
    - Run `ks-run ui-audit .` to verify typography, `@keyframes` motion richness, easing curves, a11y, and lean CSS.

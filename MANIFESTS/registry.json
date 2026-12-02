@@ -64,8 +64,8 @@
       "title": "ks-blueprint",
       "summary": "Design types, interfaces, and module boundaries before writing code while avoiding speculative over-engineering.",
       "lines": 26,
-      "tokens_est": 375,
-      "sha256": "2dfb55108857aa83",
+      "tokens_est": 366,
+      "sha256": "14eef56f79cf3c68",
       "tags": [
         "adr",
         "architect",
@@ -162,9 +162,9 @@
       "path": "SKILLS/ks-frontend-design/SKILL.md",
       "title": "ks-frontend-design",
       "summary": "Studio-grade anti-AI-slop UI creation with bold art direction, expressive typography, motion choreography, WCAG 2.2 AA accessibility, and live browser visual critique.",
-      "lines": 34,
-      "tokens_est": 932,
-      "sha256": "87736b29c6da4177",
+      "lines": 35,
+      "tokens_est": 1057,
+      "sha256": "697a6d7b6b530189",
       "tags": [
         "a11y",
         "accessibility",
@@ -230,8 +230,8 @@
       "title": "ks-plan-loop",
       "summary": "Write a 3-10 step dependency-ordered plan with per-step runnable checks, critique once in fresh context, then execute.",
       "lines": 28,
-      "tokens_est": 370,
-      "sha256": "d6bc613df898cafe",
+      "tokens_est": 359,
+      "sha256": "6f46519912225ef6",
       "tags": [
         "accept",
         "breakdown",
@@ -248,8 +248,8 @@
       "title": "ks-pr-ship",
       "summary": "Open concise PRs, poll CI via watch_pr.py, adopt/revive stale PRs, guard against untrusted issue injection, and enforce ready vs merge boundaries.",
       "lines": 26,
-      "tokens_est": 462,
-      "sha256": "1a8b117366f15051",
+      "tokens_est": 442,
+      "sha256": "0a2ef9c99ca58ee4",
       "tags": [
         "adopt",
         "commit",
@@ -289,8 +289,8 @@
       "title": "ks-quality-cleanup",
       "summary": "Scan touched files for duplicated helpers, strip narration comments/suppressions/dead code, and verify local production readiness.",
       "lines": 23,
-      "tokens_est": 373,
-      "sha256": "e717c6facc628feb",
+      "tokens_est": 362,
+      "sha256": "dfa21adb0a7354b9",
       "tags": [
         "audit",
         "cleanup",
@@ -326,8 +326,8 @@
       "title": "ks-router",
       "summary": "Maps any task, domain, or stalled run to the exact Kawsar-Stack skill, pack, command, agent, or script (works with or without shell).",
       "lines": 53,
-      "tokens_est": 887,
-      "sha256": "970493d775bfe992",
+      "tokens_est": 867,
+      "sha256": "8a8a028addfdab24",
       "tags": [
         "find skill",
         "help",
@@ -498,8 +498,8 @@
       "title": "ks-pack-agent-engineering",
       "summary": "Designing reliable agent loops, tool schemas, generator-evaluator separation, pass@k evals, and crisp operational skills.",
       "lines": 24,
-      "tokens_est": 373,
-      "sha256": "36e5607c95d06192",
+      "tokens_est": 363,
+      "sha256": "19e0f5e447f5bc60",
       "tags": [
         "agent harness",
         "create skill",
@@ -793,8 +793,8 @@
       "title": "ks-architect-planner",
       "summary": "Grounded architecture, interface & step-plan specialist",
       "lines": 35,
-      "tokens_est": 367,
-      "sha256": "4f80e0c17e584b75",
+      "tokens_est": 358,
+      "sha256": "8cbe3349fc679dd0",
       "tags": [
         "architect",
         "planner",
@@ -870,8 +870,8 @@
       "title": "ks-docs-maintainer",
       "summary": "Documentation, ADR & codemap maintainer",
       "lines": 34,
-      "tokens_est": 302,
-      "sha256": "0ffd0a9c4ca98097",
+      "tokens_est": 293,
+      "sha256": "ca7ecd3e5b0be5e8",
       "tags": [
         "docs",
         "fast",
@@ -1110,8 +1110,8 @@
       "title": "ks-design",
       "summary": "Build or visually audit frontend interfaces with studio-grade art direction, expressive typography, motion choreography, WCAG 2.2 AA accessibility, and live browser QA.",
       "lines": 50,
-      "tokens_est": 748,
-      "sha256": "05c83b4eb8bd3ffa",
+      "tokens_est": 795,
+      "sha256": "dca0fc5eeb0133ce",
       "tags": [
         "design",
         "ks-design"
@@ -1439,8 +1439,8 @@
       "title": "Python Rules",
       "summary": "Non-negotiable engineering footguns and verification rules for Python.",
       "lines": 18,
-      "tokens_est": 181,
-      "sha256": "c4a0bb8b9dbb66e1",
+      "tokens_est": 169,
+      "sha256": "4f0fefee9a5d6f8d",
       "tags": [
         "python"
       ]
@@ -1670,9 +1670,9 @@
       "path": "SCRIPTS/ui_audit.py",
       "title": "ui_audit.py",
       "summary": "Static visual craft, typography, motion, accessibility, and CSS bloat auditor for /ks-design.",
-      "lines": 161,
-      "tokens_est": 1828,
-      "sha256": "6546955f6ebc0b46",
+      "lines": 173,
+      "tokens_est": 2048,
+      "sha256": "044d551f54070f17",
       "tags": [
         "audit",
         "script",

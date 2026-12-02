@@ -106,7 +106,7 @@ Run `ks-run dispatch <command> --tokens` to inspect exact files and token counts
 | [`PACKS/`](./PACKS/) | 14 on-demand domain and language packs |
 | [`AGENTS/`](./AGENTS/) | 12 specialist agents and 6 stack reviewers |
 | [`RULES/`](./RULES/) | Shared `common.md` plus 14 language rules |
-| [`SCRIPTS/`](./SCRIPTS/) | 11 stdlib Python 3 tools (`ks_lookup`, `ks_dispatch`, `submit_gate`, `lint_edit_check`, `media_verify`, `filemap`, `codemaps`, `watch_pr`, `ks_install`, `build_registry`, `validate_stack`) |
+| [`SCRIPTS/`](./SCRIPTS/) | 12 stdlib Python 3 tools (`ks_lookup`, `ks_dispatch`, `submit_gate`, `lint_edit_check`, `ui_audit`, `media_verify`, `filemap`, `codemaps`, `watch_pr`, `ks_install`, `build_registry`, `validate_stack`) |
 | [`HOOKS/`](./HOOKS/) | Portable `pre-commit` and `ks-stop-hook.py` |
 | [`MANIFESTS/`](./MANIFESTS/) | Machine-queried `registry.json`, `commands.json`, `triggers.json`, and `stack-mappings.json` |
 | [`DOCS/`](./DOCS/) | [Handbook](./DOCS/GUIDE.md), [Architecture](./DOCS/ARCHITECTURE.md), and [Complete File Inventory](./DOCS/INVENTORY.md) |

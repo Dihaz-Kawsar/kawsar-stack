@@ -22,7 +22,7 @@ Multi-file changes, complex bug fixes, or phased tasks requiring ordered verific
 5. **Execute 1 step per verified diff:** Run each step's check before moving on. If execution uncovers a broken invariant, revise the plan explicitly instead of hacking around it. After 2 failures on a step, run `SKILLS/ks-unstick/SKILL.md`.
 
 ## Stop When
-All planned steps pass their acceptance checks and `python3 "${KAWSAR_STACK_DIR:-.}/SCRIPTS/submit_gate.py"` (or non-git hygiene check) is clean.
+All planned steps pass their acceptance checks and `ks-run gate` (or non-git hygiene check) is clean.
 
 ## Rules
 - Never leave temporary plan scratch files inside the repository unless requested.

@@ -12,7 +12,7 @@ triggers: [blueprint, architect, design, interfaces, types, module, adr]
 New features, multi-file refactors, or public API/module boundary changes.
 
 ## Steps
-1. **Grep existing helpers & map repo first:** Run `python3 "${KAWSAR_STACK_DIR:-.}/SCRIPTS/codemaps.py" .` or search existing utilities so you extend existing modules instead of reinventing helpers.
+1. **Grep existing helpers & map repo first:** Run `ks-run codemaps .` or search existing utilities so you extend existing modules instead of reinventing helpers.
 2. **Compare ≥2 structural options:** Pick the option with the smallest public surface, fewest new files, and zero duplicated logic.
 3. **Define data shapes & signatures first:** Specify exact types, error variants, and function signatures. Separate pure logic from I/O **only** where boundaries genuinely vary or need testing—never invent wrapper/adapter classes for simple single-implementation logic.
 4. **Verify compilation of interfaces/stubs** before filling in bodies, then remove all stubs (`grep` for zero leftovers).
