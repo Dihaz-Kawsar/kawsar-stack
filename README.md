@@ -1,6 +1,5 @@
 # Kawsar-Stack
 
-[![CI](https://github.com/Dihaz-Kawsar/kawsar-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/Dihaz-Kawsar/kawsar-stack/actions/workflows/ci.yml)
 
 Harness-agnostic operating rules, skills, `/ks-*` slash commands, and verification gates for AI coding agents. Zero external dependencies. Runs on Windows, macOS, and Linux across 24 coding harnesses.
 
